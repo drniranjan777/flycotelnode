@@ -1,0 +1,431 @@
+:root {
+  --primary: #f7cc42;
+}
+
+.fs-22 {
+  font-size: 22px !important;
+}
+
+.fs-20 {
+  font-size: 20px;
+}
+
+.fs-18 {
+  font-size: 18px;
+}
+
+.fs-16 {
+  font-size: 16px;
+}
+
+.fs-15 {
+  font-size: 15px;
+}
+
+.fs-14 {
+  font-size: 14px;
+}
+
+.fs-12 {
+  font-size: 12px;
+}
+
+.font-md {
+  font-weight: 500;
+}
+
+.font-sb {
+  font-weight: 600;
+}
+
+.font-bd {
+  font-weight: 700;
+}
+
+.font-ebd {
+  font-weight: 800;
+}
+
+.sectionHead {
+  font-size: 30px;
+  font-size: 600;
+  color: #34263c;
+  line-height: 1.6;
+  margin-bottom: 3px;
+}
+
+.sectionHead_para {
+  font-size: 16px;
+  color: #697488;
+  line-height: 1.28;
+}
+
+@media (max-width: 1199.9px) {
+  .container {
+    max-width: 100%;
+  }
+  .sectionHead {
+    font-size: 26px;
+  }
+  .sectionHead_para {
+    font-size: 15px;
+  }
+}
+@media (max-width: 767.9px) {
+  .sectionHead {
+    font-size: 22px;
+  }
+}
+@media (max-width: 575.9px) {
+  .sectionHead {
+    font-size: 20px;
+  }
+}
+/* Swiper Slider */
+.swiper {
+  overflow: auto;
+}
+
+/* .slick-slide */
+.slick-slide {
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.slick-slide img {
+  border-radius: 4px;
+}
+
+/* //Common city card */
+.citiesCard img {
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.citiesCard_bottom {
+  bottom: -60px;
+  transition: all 0.4s ease;
+}
+
+.citiesCard_bottom h4 {
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 25px;
+}
+
+.citiesCard_bottom .btn {
+  width: calc(100% - 40px);
+  height: 60px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.citiesCard_bottom .btn:hover {
+  color: black;
+  border-color: #ffffff;
+  background-color: #f7cc42;
+}
+
+.citiesCard:hover .citiesCard_bottom {
+  bottom: 15px;
+  transition: all 0.4s ease;
+}
+@media (max-width: 1399px) {
+  .citiesCard_bottom h4 {
+    font-size: 22px;
+    margin-bottom: 10px;
+  }
+  .citiesCard_bottom .btn {
+    height: 45px;
+  }
+  .citiesCard_bottom {
+    bottom: -45px;
+  }
+}
+
+@media (max-width: 991px) {
+}
+
+/* //sliderLiftRight */
+.sliderLiftRight {
+  position: relative;
+}
+
+.sliderLiftRight::before,
+.sliderLiftRight::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: calc(50% - 80px);
+  height: calc(100% + 50px);
+  z-index: 9;
+}
+
+.sliderLiftRight::before {
+  left: 0;
+  background-image: linear-gradient(
+    to left,
+    rgba(255, 0, 0, 0),
+    rgba(255, 255, 255, 1)
+  );
+}
+
+.sliderLiftRight::after {
+  right: 0;
+  background-image: linear-gradient(
+    to right,
+    rgba(255, 0, 0, 0),
+    rgba(255, 255, 255, 1)
+  );
+}
+
+.findFlight_head {
+  font-size: 22px;
+}
+
+.showMoreBtn {
+  font-size: 16px;
+  font-weight: 600;
+  color: #f7cc42;
+}
+
+/* //accordion */
+.accordion {
+  padding: 0 10px;
+  position: sticky;
+  top: 150px;
+}
+
+.accordion-second {
+  /* top: 270px; */
+}
+
+.accordion-button {
+  font-size: 18px;
+  font-weight: 500;
+  padding: 20px 0;
+}
+
+.accordion-button:not(.collapsed) {
+  background-color: transparent;
+}
+
+/* .accordion-button::after {
+  background-size: 1rem !important;
+} */
+
+.accordion-button:focus {
+  box-shadow: none;
+}
+
+.accordion-body {
+  padding-top: 0;
+  padding-left: 0;
+  padding-right: 0;
+  padding-bottom: 25px;
+}
+
+.accordion-body .form-label {
+  display: none;
+}
+
+.accordion-item:not(:last-child) {
+  border-bottom: 1px solid #d0dbe6;
+}
+
+.bottomDetails {
+  max-width: 1265px;
+  margin: 0 auto;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 99;
+}
+
+.bottomDetails_list li {
+  font-size: 15px;
+  padding-left: 23px;
+  font-weight: 500;
+  margin-right: 20px;
+}
+
+.bottomDetails_list li:before {
+  position: absolute;
+  content: "";
+  top: 50%;
+  transform: translateY(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #ffffff;
+  left: 0;
+}
+
+.bottomDetails .flr_ftr img {
+  width: 35px;
+  height: 35px;
+}
+
+.dashedLine {
+  border: 1px dashed #747474;
+}
+
+.whiteLine:after {
+  position: absolute;
+  content: "";
+  width: 60px;
+  top: 11px;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 2px;
+  border-bottom: 1px dashed #ffffffdb;
+}
+
+.lh-2 {
+  line-height: 2;
+}
+
+.packageDetails_title {
+  font-size: 30px;
+}
+
+.priceHotel {
+  color: #ffb800;
+}
+
+/* //Star rating  */
+/* Second section */
+.your-review {
+  display: flex;
+  justify-content: space-between;
+  flex-direction: row-reverse;
+  width: 100%;
+}
+
+.your-review > input {
+  display: none;
+}
+
+.mobile-date_picker-end {
+  text-align-last: end;
+}
+
+.your-review > label {
+  cursor: pointer;
+  width: 22px;
+  aspect-ratio: 1;
+  background-image: url(https://api.iconify.design/material-symbols:star-rounded.svg?color=%23f0ad4e);
+  background-repeat: space no-repeat;
+  background-position: center;
+  background-size: 100%;
+  transition: all 0.3s;
+}
+
+.your-review > input:checked ~ label,
+.your-review > input:checked ~ label ~ label {
+  background-image: url(https://api.iconify.design/material-symbols:star-rounded.svg?color=%23f0ad4e);
+}
+
+.your-review > input:not(:checked) ~ label:hover,
+.your-review > input:not(:checked) ~ label:hover ~ label {
+  background-image: url(https://api.iconify.design/material-symbols:star-rounded.svg?color=%23f0ad4e);
+}
+
+@media (max-width: 767px) {
+  .fs-18 {
+    font-size: 16px;
+  }
+  .accordion-button {
+    font-size: 16px;
+  }
+}
+.ctm-cls-for-plc label {
+  width: 100%;
+}
+.ctm-cls-for-plc label span:nth-child(2) {
+  width: 100%;
+  display: flex;
+}
+.ctm-cls-for-plc label .inner span:nth-child(2) {
+  justify-content: end;
+}
+
+.active-btn {
+  background-color: #f7cc42 !important;
+  color: #fff;
+  border-color: #f7cc42;
+}
+
+.loader-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5); /* Semi-transparent dark background */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999; /* Makes sure the loader is on top of content */
+  backdrop-filter: blur(5px); /* Background blur effect */
+  visibility: visible; /* Shows loader when loading */
+}
+
+.loader {
+  border: 8px solid #f3f3f3; /* Light grey border */
+  border-top: 8px solid #f7cc42; /* Blue top border */
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.flight-loader-container {
+  display: flex;
+  justify-content: center; /* Center horizontally */
+  align-items: center; /* Center vertically */
+  margin: 0; /* Remove default margin */
+  font-family: Arial, sans-serif;
+  /* background-color: #f0f0f0; */
+}
+
+.flight-loader {
+  font-size: 24px;
+  color: #333;
+  position: relative;
+  /* width: 600px; */
+  /* height: 60px; */
+}
+
+.flight-loader::after {
+  content: "...";
+  position: absolute;
+  animation: dot-blink 1s infinite;
+}
+
+@keyframes dot-blink {
+  0% {
+    content: ".";
+  }
+  33% {
+    content: "..";
+  }
+  66% {
+    content: "...";
+  }
+  100% {
+    content: ".";
+  }
+}

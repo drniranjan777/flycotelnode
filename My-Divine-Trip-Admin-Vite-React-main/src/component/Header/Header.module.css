@@ -1,0 +1,23 @@
+.headerDiv{
+    @apply bg-primary
+}
+
+.container{
+    @apply flex p-[15px] mx-[70px] justify-between
+}
+
+.dividingDiv_1{
+    @apply flex gap-[35px] text-white items-center
+}
+
+.hamburgerText{
+    @apply text-[20px] font-medium
+}
+
+.icon{
+    @apply text-[25px] text-white
+}
+
+.dividingDiv_2{
+    @apply flex gap-[35px]
+}

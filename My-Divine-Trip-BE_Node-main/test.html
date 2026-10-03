@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Razorpay Test Checkout</title>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+</head>
+<body>
+    <button id="rzp-button1">Pay Now</button>
+    <script>
+        document.getElementById('rzp-button1').onclick = async function() {
+            // First, get order from your backend
+            const orderResponse = await fetch("http://localhost:8000/v1/payment/create-order", {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    amount: 500, // 500 Rupees
+                    currency: 'INR'
+                })
+            });
+            
+            const orderData = await orderResponse.json();
+
+            var options = {
+                "key": "rzp_test_QgcdHwG4M9zOvG", 
+                "amount": orderData.amount, 
+                "currency": orderData.currency,
+                "name": "Your Company Name",
+                "description": "Test Transaction",
+                "order_id": orderData.id,
+                "handler": function (response){
+                    // Send these to your backend for verification
+                    console.log(response.razorpay_payment_id);
+                    console.log(response.razorpay_order_id);
+                    console.log(response.razorpay_signature);
+
+                    // You'd typically send these to a verify-payment endpoint
+                    fetch('/verify-payment', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json'
+                        },
+                        body: JSON.stringify({
+                            razorpay_payment_id: response.razorpay_payment_id,
+                            razorpay_order_id: response.razorpay_order_id,
+                            razorpay_signature: response.razorpay_signature
+                        })
+                    });
+                },
+                "prefill": {
+                    "name": "Test User",
+                    "email": "test@example.com",
+                    "contact": "9999999999"
+                }
+            };
+            var rzp1 = new Razorpay(options);
+            rzp1.open();
+        }
+    </script>
+</body>
+</html>

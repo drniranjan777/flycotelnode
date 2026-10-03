@@ -1,0 +1,23 @@
+.banner_head h1 {
+    font-weight: 600 !important;
+}
+
+.banner_head p {
+    font-size: 17px;
+}
+
+.form-label {
+    font-size: 12px;
+}
+
+span.ant-select-selection-placeholder,
+input.from-control.input,
+input.ant-dropdown-trigger {
+    font-size: 14px;
+}
+
+@media (max-width: 991.9px){
+    .banner_head h1 {
+        font-size: 30px;
+    }
+}

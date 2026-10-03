@@ -1,0 +1,15 @@
+module.exports.authValidation = require('./auth.validation');
+module.exports.userValidation = require('./user.validation');
+module.exports.roleValidation = require('./role.validation');
+module.exports.cabValidation = require('./cab.validation');
+module.exports.cityValidation = require('./city.validation');
+module.exports.hotelValidation = require('./hotel.validation');
+module.exports.categoryValidation = require('./category.validation');
+module.exports.packageValidation = require('./package.validation');
+module.exports.indculdeValidation = require('./indculde.validation');
+module.exports.airportValidation = require('./airport.validation');
+module.exports.newsletterValidation = require('./newsletter.validation');
+module.exports.contactValidation = require('./contactDetail.validation');
+module.exports.travellerValidation = require('./traveller.validation');
+module.exports.flightValidation = require('./flight.validation');
+module.exports.bookingValidation= require('./booking.validation');

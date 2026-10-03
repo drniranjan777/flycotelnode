@@ -1,0 +1,24 @@
+
+
+.addButtoun{
+    @apply text-white bg-primary rounded-[25px]  gap-0 !important 
+}
+.addIcon{
+    @apply text-white text-[20px]
+}
+
+.submitButton{    
+    @apply mt-[16px] bg-primary text-white p-[8px] rounded-[30px] !important 
+}
+
+.Field{
+    @apply flex gap-3 items-baseline flex-wrap mt-[15px]
+}
+
+.dynamicInput{ 
+    @apply flex mt-[20px]
+}
+
+.dividing{
+    @apply flex-1 flex gap-2
+}

@@ -1,0 +1,271 @@
+#################login#####################
+POST http://localhost:8000/v1/auth/login
+Content-Type: application/json
+
+{
+    "email":"admin@gmail.com",
+    "password":"admin@123"
+}
+
+#################user create#####################
+POST http://3.109.160.75:8000/v1/auth/register
+Content-Type: application/json
+
+{
+    "email":"admin@gmail.com",
+    "password":"admin@123",
+    "name":"admin"
+}
+
+############Popular Destinations############
+GET http://3.109.160.75:8000/v1/citys?isPopular=true
+Content-Type: application/json
+Authorization: Basic eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MjQ3NTg4NzQsInVzZXJJZCI6MSwiaWF0IjoxNzI0NzU3MDc0fQ.KYX6LD0GXGIA-5lD1FpIgpUzyIuKY0ft3VQC_5P1ACM
+
+############category############
+GET http://3.109.160.75:8000/v1/category
+Content-Type: application/json
+Authorization: Basic eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MjQ3NTg4NzQsInVzZXJJZCI6MSwiaWF0IjoxNzI0NzU3MDc0fQ.KYX6LD0GXGIA-5lD1FpIgpUzyIuKY0ft3VQC_5P1ACM
+
+############get package by category############
+GET http://3.109.160.75:8000/v1/package?categoryId=1
+Content-Type: application/json
+Authorization: Basic eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MjkwMTYxMzUsInVzZXJJZCI6MSwiaWF0IjoxNzI5MDE0MzM1fQ.5M_u2WLbJc75Yb88PGtIkzu0lfTAtVMaV7LN-nQjuxU
+
+############get package by Flying To############
+POST http://3.109.160.75:8000/v1/newsletter
+Content-Type: application/json
+Authorization: Basic eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MjQ5MzMzODQsInVzZXJJZCI6MSwiaWF0IjoxNzI0OTMxNTg0fQ.d2aSXMmRO0HlpQjFnRnASR7wlcn3AA9BMvOFDrBP_Sg
+
+{
+  "email":"deepaksahu7201@gmail.com"
+}
+
+
+############get package by Flying To############
+# withFlight
+# "adults": 2,
+# "children": 0,
+# "infants": 0,
+# packageId
+# byCity
+GET http://localhost:8000/v1/package?categoryId=1
+Content-Type: application/json
+Authorization: Basic eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MjQ5NDU5NzMsInVzZXJJZCI6MSwiaWF0IjoxNzI0OTQ0MTczfQ.fZ8V-Mgb5RkGGtKYaCgUcvHW9sfFRRyOiQQuldPTL7c
+
+
+############Update user############
+PATCH http://3.109.160.75:8000/v1/users/1
+Content-Type: application/json
+Authorization: Basic eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MjQ3NjEyOTIsInVzZXJJZCI6MSwiaWF0IjoxNzI0NzU5NDkyfQ.r-Ac5GsyQAWpQA3kA9K7rVhNVU1iM9cnsbajNsI-Jh0
+
+{
+    "photo":"my address",
+    "dob":"8-10-2000"
+}
+
+
+##########get multiple ############
+GET http://localhost:8000/v1/cabs
+Content-Type: application/json
+Authorization: Basic eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MjQ5NDU5NzMsInVzZXJJZCI6MSwiaWF0IjoxNzI0OTQ0MTczfQ.fZ8V-Mgb5RkGGtKYaCgUcvHW9sfFRRyOiQQuldPTL7c
+
+
+
+#################cab#####################
+POST http://localhost:8000/v1/cabs
+Content-Type: application/json
+Authorization: Basic eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MjAyNjQxOTgsInVzZXJJZCI6MSwiaWF0IjoxNzE3NjcyMTk4fQ.qPmSmurPqZxirgKOHVVN2r3XFJOgXQYSb6H64svb1aA
+
+{
+    "name":"nexon",
+    "type":"suv",
+    "seats":6,
+    "day_rent":3000
+}
+
+##########
+GET http://3.109.160.75:8000/v1/cabs
+Content-Type: application/json
+Authorization: Basic eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MjAyNjQxOTgsInVzZXJJZCI6MSwiaWF0IjoxNzE3NjcyMTk4fQ.qPmSmurPqZxirgKOHVVN2r3XFJOgXQYSb6H64svb1aA
+
+#########
+PATCH http://3.109.160.75:8000/v1/cabs/2
+Content-Type: application/json
+Authorization: Basic eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MjAyNjQxOTgsInVzZXJJZCI6MSwiaWF0IjoxNzE3NjcyMTk4fQ.qPmSmurPqZxirgKOHVVN2r3XFJOgXQYSb6H64svb1aA
+{
+    "name":"new nexon"
+}
+
+############get package by Flying To############
+POST http://3.109.160.75:8000/v1/package/calculate-package-price
+Content-Type: application/json
+Authorization: Basic eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MjQ5MzExNjEsInVzZXJJZCI6MSwiaWF0IjoxNzI0OTI5MzYxfQ.A_W7R8kyOy4aCM3yZWfE2xhJ6tMWcaYdLZbgjmk_sVE
+
+{
+    "byCity":2,
+    "adults": 2,
+    "children": 0,
+    "infants": 0,
+    "priceRange": {
+        "min": 1000,
+        "max": 2000
+    }
+}
+
+###########
+DELETE http://3.109.160.75:8000/v1/cabs
+Content-Type: application/json
+Authorization: Basic eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MjAyNjQxOTgsInVzZXJJZCI6MSwiaWF0IjoxNzE3NjcyMTk4fQ.qPmSmurPqZxirgKOHVVN2r3XFJOgXQYSb6H64svb1aA
+
+#################cab#####################
+POST http://3.109.160.75:8000/v1/citys
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MjQ3NDM3NTcsInVzZXJJZCI6MSwiaWF0IjoxNzI0NzQxOTU3fQ.Oi-Jfs2r1Vuh36MU8J0Bru2inbp-V2r-tS6tXXen1Nc
+
+{
+    "name": "Madurai",
+    "code": "IXM",
+    "isPopularDestinations":true,
+    "image":"https://mdtforbackend.s3.ap-south-1.amazonaws.com/priya-singh-euPcmfnuOe8-unsplash.jpg"
+}
+
+####################
+GET http://3.109.160.75:8000/v1/citys?isPopularDestinations=true
+Content-Type: application/json
+Authorization: Basic eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MjAyNjQxOTgsInVzZXJJZCI6MSwiaWF0IjoxNzE3NjcyMTk4fQ.qPmSmurPqZxirgKOHVVN2r3XFJOgXQYSb6H64svb1aA
+
+###################
+GET http://localhost:8000/v1/citys/cities-with-package-count
+Content-Type: application/json
+Authorization: Basic eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MjE0NTM3NjIsInVzZXJJZCI6MSwiaWF0IjoxNzE4ODYxNzYyfQ.4FKYeiDGAx99Zii-nyRuC5uvvmJePRydKXEbr5t2208
+
+{
+    "isPopularDestinations":true
+}
+
+###################
+GET http://localhost:8000/v1/detail/travellers
+Content-Type: application/json
+Authorization: Basic eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MjQ5NTU4MzEsInVzZXJJZCI6MSwiaWF0IjoxNzI0OTU0MDMxfQ.f3_ZBfY6k87bTD3PpgmYDmDdjsYSKHQN2QFxQrCiYL8
+
+###################
+POST http://localhost:8000/v1/detail/travellers
+Content-Type: application/json
+Authorization: Basic eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MjQ5NTU4MzEsInVzZXJJZCI6MSwiaWF0IjoxNzI0OTU0MDMxfQ.f3_ZBfY6k87bTD3PpgmYDmDdjsYSKHQN2QFxQrCiYL8
+
+{"data":[{
+    "dateOfBirth":"2024-08-29T18:06:41.002Z",
+    "lastName":"deepak",
+    "firstName":"sahu",
+    "travellerType":"adult", 
+    "gender":"male",
+    "bookingId":1
+},{
+    "dateOfBirth":"2024-08-29T18:06:41.002Z",
+    "lastName":"deepak",
+    "firstName":"sahu",
+    "travellerType":"adult", 
+    "gender":"male",
+    "bookingId":1
+}]}
+
+###################
+GET http://localhost:8000/v1/detail/contacts
+Content-Type: application/json
+Authorization: Basic eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MjQ5NTU4MzEsInVzZXJJZCI6MSwiaWF0IjoxNzI0OTU0MDMxfQ.f3_ZBfY6k87bTD3PpgmYDmDdjsYSKHQN2QFxQrCiYL8
+
+###################
+POST http://localhost:8000/v1/detail/contacts
+Content-Type: application/json
+Authorization: Basic eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MjQ5NTU4MzEsInVzZXJJZCI6MSwiaWF0IjoxNzI0OTU0MDMxfQ.f3_ZBfY6k87bTD3PpgmYDmDdjsYSKHQN2QFxQrCiYL8
+
+{
+    "email":"deepaksahu7201@gmail.com",
+    "lastName":"deepak",
+    "firstName":"sahu",
+    "phoneNumber":"8964998188", 
+    "gender":"male",
+    "bookingId":1
+}
+
+
+############get package by Flying To############
+# withFlight
+# "adults": 2,
+# "children": 0,
+# "infants": 0,
+# packageId
+# byCity
+GET http://localhost:8000/v1/package?packageType=1
+Content-Type: application/json
+Authorization: Basic eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MjU5NjEyMTYsInVzZXJJZCI6MSwiaWF0IjoxNzI1OTU5NDE2fQ.TO3MI4aiehiwmOWuQl0EhpGmDDUMKhqb55V0ozXovQI
+
+
+############hotels-by-stars############
+GET http://localhost:8000/v1/hotel/hotels-by-stars/1
+Content-Type: application/json
+Authorization: Basic eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MjU5NjMyOTcsInVzZXJJZCI6MSwiaWF0IjoxNzI1OTYxNDk3fQ.pAUHDjfKxZGK7nHEDI37aNBlsnulruBEEkPwrOEqTEE
+
+############hotels-by-stars############
+GET http://localhost:8000/v1/hotel/hotels-by-stars/1
+Content-Type: application/json
+Authorization: Basic eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MjU5NjMyOTcsInVzZXJJZCI6MSwiaWF0IjoxNzI1OTYxNDk3fQ.pAUHDjfKxZGK7nHEDI37aNBlsnulruBEEkPwrOEqTEE
+
+
+#############################
+GET http://localhost:8000/v1/package?limit=10&page=1&packageId=1&packageType=1&adult=1&child=1&infant=1
+
+#############################
+GET http://localhost:8000/v1/package/calculate-hotel-price?packageId=1&person=2
+
+#############################
+GET http://localhost:8000/v1/package/calculate-cab-price?packageId=1&person=2
+
+###################
+GET http://localhost:8000/v1/citys/cities-with-package-count
+Content-Type: application/json
+
+###################
+GET http://localhost:8000/v1/category/category-package-count
+Content-Type: application/json
+
+
+###################
+GET http://localhost:8000/v1/flights?adult=1&child=1&infant=1&journeyType=1&flyingFrom=BLR&flyingTo=COK
+Content-Type: application/json
+
+###################
+GET http://localhost:8000/v1/air?cityId=1,7
+Content-Type: application/json
+
+
+#############################
+GET http://localhost:8000/v1/package?limit=10&page=1&packageType=1&adult=1&child=1&infant=1&flightIncluded=2&startDate=1970-01-01T00:00:02.012Z&endDate=1970-01-01T00:00:02.012Z&pricefrom=1&priceTo=40000
+
+
+
+###############################
+GET http://localhost:8000/v1/package/calculate-hotel-price?packageId=1&person=5
+
+
+#################################
+GET http://localhost:8000/v1/package/calculate-cab-price?packageId=1&person=1
+
+
+############get package by category############
+POST http://localhost:8000/v1/booking/create
+Content-Type: application/json
+Authorization: Basic eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJleHAiOjE3MjkwMTgyNDksInVzZXJJZCI6MSwiaWF0IjoxNzI5MDE2NDQ5fQ.7adzO7etTFp8iXcUfM-IX39nr9j-0qw4wlqsn5f8-5A
+
+{
+    "packageId":1,
+    "hotel":[],
+    "cab":{},
+    "adult":1,
+    "child":1,
+    "infant":1,
+    "total":200,
+    "startDate":"2024-10-15T18:20:05.374Z",
+    "endDate":"2024-10-15T18:20:05.374Z"
+}

@@ -1,0 +1,67 @@
+.modal-content {
+    border-radius: 30px;
+    width: 85%;
+    margin: auto;
+}
+
+.mdl_icn {
+    border: 1px solid rgb(205, 205, 205);
+    padding: 5px;
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    padding: 10px 5px;
+}
+
+.mdl_icn>span {
+    display: flex;
+    align-items: center;
+}
+
+.modal-content input[type="text"],
+.modal-content input[type="email"],
+.modal-content input[type="password"] {
+    padding-left: 40px;
+}
+
+.login_registration .icn {
+    top: 50%;
+    transform: translateY(-50%);
+    left: 14px;
+    font-size: 19px;
+}
+
+.login_registration .accnt-icn{
+    top: 72%;
+    transform: translateY(-50%);
+    left: 10px;
+    font-size: 19px;
+}
+
+.otp .inputs {
+    display: flex;
+    justify-content: center;
+}
+
+.otp input {
+    width: 15% !important;
+    height: auto;
+    border: none !important;
+    border-bottom: 2px solid gray !important;
+    border-radius: 0px !important;
+    padding: 0px 17px !important;
+    margin: 0px 7px;
+    font-size: 36px;
+    font-weight: 600;
+}
+
+.otp input:focus {
+    border: none !important;
+    border-bottom: 2px solid #ffbf1c !important;
+    box-shadow: none;
+}
+
+.login_registration .text-warning {
+    color: #FF8A00 !important;
+}

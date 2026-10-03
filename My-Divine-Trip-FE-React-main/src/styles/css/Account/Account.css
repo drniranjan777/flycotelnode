@@ -1,0 +1,145 @@
+/* .account .nav-tabs{
+    display: grid;
+    grid: 33% / auto auto auto;
+} */
+
+.navlink_scnd {
+  border-left: 1px solid #d5d5d5 !important;
+  border-right: 1px solid #d5d5d5 !important;
+}
+
+#apackages-tab {
+  border-right: none !important;
+}
+
+.nav-link {
+  width: 100%;
+  border-radius: 0px !important;
+  text-align: start;
+  font-weight: 500;
+  font-size: 12px;
+  color: black;
+}
+
+.nav-link:hover {
+  color: black;
+}
+
+.account_btn {
+  border: 1px solid #ffb811;
+  background: none;
+  border-radius: 4px;
+  font-size: 12px;
+  padding: 7px 29px;
+}
+.account_tab {
+  font-size: 18px !important;
+  font-weight: 500;
+}
+.account .nav-tabs .nav-link.active {
+  border-bottom: 3px solid #ffc130;
+}
+
+.account .line {
+  width: 40px;
+  height: 40px;
+  position: relative;
+}
+
+.account .line::after {
+  content: "";
+  width: 20px;
+  height: 1px;
+  background: rgb(119, 119, 119);
+  position: absolute;
+  top: 18px;
+  left: 12px;
+}
+
+.account .icn_date {
+  background: #ebf6f2;
+  color: #ffb811;
+  padding: 8px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 10px;
+  margin-right: 3px;
+}
+
+.account b {
+  font-size: 14px;
+  color: black;
+  font-weight: 500;
+}
+
+.account small {
+  font-size: 11px;
+}
+
+.account .box {
+  background: #ffb811;
+  padding: 10px;
+  border-radius: 15px;
+}
+
+.account .box_add {
+  border: 1px dashed #ffb811;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 15px;
+}
+
+.account .box_add .add_icn {
+  color: #ffb811;
+}
+
+.ticketContent {
+  color: #112211 !important;
+}
+.bookTicket {
+  background-color: #ffb800;
+  color: #112211;
+  font-size: 14;
+  font-weight: 500;
+  border-radius: 4px;
+  border-color: #ffb800;
+  height: 40px;
+  padding: 8px, 16px, 8px, 16px;
+}
+
+.account span,
+.account small {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 19px;
+  color: #112211;
+}
+
+@media screen and (min-device-width: 200px) and (max-device-width: 768px) {
+  .account_btn {
+    font-size: 9px;
+    padding: 3px 15px;
+  }
+
+  .account h6 {
+    font-size: 12px;
+  }
+
+  .account small,
+  .account b {
+    font-size: 10px;
+  }
+
+  .account .nav-link {
+    font-size: 10px;
+    padding: 3px 5px;
+  }
+
+  .account img {
+    width: 20px;
+  }
+}

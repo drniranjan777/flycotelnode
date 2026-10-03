@@ -1,0 +1,49 @@
+.mainHeading {
+  font-weight: 600;
+  color: #051036;
+  font-size: 30px;
+}
+
+.headingContent {
+  font-weight: 400;
+  color: #697488;
+  font-size: 16px;
+}
+.cardHeading {
+  font-weight: 500;
+  color: #051036;
+  font-size: 20px;
+}
+.subContent {
+  font-weight: 400;
+  color: #697488;
+  font-size: 14px;
+}
+.exceptional {
+  font-weight: 500;
+  color: #051036;
+  font-size: 14px;
+}
+.startingFrom {
+  font-weight: 500;
+  font-size: 14px;
+}
+.priceTag {
+  font-weight: 600;
+  font-size: 16px;
+  color: #ffb800;
+}
+.cabSubContent {
+  font-weight: 400;
+  font-size: 14px;
+  color: #697488;
+}
+.dot {
+  background-color: #697488;
+}
+.saveBtn {
+  color: black !important;
+  border: 2px solid #f7cc42;
+  background-color: #f7cc42 !important;
+  border-radius: 4px !important;
+}

@@ -1,0 +1,17 @@
+module.exports.authService = require('./auth.service');
+module.exports.userService = require('./user.service');
+module.exports.emailService = require('./email.service');
+module.exports.tokenService = require('./token.service');
+module.exports.roleService = require('./role.service');
+module.exports.cabService = require('./cab.service');
+module.exports.cityService = require('./city.service');
+module.exports.hotalService = require('./hotal.service');
+module.exports.categoryService = require('./category.service');
+module.exports.indculdeService = require('./indculde.service');
+module.exports.packageService = require('./package.service');
+module.exports.airportService = require('./airport.service');
+module.exports.uploadService = require('./upload.service');
+module.exports.newsletterService = require('./newsletter.service');
+module.exports.travellerContactService = require('./contactDetail.service');
+module.exports.flightService = require('./flight.service');
+module.exports.bookingService = require('./booking.service');

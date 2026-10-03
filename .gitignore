@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+
+# Environment files (secrets) — commit .env.example instead
+.env
+.env.*
+!.env.example
+
+# Build output
+build/
+dist/
+
+# Uploaded / generated files
+My-Divine-Trip-BE_Node-main/uploads/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# Local tooling and backups
+_backup/
+.claude/
+.DS_Store
+Thumbs.db

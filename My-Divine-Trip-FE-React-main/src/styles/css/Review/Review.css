@@ -1,0 +1,180 @@
+.chng_fligt {
+  color: #ffc200;
+}
+
+.review {
+  font-size: 14px;
+}
+
+.flight_dtl_header {
+  background: #f9f9f9;
+  padding: 10px 10px;
+  border-radius: 6px;
+  border-left: 2px solid #ffc200;
+  display: flex;
+  justify-content: space-between;
+}
+
+.review .btn_review > small {
+  color: #ffc200;
+}
+
+.review .nav-tabs .nav-link.active {
+  border-bottom: 3px solid #ffc130;
+}
+
+.review .btn_review:nth-child(2) {
+  border-right: 1px solid #eeeeee;
+  border-left: 1px solid #eeeeee;
+}
+
+.review .tab-content {
+  box-shadow: 0px 0px 5px 1px #e3e3e3;
+  border-radius: 13px;
+  padding: 12px;
+}
+
+.review .check_icn {
+  padding: 5px;
+  background: #c1f1dd;
+  color: #007e7d;
+  border-radius: 50%;
+  height: 17px;
+  width: 17px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 5px;
+}
+
+.minus_icn {
+  padding: 5px;
+  background: #f0d9b2;
+  color: #cf8100;
+  border-radius: 50%;
+  height: 17px;
+  width: 17px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-right: 5px;
+}
+
+.review .box {
+  padding: 10px;
+  border: 1px solid rgb(213, 213, 213);
+  border-radius: 8px;
+}
+
+.review .box.selected {
+  background: #fff2c1;
+}
+
+.review .checkbx {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+
+.review .hc_card {
+  border: 1px solid rgb(213, 213, 213);
+  height: 100%;
+  border-radius: 8px;
+}
+
+.review .content {
+  border-top: 1px solid rgb(213, 213, 213);
+  background: #fff2c1;
+}
+
+.review .bg-warning {
+  color: white;
+  font-size: 14px;
+  padding: 2px 8px;
+  border-radius: 4px;
+}
+
+.rv_box {
+  border: 1px solid rgb(213, 213, 213);
+  padding: 10px;
+  border-radius: 8px;
+}
+
+.review .btn_h {
+  background: rgb(202, 202, 202);
+  border-radius: 15px;
+  font-size: 12px;
+  padding: 5px 10px;
+  margin-right: 5px;
+}
+
+/* .contact_dtl {
+  padding: 0% 8%;
+} */
+
+.contact_dtl input,
+.contact_dtl select {
+  border: none;
+  background: #fafafa;
+  border-radius: 3px !important;
+}
+
+.contact_dtl .btn_uni {
+  color: white;
+  background: black;
+  border-radius: 3px;
+  font-size: 11px;
+  padding: 10px 40px;
+}
+.subHeading {
+  font-size: 15px;
+  font-weight: 500;
+}
+.font400Class {
+  font-weight: 400;
+}
+.font500Class {
+  font-weight: 500 !important;
+}
+.font600Class {
+  font-weight: 600;
+  line-height: 27px;
+}
+
+.fireColor {
+  color: #aaaaaa;
+}
+.locationTextColor {
+  color: #333333;
+}
+.longLayover {
+  width: 450px;
+  height: 33px;
+  border-radius: 26px;
+  background: #ffe0e0;
+  text-align: center;
+}
+.fireTab {
+  font-weight: 600;
+  color: #112211;
+}
+.perAdult {
+  color: #000000;
+}
+.btnText {
+  font-size: 16px !important;
+  font-weight: 400;
+}
+.alloffer {
+  background-color: #f3f3f3 !important;
+  border-color: #000000 !important;
+  border: 1px solid;
+}
+.bankOffer {
+  background-color: #e6e6e6 !important;
+  border-color: #e6e6e6 !important;
+  border: 1px solid;
+}
+.border-none {
+  border: "#fafafa" !important;
+}

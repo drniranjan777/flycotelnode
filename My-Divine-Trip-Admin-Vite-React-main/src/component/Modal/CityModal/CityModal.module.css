@@ -1,0 +1,11 @@
+
+.addButtoun{
+    @apply text-white bg-primary rounded-[25px]  gap-0 !important 
+}
+.addIcon{
+    @apply text-white text-[20px]
+}
+
+.submitButton{    
+    @apply mt-[16px] bg-primary text-white p-[8px] rounded-[30px] !important 
+}

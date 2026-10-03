@@ -1,0 +1,47 @@
+.packages .btn_crd {
+    background: #FFE181;
+    color: #444444;
+    font-weight: 400;
+    padding: 1px 9px;
+    font-size: 14px;
+    border: 1px solid #989795;
+    border-radius: 4px;
+    margin-right: 3px;
+}
+
+.packages ul li {
+    color: rgb(67, 67, 67);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 2px 0px;
+}
+
+.packages ul {
+    padding-left: 18px
+}
+
+.packages img {
+    border-radius: 6px;
+    object-fit: fill;
+    width: 100%;
+    height: auto;
+}
+
+.packages .offr {
+    background: #FFB800;
+    color: white;
+}
+
+.packages .srt_btn {
+    display: inline-flex;
+    justify-content: baseline;
+    align-items: center;
+    background: #3554D10D;
+    color: #3554D1;
+    padding: 5px 13px;
+    border-radius: 20px;
+    font-weight: 500;
+}
+.offcanvas-bottom {
+    height: 70vh !important;
+}

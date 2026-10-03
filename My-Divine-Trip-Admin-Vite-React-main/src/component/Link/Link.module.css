@@ -1,0 +1,15 @@
+.linkHeader{
+    @apply px-12 py-8 
+}
+
+.linkChildDiv{
+    @apply flex  p-2 rounded-[10px] gap-[10px] items-center mt-[15px] hover:bg-primary hover:text-white
+}
+
+.linkIcon{
+
+}
+
+.linkText{
+    @apply font-medium
+}

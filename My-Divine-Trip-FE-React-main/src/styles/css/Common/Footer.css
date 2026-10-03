@@ -1,0 +1,86 @@
+.f_icn {
+  font-size: 22px;
+  color: #f7cc42;
+  /* margin-right: 20px; */
+}
+
+.footer {
+  border-bottom: 2px solid #e3e3e3;
+}
+
+.ftr_section {
+  border-top: 2px solid #e3e3e3;
+  margin: 3% 0px;
+}
+
+.cpy_right {
+  color: black;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.footer p {
+  font-size: 14px;
+}
+
+.ftr_btn label {
+  display: none;
+}
+
+.ftr_btn {
+  position: relative;
+}
+
+.ftr_btn button {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  background: #f7cc42;
+  color: white;
+  border: navajowhite;
+  padding: 9.6px 16px;
+  font-size: 13px;
+  border-radius: 6px;
+  height: 100%;
+}
+
+.footer .form-control::placeholder {
+  color: #181433 !important;
+}
+
+.footer .form-control {
+  background: #eeeeff !important;
+  outline: none;
+  border: none !important;
+  border-radius: 10px;
+}
+
+.form-control:focus {
+  border: none !important;
+  box-shadow: none;
+}
+
+.footer img {
+  height: 45px;
+  width: auto;
+}
+
+.footer p {
+  font-weight: 600;
+}
+
+.footer p.mt-3 {
+  font-size: 16px;
+  color: #757095;
+  font-weight: 500;
+}
+
+.footer .ant-select-selector,
+.footer .from-control,
+.footer .ant-form-item-control-input input {
+  border: none !important;
+  background: #eeeeff;
+}
+@media (max-width:"768px"){
+
+}

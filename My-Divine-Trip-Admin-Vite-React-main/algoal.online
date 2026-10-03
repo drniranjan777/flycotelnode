@@ -1,0 +1,71 @@
+server {
+    listen 443 ssl;
+    listen [::]:443 ssl;
+
+    server_name algoal.online www.algoal.online;
+
+    ssl_certificate /etc/letsencrypt/live/algoal.online/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/algoal.online/privkey.pem;
+    include /etc/letsencrypt/options-ssl-nginx.conf;
+    ssl_dhparam /etc/letsencrypt/ssl-dhparams.pem;
+
+    # Root project (Main PHP app at root "/")
+    root /var/www/html;
+    index index.html index.htm index.php;
+
+    # Handle requests for the main PHP project at root (/)
+    location / {
+        try_files $uri $uri/ /index.php;
+    }
+
+    # Handle React project under /user
+    location /user/ {
+        root /var/www/html;  # Base directory where the React build is located
+        index index.html;
+        try_files $uri /user/index.html;  # Serve SPA fallback for React
+    }
+
+    # Handle Admin PHP project under /admin
+    # location /admin/ {
+        # root /var/www/html;  # Directory containing the Admin PHP app
+        # index index.html index.php;
+        # try_files $uri /admin/index.php /admin/index.html;  # PHP or SPA fallback
+    # }
+
+    # Handle React project under /admin/panel
+    location /admin/panel/ {
+        root /var/www/html;  # Directory for the React build files
+        index index.html;
+        try_files $uri /admin/panel/index.html;  # Serve SPA fallback for React
+    }
+
+    # PHP handling for dynamic content
+    location ~ \.php$ {
+        include snippets/fastcgi-php.conf;
+        fastcgi_pass unix:/run/php/php8.1-fpm.sock;
+        fastcgi_param SCRIPT_FILENAME $document_root$fastcgi_script_name;
+        include fastcgi_params;
+    }
+
+    # Deny access to hidden files like .htaccess
+    location ~ /\.ht {
+        deny all;
+    }
+
+    # Serve static assets with caching
+    location ~* \.(?:ico|css|js|gif|jpe?g|png|woff2?|eot|ttf|svg|webp)$ {
+        root /var/www/html;
+        expires 6M;
+        access_log off;
+        add_header Cache-Control "public";
+    }
+
+    # Redirect HTTP to HTTPS
+    error_page 404 /404.html;
+
+    # Optional: Custom error pages
+    error_page 500 502 503 504 /50x.html;
+    location = /50x.html {
+        root /usr/share/nginx/html;
+    }
+}

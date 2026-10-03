@@ -1,0 +1,111 @@
+.vacation_card {
+    position: relative;
+    cursor: pointer;
+    /* border: 1px solid #D8D8D8; */
+    border-radius: 18px;
+    overflow: hidden;
+}
+
+.vacation_card .crd-img {
+    width: 100%;
+}
+
+.offr {
+    background: #790000;
+    color: white;
+    padding: 6px 15px;
+    text-transform: uppercase;
+    border-radius: 0px 5px 5px 0px;
+    font-size: 12px;
+    position: absolute;
+    /* top: 15px; */
+    left: 0px;
+}
+
+.hrt {
+    box-shadow: 0px 0px 4px 1px gray;
+    background: white;
+    height: 25px;
+    width: 25px;
+    text-align: center;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    border-radius: 50%;
+    position: absolute;
+    top: 18px;
+    right: 10px;
+}
+
+.slick-dots {
+    bottom: 4px;
+}
+
+.vacation_card .slick-dots li.slick-active button:before {
+    opacity: .75;
+    color: white;
+}
+
+.vacation_card .slick-prev:before,
+.slick-next:before {
+    display: none;
+}
+
+.vacation .head button.nav-link {
+    font-size: 14px;
+    background: #F5F5F5;
+    color: black;
+    border-radius: 3px !important;
+}
+
+.vacation .nav-tabs .nav-link.active {
+    background: #FFB800;
+    color: white;
+}
+
+.vacation_card .head h5 {
+    margin-top: 8px;
+    color: #051036;
+    font-size: 16px;
+    font-weight: 500 !important;
+}
+
+.vacation_card .head div {
+    color: #697488;
+    font-size: 14px;
+}
+
+.vcimg_wrapper {
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.vcimg_wrapper .crd-img {
+    transition: .4s;
+}
+
+.vacation_card:hover .crd-img {
+    transform: scale(1.2);
+    transition: .4s;
+}
+
+.vacation_card .head h6 {
+    font-size: 18px;
+    margin-bottom: 6px;
+    font-weight: 500 !important;
+    line-height: 29px;
+    color: #051036;
+    display: inline;
+}
+
+.hover_line{
+    /* padding-bottom: 3px; */
+    background-image: linear-gradient(transparent 27px, rgb(0, 0, 0) 22px);
+    background-size: 0;
+    background-repeat: no-repeat;
+    transition: background-size 0.3s cubic-bezier(0.785, 0.135, 0.15, 0.86) 0s;
+}
+
+.vacation_card:hover .hover_line {
+    background-size: 100%;
+}

@@ -1,0 +1,22 @@
+.hcard {
+    transition: .4s;
+    padding: 34px;
+    border-radius: 4px;
+    margin: 8px;    
+}
+
+.hcard:hover {
+    box-shadow: 0px 0px 12px 1px #ebebeb;
+}
+
+.why_choose .hcard h5 {
+    font-weight: 600 !important;
+    font-size: 18px;
+    color: black;
+}
+
+.why_choose .hcard p {
+    font-size: 15px;
+    color: #697488;
+    padding: 0px 5%;
+}

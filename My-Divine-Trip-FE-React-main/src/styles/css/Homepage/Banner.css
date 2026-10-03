@@ -1,0 +1,403 @@
+/* ============================ navbar css start ============================ */
+.home_banner {
+  position: relative;
+  background: url(/public/assets/images/banner.png) no-repeat center;
+  height: 600px;
+  width: 100%;
+  background-size: cover;
+}
+.home_banner:before {
+  content: "";
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  width: 100%;
+  height: 100%;
+  background: rgb(0 0 0 / 40%);
+}
+.home_banner .banner_content h1 {
+  font-size: 2.5rem;
+  font-weight: 600;
+}
+.home_banner .banner_content p {
+  font-size: 17px;
+}
+
+.home_navbar {
+  position: absolute;
+  top: 0px;
+  left: 0px;
+  z-index: 6;
+  width: 100%;
+}
+
+/* a.nav-link {
+  color: white;
+  font-size: 16px;
+}
+
+a.nav-link.active {
+  color: #f7cc42 !important;
+} */
+
+li.nav-item {
+  padding: 0px 10px;
+}
+
+.navbar-brand img {
+  max-width: 110px;
+  height: 60px;
+}
+
+.home_banner > img {
+  filter: brightness(60%);
+}
+
+ul.navbar-nav.me-auto.mb-2.mb-lg-0 {
+  width: 100%;
+  display: flex;
+  justify-content: end;
+}
+
+.navbar-toggler-icon {
+  background-image: none;
+  color: white;
+}
+
+.navbar-toggler {
+  border: none;
+}
+
+.navbar-toggler:focus {
+  box-shadow: none;
+}
+
+/* ==================== navbar css start ==================== */
+
+/* ============================ banner_content css start ============================ */
+
+.banner_content {
+  position: absolute;
+  top: 15%;
+  width: 100%;
+  left: 0px;
+  text-align: center;
+  color: white;
+}
+
+/* ===================================== banner form ======================================== */
+
+.banner_form .nav-tabs .nav-link.active,
+.nav-tabs .nav-item.show .nav-link {
+  border-color: white;
+  border-bottom: 5px solid #ffc130;
+}
+
+.tab_btn {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  color: #112211;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.tab_icn {
+  margin-right: 5px;
+  font-size: 18px;
+}
+
+.nav-link.active .tab_text,
+.nav-link .tab_text {
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.nav-tabs .nav-link:hover,
+.nav-tabs .nav-link:focus {
+  border: none;
+  isolation: initial;
+}
+
+.nav-tabs {
+  border-bottom: none;
+}
+
+.nav-link:focus-visible {
+  box-shadow: none;
+}
+
+.ant-checkbox-checked .ant-checkbox-inner {
+  background-color: #f7cc42;
+  border-color: #f7cc42;
+}
+
+:where(.css-dev-only-do-not-override-11xg00t).ant-checkbox-wrapper:not(
+    .ant-checkbox-wrapper-disabled
+  ):hover
+  .ant-checkbox-checked:not(.ant-checkbox-disabled)
+  .ant-checkbox-inner {
+  background-color: #f7cc42;
+  border-color: #f7cc42 !important;
+}
+
+:where(.css-dev-only-do-not-override-11xg00t).ant-checkbox-wrapper:not(
+    .ant-checkbox-wrapper-disabled
+  ):hover
+  .ant-checkbox-inner,
+:where(.css-dev-only-do-not-override-11xg00t).ant-checkbox:not(
+    .ant-checkbox-disabled
+  ):hover
+  .ant-checkbox-inner {
+  border-color: #f7cc42 !important;
+}
+
+.banner_field {
+  /* border: 1px solid gray; */
+  /* border-radius: 6px; */
+  position: relative;
+  height: 45px;
+}
+.banner_form  .ant-picker-input input {font-size: 13px;}
+
+.banner_field .form-label {
+  position: absolute;
+  z-index: 1;
+  background: white;
+  top: -13px;
+  left: 11px;
+  margin: 0px;
+  padding: 0 8px;
+  font-size: 15px;
+  color: #051036;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+.banner_form {
+  position: absolute;
+  top: 50%;
+  background: transparent;
+  width: 100%;
+  max-width: calc(100% - 100px);
+  margin: 0 auto;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.banner_form > .banner_form_inner {
+  max-width: 1200px;
+  background: white;
+  border-radius: 10px;
+  padding: 24px;
+  margin: 0 auto;
+  /* box-shadow: 0px 2px 6px 1px #e4e4e4; */
+}
+.banner_form > .banner_form_inner .nav-tabs {
+  margin: 0 -20px;
+}
+.banner_form .banner_form_flight {
+  margin-top: 25px;
+  margin-bottom: 10px;
+}
+.banner_form .banner_form_flight .ant-radio-wrapper {
+  margin-right: 15px;
+}
+.banner_form .banner_form_flight .ant-radio-wrapper-checked {
+  padding: 2px 5px;
+  background-color: rgb(247, 204, 66, 0.4);
+  border-radius: 30px;
+}
+.banner_form .banner_form_flight .ant-radio-wrapper-checked span {
+  font-weight: 700;
+}
+@media (max-width: 991px) {
+  .home_navbar {
+    position: inherit;
+  }
+  .banner_form {
+    position: initial;
+    transform: translate(0, 0);
+    max-width: 100%;
+  }
+  .banner_content {
+    position: relative;
+    top: 0;
+    width: 100%;
+    left: 0;
+    text-align: center;
+    color: white;
+  }
+  .home_banner {
+    height: auto;
+  }
+  .home_banner .banner_content h1 {
+    font-size: 20px;
+  }
+  .home_banner .banner_content p {
+    font-size: 16px;
+  }
+  .ant-picker-dropdown .ant-picker-date-panel {
+    width: 300px !important;
+  }
+}
+.show_btn {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 3px;
+  padding: 12px;
+  /* font-size: 18px; */
+}
+.show_btn:focus,
+.show_btn:active {
+  background-color: #e6b821 !important;
+  border: 0;
+}
+.show_btn:hover {
+  background-color: #e6b821;
+}
+
+.show_btn .icn {
+  font-size: 15px;
+}
+
+.bdr .ant-radio-wrapper {
+  border-right: 1px solid #e6e6e6;
+  padding: 6px 10px;
+  margin-right: 0;
+}
+.bdr .ant-radio-wrapper-checked {
+  background-color: rgb(247, 204, 66, 0.3);
+  border-radius: 6px 0 0 6px;
+}
+.bdr .ant-radio-wrapper span:nth-child(2) {
+  font-size: 12px;
+  line-height: 16px !important;
+  line-height: 12px;
+}
+.bdr:last-child .ant-radio-wrapper {
+  border-right: 0;
+}
+
+/* //Customize css of banner  */
+.paxCol_left .header_name {
+  font-size: 15px;
+}
+.paxCol_right .Counter {
+  font-size: 16px;
+}
+
+@media (max-width: 991.9px) {
+  .navbar-brand img {
+    height: 45px;
+  }
+  .navbar-collapse {
+    background-color: #00000048;
+    backdrop-filter: blur(10px);
+  }
+  /* .home_banner .banner_img{
+    height: 760px;
+  } */
+}
+.ant-dropdown-menu {
+  padding: 10px !important;
+}
+.ant-dropdown-menu .paxCol {
+  cursor: pointer;
+  border-radius: 8px;
+}
+.ant-dropdown-menu .paxCol:hover {
+  background-color: rgb(221, 221, 221, 0.5);
+}
+
+@media (max-width: 380px) {
+  .nav-link.active .tab_text,
+  .nav-link .tab_text {
+    font-size: 14px;
+  }
+}
+
+/* ==mobile flight fliter for package & flight== */
+.from-flt span,
+.to-flt span,
+.flt-dep span,
+.flt-pkg-typ span,
+.flt-pax span,
+.fare-typ span {
+  font-size: 14px;
+  color: #808080;
+  font-weight: 400;
+}
+.mob-pkg-flt-component .ant-select-selector,
+.mob-pkg-flt-component .ant-picker-outlined {
+  border: 0 !important;
+  padding: 0 !important;
+  box-shadow: none !important;
+}
+.mob-pkg-flt-component .ant-select-arrow {
+  display: none !important;
+}
+.fare-typ button {
+  max-width: max-content;
+  border-color: #d8d8d8;
+  background-color: #fff;
+}
+.fare-typ button.active {
+  background-color: #fcf9ef;
+  color: #f7cc42;
+  border-color: #f7cc42;
+}
+
+.w-max {
+  width: max-content;
+}
+.mob-pkg-flt-component .flt-dep input,
+.mob-pkg-flt-component .flt-dep input::placeholder {
+  font-size: 20px;
+  font-weight: 500;
+  color: #000;
+  padding: 0 !important;
+}
+
+.mob-pkg-flt-component span.ant-select-selection-item,
+.mob-pkg-flt-component .ant-select-selection-placeholder,
+.mob-pkg-flt-component .ant-select-selection-placeholder,
+.mob-pkg-flt-component .flt-pax p,
+.fare-typ p {
+  font-size: 20px;
+  font-weight: 500;
+  color: #000 !important;
+  padding: 0 !important;
+  opacity: 1;
+}
+.date-pck-end input {
+  text-align: end;
+}
+.flt-pkg-typ p {
+  font-size: 12px;
+  color: #a3a2a2;
+}
+/* Hide scrollbar for Chrome, Safari and Opera */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge and Firefox */
+.hide-scrollbar {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+.ant-select-open span.loc-icon,
+.ant-select-open small {
+  display: none !important;
+}
+.ant-select-open span.loc-icon,
+.ant-select-open small {
+  display: none !important;
+}
+
+.profile-btn button:hover, .profile-btn button.show, .profile-btn button:active {
+  color: #000 !important;
+}
+.profile-btn button::after{display: none;}

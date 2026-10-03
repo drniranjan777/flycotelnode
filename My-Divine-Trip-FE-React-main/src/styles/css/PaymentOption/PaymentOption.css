@@ -1,0 +1,129 @@
+/* -----------------------------------Main css start---------------------------------- */
+
+.main .nav-link {
+  text-align: start;
+  color: #780000;
+  font-weight: 500;
+  margin-top: 8px;
+}
+
+.main .nav-pills .nav-link.active,
+.nav-pills .show > .nav-link {
+  color: var(--bs-nav-pills-link-active-color);
+  background-color: #ffe89f;
+  color: #780000;
+}
+
+.main .pay_box {
+  border: 1px solid #e6e6e6;
+  border-radius: 8px;
+  padding: 15px 10px;
+  font-size: 14px;
+}
+
+.main .pay_h {
+  font-weight: 500;
+}
+
+.main .edt_btn {
+  color: #780000;
+  font-weight: 500;
+  font-size: 14px;
+}
+
+.QRbtn {
+  margin-left: -135px;
+  background-color: #3366cc;
+  color: black;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 5px 7px;
+  border-radius: 5px;
+  border-color: #3366cc;
+}
+.payNowBtn {
+  background-color: #ffb800;
+  border-radius: 4px;
+  width: 100px;
+  color: #ffffff;
+  border-color: #ffb800;
+  height: 40px;
+}
+
+/* -----------------------------------Main css end------------------------------------ */
+
+/* ----------------------------------DC_card start------------------------------------ */
+.main input[type="text"],
+.login_registration input[type="text"],
+.login_registration input[type="password"],
+.login_registration input[type="email"],
+select {
+  width: 100%;
+  border: 1px solid #e6e6e6;
+  padding: 7px 9px;
+  border-radius: 8px;
+  height: 50px;
+}
+
+.main label {
+  font-size: 14px;
+  color: gray;
+  margin-top: 15px;
+  margin-bottom: 7px;
+}
+
+.login_registration .btn-uni {
+  background: linear-gradient(82.47deg, #ffe8ad -9.57%, #ffb800 117.91%);
+  color: white;
+  padding: 15px;
+  width: 100%;
+  border-radius: 10px;
+}
+
+.login_registration label {
+  font-size: 16px;
+  color: rgb(0, 0, 0);
+  margin-top: 15px;
+  margin-bottom: 7px;
+}
+
+.main .d_cards {
+  top: 38px;
+  right: 23px;
+  font-size: 24px;
+}
+
+.visa {
+  font-size: 26px;
+}
+
+/* ----------------------------------DC_card end-------------------------------------- */
+
+/* -----------------------------------UPI start--------------------------------------- */
+.qr_btn {
+  background: #3366cc;
+  color: white;
+}
+
+/* -----------------------------------UPI end--------------------------------------- */
+
+/* ---------------------------------net banking start-------------------------------- */
+
+.net_banking .slct_bnk {
+  border: 1px solid #e6e6e6;
+  border-radius: 4px;
+  padding: 5px;
+  display: flex;
+  align-items: center;
+}
+
+.net_banking img.img-fluid.ms-1 {
+  height: 30px;
+  width: auto;
+}
+
+/* ---------------------------------net banking end---------------------------------- */
+
+.text-secondry {
+  color: #999999;
+}

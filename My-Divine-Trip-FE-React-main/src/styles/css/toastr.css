@@ -1,0 +1,146 @@
+#toast-container {
+  position: fixed;
+  top: 0;
+  /* display: flex; */
+  right: 0;
+  justify-content: end;
+  z-index: 999999;
+  pointer-events: none;
+  padding: 1.25rem;
+}
+
+.toastr {
+  position: relative;
+  pointer-events: auto;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  border-radius: 4px;
+  opacity: 1;
+  border-left: 4px solid transparent;
+  padding: 1.25rem 4.5rem 1.25rem 1.25rem;
+  width: 430px;
+  max-width: 100%;
+  font-size: 0.875rem;
+  line-height: 1.3rem;
+}
+
+.is-dark .toastr {
+  background: darkcyan;
+  color: #ffffff;
+}
+
+.toastr:not(:last-child) {
+  margin-bottom: 0.75rem;
+}
+
+.toast-success {
+  border-color: #28a745;
+}
+
+.toast-success .icon {
+  color: #28a745;
+}
+
+.toast-error {
+  border-color: #dc3545;
+}
+
+.toast-error .icon {
+  color: #dc3545;
+}
+
+.toast-info {
+  border-color: #17a2b8;
+}
+
+.toast-info .icon {
+  color: #17a2b8;
+}
+
+.toast-warning {
+  border-color: #ffc107;
+}
+
+.toast-warning .icon {
+  color: #ffc107;
+}
+
+.toastr-icon {
+  position: absolute;
+  left: 1.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.toastr-icon + .toastr-text {
+  padding-left: 2.35rem;
+}
+
+.toastr h4,
+.toastr h5,
+.toastr h6 {
+  margin-bottom: 0.35rem;
+  font-size: 1rem;
+}
+
+.is-dark .toastr h4,
+.is-dark .toastr h5,
+.is-dark .toastr h6 {
+  color: #ffffff;
+}
+
+.toast-close-button {
+  position: absolute;
+  right: 12px;
+  top: 60%;
+  transform: translateY(-50%);
+  display: inline-block;
+  height: 32px;
+  width: 32px;
+  cursor: pointer;
+}
+
+.toast-close-button:after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: transparent;
+  font-size: 18px;
+  line-height: 32px;
+  width: 100%;
+  text-align: center;
+}
+
+.is-dark .toast-close-button:after {
+  color: #dbdfea;
+}
+
+.toast-progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 4px;
+  background-color: #000000;
+  opacity: 0.4;
+  filter: alpha(opacity=40);
+}
+
+.toast-title {
+  font-weight: bold;
+}
+
+.toast-message {
+  word-wrap: break-word;
+}
+
+.toast-message a,
+.toast-message label {
+  color: #101010;
+}
+
+.toast-message a:hover {
+  color: #cccccc;
+  text-decoration: none;
+}

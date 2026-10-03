@@ -1,0 +1,346 @@
+.header_fl {
+  /* position: fixed; */
+  width: 100%;
+  top: 0;
+  left: 0;
+  z-index: 999;
+  padding: 10px 0px;
+  background-color: #ffffff;
+  box-shadow: 0px 0px 10px 2px #dedede;
+}
+
+.header_fl .nav-link.active {
+  border-bottom: 3px solid #ffc130;
+  background-color: transparent;
+}
+.header_fl .inner_tab .nav-link.active {
+  color: #fff;
+  background-color: #ffc130;
+  border-bottom: none;
+}
+.header_fl .inner_tab .nav-item {
+  color: #fff;
+  border: 2px solid #ffc130;
+}
+
+.tab_content {
+  margin-top: 20px;
+  padding: 15px;
+  /* box-shadow: 0px 0px 10px 2px #eeeeee; */
+  border-radius: 10px;
+}
+.packageFilter {
+  padding: 20px;
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.15);
+  position: sticky;
+  top: 110px;
+}
+.mobilePackageFilter {
+  padding: 0px;
+  background-color: #fff;
+  border-radius: 8px;
+  /* box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.15); */
+  position: sticky;
+  top: 110px;
+}
+.time {
+  /* box-shadow: 0px 0px 3px 0px #e3e3e3; */
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+  padding: 5px;
+}
+
+.fillter {
+  /* margin-top: 30px; */
+  font-size: 12px;
+  padding: 17px 10px;
+}
+
+/* ----------------------------table css start----------------------- */
+table {
+  width: 100%;
+}
+
+table th {
+  font-size: 12px;
+  font-weight: 400;
+  color: gray;
+}
+
+.tbl_header th {
+  background: #f7f7f7;
+  padding: 10px 0px;
+}
+
+table b {
+  font-size: 20px;
+  color: #780000;
+}
+
+.batch {
+  position: absolute;
+  padding: 1px 4px;
+  top: 3px;
+  right: 3px;
+  border-radius: 6px;
+  color: #c30000;
+  background: #fff2f2;
+  font-size: 10px;
+  font-weight: 500;
+}
+
+.line-findFlight::after {
+  right: 0px;
+}
+
+.flight_dtl {
+  position: absolute;
+  width: 100%;
+  left: 0px;
+  margin-top: 10px;
+  border: 1px solid #d0d0d0;
+  padding: 10px;
+  border-radius: 7px;
+}
+
+.devider {
+  position: absolute;
+  top: -11px;
+  left: 155px;
+  padding: 0px 90px;
+  background: #fff2f2;
+  color: gray;
+  font-size: 13px;
+  border-radius: 5px;
+}
+
+.pln_icn {
+  color: #ffc130;
+  position: relative;
+}
+/* .pln_icn::after {
+  position: absolute;
+  content: "";
+  width: 100%;
+  height: 1px;
+  left: 0;
+  top: 10px;
+  border-bottom: 1px dashed #ddd;
+} */
+
+.tblpln_line {
+  height: 1px;
+  width: 100%;
+  border-bottom: 1px dashed #767676;
+  position: absolute;
+  top: 13px;
+  z-index: -1;
+}
+
+/* ----------------------------table css end----------------------- */
+
+/* flight listing return */
+
+.flr_ftr {
+  background: #780000;
+  color: white;
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.flr_ftr span,
+.flr_ftr div {
+  font-size: 14px;
+  font-weight: 300;
+}
+
+.flr_ftr .line::after {
+  height: 28px;
+  top: 5px;
+}
+
+.flr_ftr .btn_uni {
+  padding: 0px 10px;
+  color: white;
+}
+
+.btn_return {
+  font-size: 10px;
+  color: white;
+  padding: 3px 19px;
+  border-radius: 3px;
+}
+
+.btn_return:hover {
+  font-size: 10px;
+  color: #ffc130 !important;
+  padding: 3px 19px;
+  border-radius: 3px;
+}
+/* .return_table_line {
+  width: 97px;
+} */
+/* ===== details css ===== */
+
+.head_dtl {
+  font-size: 12px;
+  border-bottom: 1px solid rgb(239, 239, 239);
+  padding-bottom: 4px;
+  margin-bottom: 4px;
+}
+
+.divider {
+  position: relative;
+  height: 30px;
+}
+
+.divider::after {
+  content: "";
+  top: 15px;
+  width: 100%;
+  position: absolute;
+  height: 0.5px;
+  background: #d7d7d7;
+  margin: 0px 0px;
+}
+
+.long_layover {
+  background: #ffe0e0;
+  border-radius: 3px;
+  color: #4d4d4d;
+  position: absolute;
+  top: 3px;
+  left: 23%;
+  /* padding: 1px 100px; */
+  text-align: center;
+  font-size: 14px;
+  z-index: 1;
+  width: 50%;
+}
+
+.tbl_return .pln_icn {
+  transform: rotate(180deg);
+}
+
+.tbl_wrapper {
+  border: 1px solid #bbbbbb;
+  border-radius: 5px;
+  padding: 15px;
+  margin: 15px 0px;
+}
+.tbl_wrapper-show {
+  background: rgb(239, 245, 252);
+  border: 1px solid rgb(51, 102, 204);
+  border-radius: 3px;
+  z-index: 1;
+  position: relative;
+}
+.tbl_wrapper-inner {
+  border: 0;
+  padding: 0;
+}
+
+.flightListing_div {
+  line-height: 15px;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+.font-14 {
+  font-size: 14px;
+}
+
+.fl_btn {
+  cursor: pointer;
+  font-size: 10px;
+}
+
+.return .btn {
+  padding: 5px;
+}
+
+.return_table_line::after {
+  content: "";
+  background: #b4b4b4;
+  height: 75px !important;
+  width: 1px;
+  position: absolute;
+  top: 0px;
+  right: 0px;
+}
+
+.return_table .batch {
+  position: absolute;
+  padding: 1px 4px;
+  top: -14px;
+  right: -12px;
+  border-radius: 6px;
+  color: #c30000;
+  background: #fff2f2;
+  font-size: 9px;
+  font-weight: 500;
+}
+
+.return_icn .return_table .pln_icn {
+  transform: rotate(180deg);
+}
+
+.fs-14 {
+  font-size: 14px;
+}
+
+.text_seco {
+  color: gray !important;
+}
+.rangeSlider {
+  .ant-slider-track {
+    background: #f7cc42;
+    height: 4px;
+  }
+}
+.heading {
+  background: #f7f7f7;
+}
+.flight-dtl-tbl tr {
+  border-bottom: 1px solid #d0d0d0;
+  width: 100%;
+}
+button.flight-fliter {
+  border: 1px solid #f7cc42 !important;
+  padding: 8px 14px;
+  border-radius: 50px;
+  color: #f7cc42;
+}
+@media (max-width: 767px) {
+  .fs-20 {
+    font-size: 16px;
+  }
+  .flt-logo {
+    width: 30px;
+  }
+}
+@media (max-width: 991px) {
+  .return-flt .flt-code {
+    font-size: 10px;
+  }
+  .return_table_line::after {
+    display: none;
+  }
+  .packageFilter {
+    padding: 0px;
+  }
+  .tbl_wrapper {
+    border: 0;
+    border-bottom: 1px solid #bbbbbb;
+    border-radius: 0;
+    padding: 0px;
+    margin: 15px 5px 0px 5px;
+  }
+}
+@media (min-width: 992px) {
+  .border-lg-0 {
+    border: 0 !important;
+  }
+}

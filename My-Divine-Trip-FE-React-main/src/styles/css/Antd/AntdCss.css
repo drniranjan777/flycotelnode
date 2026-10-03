@@ -1,0 +1,169 @@
+:root {
+  --rs-gray-200: #79747e;
+}
+
+.rs-picker.rs-picker-daterange.rs-picker-default.rs-picker-toggle-wrapper.rs-picker-cleanable,
+.rs-input-group.rs-input-group-inside {
+  height: 100%;
+  width: 100%;
+}
+
+.rs-input-group:not(.rs-input-group-disabled):hover,
+.rs-input-group:not(.rs-input-group-disabled).rs-input-group-focus,
+.rs-input-group:focus-within {
+  border-color: none !important;
+  --rs-input-focus-border: gray;
+}
+.ant-radio-wrapper .ant-radio-checked .ant-radio-inner {
+  border-color: #f7cc42 !important;
+  background-color: #f7cc42 !important;
+}
+.ant-select {
+  width: 100% !important;
+  height: 100%;
+}
+
+.ant-select-selector,
+.from-control,
+.ant-form-item-control-input input {
+  border: 1px solid #79747e !important;
+  border-radius: 6px !important;
+}
+
+.ant-form-item-control-input input {
+  height: 45px;
+  outline: none !important;
+}
+
+.ant-form-item-control-input input:focus-within {
+  box-shadow: 0px 0px 2px 0px rgb(59 107 153);
+}
+
+.ant-select-selection-search-input::placeholder {
+  font-size: 18px !important;
+  color: black;
+}
+
+.ant-select-item-option-content {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.ant-select-dropdown {
+  width: 350px !important;
+  border-radius: 0px;
+  z-index: 100 !important;
+}
+.ant-select-item.ant-select-item-option {
+  padding: 12px;
+}
+.ant-select-item.ant-select-item-option:hover {
+  background-color: rgb(221, 221, 221, 0.5);
+}
+/* .ant-select-item.ant-select-item-option::after {
+    content: "\e900";
+    font-family: "icomoon";
+    position: absolute;
+    font-size: 20px;
+    color: var(--primary);
+    left: 15px;
+    z-index: 1;
+} */
+/* .ant-select-item-option-content {
+   margin-left: 35px;
+}  */
+
+span.ant-select-selection-placeholder {
+  font-size: 16px;
+  color: black !important;
+  font-weight: 400;
+}
+
+.ant-slider:hover .ant-slider-track {
+  background-color: #f7cc42 !important;
+}
+.ant-slider .ant-slider-handle::after,
+.ant-slider:hover .ant-slider-handle::after {
+  box-shadow: 0 0 0 2px #f7cc42 !important;
+}
+
+.ant-picker {
+  width: 100% !important;
+}
+.ant-picker-input input::placeholder {
+  color: rgba(0, 0, 0, 0.7) !important;
+}
+span.ant-select-selection-placeholder {
+  color: rgba(0, 0, 0, 0.7) !important;
+}
+.ant-select-item .ant-select-item-option {
+  border-radius: 5px !important;
+}
+.ant-select-item-option-selected:not(.ant-select-item-option-disabled) {
+  background-color: transparent !important;
+}
+.ant-select-dropdown .ant-select-item-option-active {
+  background-color: rgba(0, 0, 0, 0.15) !important;
+}
+
+.ant-radio-wrapper .ant-radio-inner {
+  width: 20px !important;
+  height: 20px !important;
+}
+
+/* ///calender datepicker */
+.ant-picker-dropdown .ant-picker-cell .ant-picker-cell-inner {
+  min-width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+}
+.ant-picker-dropdown .ant-picker-content th {
+  font-weight: 600;
+  font-size: 16px;
+}
+.ant-picker-dropdown .ant-picker-date-panel {
+  width: 370px;
+}
+.ant-picker-dropdown
+  .ant-picker-cell-in-view.ant-picker-cell-today
+  .ant-picker-cell-inner::before {
+  border: 1px solid #f7cc42 !important;
+  border-radius: 50% !important;
+}
+.ant-picker-dropdown
+  .ant-picker-cell-in-view.ant-picker-cell-range-start:not(
+    .ant-picker-cell-disabled
+  )
+  .ant-picker-cell-inner,
+.ant-picker-dropdown
+  .ant-picker-cell-in-view.ant-picker-cell-range-end:not(
+    .ant-picker-cell-disabled
+  )
+  .ant-picker-cell-inner {
+  background-color: #f7cc42 !important;
+  border-radius: 50% !important;
+  color: #ffffff !important;
+}
+.ant-picker-dropdown
+  .ant-picker-cell-in-view.ant-picker-cell-in-range:not(
+    .ant-picker-cell-disabled
+  ):before,
+:where(.css-dev-only-do-not-override-11xg00t).ant-picker-range
+  .ant-picker-active-bar {
+  background: rgb(247, 204, 66, 0.3) !important;
+}
+.ant-picker-dropdown .ant-picker-header-view button {
+  font-size: 16px;
+}
+@media (max-width: 767px) {
+  .ant-select-dropdown {
+    width: 300px !important;
+  }
+  .mainDiv.lastEle {
+    width: 285px !important;
+  }
+}

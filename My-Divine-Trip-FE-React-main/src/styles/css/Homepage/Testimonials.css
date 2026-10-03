@@ -1,0 +1,36 @@
+.star {
+    margin: 0px 3px;
+    font-size: 22px;
+}
+
+.rated{
+    color: #FFB800;
+}
+
+.testimonials .head h1{
+    color: #0E3D4D;
+}
+
+.testimonials p {
+    padding: 0px 20%;
+    font-weight: 500;
+    font-size: 18px;
+    color: #0E3D4D;
+}
+
+.testimonials h5{
+    color: #0E3D4D;
+    font-weight: 600 !important;
+    margin-top: 15px;
+}
+
+.testimonials .slick-list h5 {
+    /* font-family: "Playfair Display", serif; */
+    color: #0E3D4D;
+  }
+
+  @media (max-width: 768px){
+    .testimonials p {
+        padding: 1rem;
+    }
+}

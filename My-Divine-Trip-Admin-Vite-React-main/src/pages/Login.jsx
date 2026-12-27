@@ -43,6 +43,10 @@ export default function Login() {
     setError('');
     try {
       const response = await client.post('/auth/login', { email: email.trim(), password });
+      if (response.user?.role_id !== 1) {
+        setError('This account does not have admin access.');
+        return;
+      }
       saveSession(response.tokens.access.token, response.user);
       navigate(location.state?.from || '/dashboard', { replace: true });
     } catch (err) {

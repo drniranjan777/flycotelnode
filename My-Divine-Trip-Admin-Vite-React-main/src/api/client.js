@@ -3,6 +3,9 @@ import { clearSession, getToken } from './auth';
 
 export const API_URL = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/v1';
 
+// Folder the panel is served from: '' at the domain root, '/admin' under /admin/.
+export const BASE_PATH = import.meta.env.BASE_URL.replace(/\/$/, '');
+
 const client = axios.create({ baseURL: API_URL });
 
 client.interceptors.request.use((config) => {
@@ -21,8 +24,8 @@ client.interceptors.response.use(
       !isAuthCall && (status === 401 || status === 403 || /jwt expired|invalid or expired token/i.test(message));
     if (sessionExpired) {
       clearSession();
-      if (window.location.pathname !== '/login') {
-        window.location.assign('/login?expired=1');
+      if (window.location.pathname !== `${BASE_PATH}/login`) {
+        window.location.assign(`${BASE_PATH}/login?expired=1`);
       }
     }
     return Promise.reject(error);

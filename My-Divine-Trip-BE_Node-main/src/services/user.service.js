@@ -46,7 +46,7 @@ async function createUser(req) {
 				name,
 				email,
 				password: hashedPassword,
-				role_id:1
+				role_id: 2, // website customer; 1 is admin
 			})
 			.then((resultEntity) => resultEntity.get({ plain: true }));
 		return createdUser;

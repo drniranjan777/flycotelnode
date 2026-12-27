@@ -16,6 +16,11 @@ const newsletterRoute = require('./newsletter.route');
 const flightRoute = require('./flight.route');
 const bookingRoute = require('./booking.route');
 const paymentRoute = require('./payment.route');
+const {
+	requireAdmin,
+	adminWrites,
+	adminOnlyExcept,
+} = require('../../middlewares/requireRole');
 
 const router = express.Router();
 
@@ -23,16 +28,20 @@ router.use('/auth', authRoute);
 router.use('/users', userRoute);
 router.use('/roles', roleRoute);
 router.use('/docs', docsRoute);
-router.use('/cabs', cabsRoute);
-router.use('/citys', cityRoute);
-router.use('/hotel', hotelRoute);
-router.use('/category', categoryRoute);
-router.use('/package', packageRoute);
-router.use('/includeds', includedRoute);
-router.use('/upload', uploadRoute);
-router.use('/air', airportRoute);
+router.use('/cabs', adminWrites(), cabsRoute);
+router.use('/citys', adminWrites(), cityRoute);
+router.use('/hotel', adminWrites(), hotelRoute);
+router.use('/category', adminWrites(), categoryRoute);
+router.use(
+	'/package',
+	adminWrites(['/calculate-room-allocation', '/calculate-package-price']),
+	packageRoute
+);
+router.use('/includeds', adminWrites(), includedRoute);
+router.use('/upload', requireAdmin, uploadRoute);
+router.use('/air', adminWrites(), airportRoute);
 router.use('/newsletter', newsletterRoute);
-router.use('/detail', contactDetailRoute);
+router.use('/detail', adminOnlyExcept(['/travellers']), contactDetailRoute);
 router.use('/flights', flightRoute);
 router.use('/booking', bookingRoute);
 router.use('/payment', paymentRoute);

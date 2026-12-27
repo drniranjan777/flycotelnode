@@ -14,6 +14,7 @@ import Categories from './pages/Categories';
 import Inclusions from './pages/Inclusions';
 import Users from './pages/Users';
 import NotFound from './pages/NotFound';
+import { BASE_PATH } from './api/client';
 
 // Old URLs from the previous admin, kept so bookmarks still work.
 const LEGACY_REDIRECTS = {
@@ -29,7 +30,7 @@ const LEGACY_REDIRECTS = {
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={BASE_PATH || '/'}>
       <ToastContainer position="top-right" autoClose={3000} newestOnTop pauseOnFocusLoss={false} theme="colored" />
       <Routes>
         <Route path="/login" element={<Login />} />

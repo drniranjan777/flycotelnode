@@ -62,7 +62,7 @@ function UserForm({ open, record, onClose, onSaved }) {
     <FormDialog
       open={open}
       title={record ? 'Edit user' : 'Add user'}
-      subtitle={record ? 'Leave the password empty to keep the current one.' : 'The user can sign in to the website and this panel.'}
+      subtitle={record ? 'Leave the password empty to keep the current one.' : 'The user can sign in to the website, but not to this panel.'}
       onClose={onClose}
       onSubmit={handleSubmit}
       submitting={submitting}

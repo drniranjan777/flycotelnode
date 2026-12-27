@@ -3,6 +3,8 @@ const validate = require('../../middlewares/validate');
 const paymentController = require('../../controllers/payment.controller');
 const paymentValidation = require('../../validations/payment.validation');
 
+const { requireAdmin } = require('../../middlewares/requireRole');
+
 const router = express.Router();
 
 router
@@ -22,6 +24,7 @@ router
 router
   .route('/refund')
   .post(
+    requireAdmin,
     validate(paymentValidation.processRefund),
     paymentController.processRefund
   );

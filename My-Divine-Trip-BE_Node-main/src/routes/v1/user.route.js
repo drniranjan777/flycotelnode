@@ -2,16 +2,17 @@ const express = require('express');
 const validate = require('../../middlewares/validate');
 const userValidation = require('../../validations/user.validation');
 const userController = require('../../controllers/user.controller');
-const { grantAccess } = require('../../middlewares/validateAccessControl');
-const { resources } = require('../../config/roles');
-const authenticateJWT = require("../../middlewares/jwt")
+const {
+	requireAdmin,
+	requireSelfOrAdmin,
+} = require('../../middlewares/requireRole');
 
 const router = express.Router();
 
 router
 	.route('/')
 	.get(
-		authenticateJWT,
+		requireAdmin,
 		validate(userValidation.getUsers),
 		userController.getUsers
 	);
@@ -19,16 +20,17 @@ router
 router
 	.route('/:userId')
 	.get(
+		requireSelfOrAdmin,
 		validate(userValidation.getUser),
 		userController.getUser
 	)
 	.patch(
+		requireSelfOrAdmin,
 		validate(userValidation.updateUser),
 		userController.updateUser
 	)
 	.delete(
-		authenticateJWT,
-		grantAccess('deleteAny', resources.USERINFO),
+		requireAdmin,
 		validate(userValidation.deleteUser),
 		userController.deleteUser
 	);

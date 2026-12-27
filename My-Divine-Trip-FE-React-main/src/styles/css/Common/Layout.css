@@ -1,0 +1,206 @@
+/* Shared spacing, cards and responsive layout. Scoped to #root because
+   page styles are loaded later, with their chunks. */
+
+/* ---- spacing ---- */
+#root .home_section { padding: 28px 0; }
+#root .home_section .container { padding-top: 0; padding-bottom: 0; }
+#root .sectionHead { font-size: 28px; margin-bottom: 4px; }
+#root .ftr_section { margin: 24px 0 16px; }
+#root .footer p { margin-bottom: 8px; }
+#root .ftr_credit { color: inherit; text-decoration: underline; font-weight: 400; }
+#root .why_choose .hcard { padding: 20px; height: 100%; }
+#root .mainHeading { font-size: 26px; margin-bottom: 4px; }
+#root .packageDetails_title { font-size: 24px; }
+#root .airline_logo { width: 38px; height: 38px; object-fit: contain; }
+
+/* ---- header ---- */
+#root .header_logo { height: 54px; width: auto; }
+@media (min-width: 768px) {
+  #root .header_fl .container > .row { flex-wrap: nowrap; justify-content: space-between; }
+  #root .header_fl .container > .row > .col-md-9 { flex: 1; width: auto; }
+  #root .header_fl .container > .row > :last-child { flex: none; width: auto; }
+}
+
+@media (max-width: 991px) {
+  #root .popular_des .head { padding: 0 20px; }
+}
+/* tablet list pages: roomier search fields, filters beside the results */
+@media (min-width: 768px) and (max-width: 991px) {
+  #root .tab-content.d-md-block .row > .col-2, #root .tab-content.d-md-block .row > .col-3 { width: 33.33%; margin-top: 16px !important; }
+  #root .tab_content .row > .col-lg-3.d-md-block { width: 30%; }
+  #root .tab_content .row > .col-lg-3.d-md-block + * { width: 70%; }
+}
+/* user name over the home banner photo */
+#root .home_banner .profile-btn .dropdown-toggle, #root .home_banner .profile-btn .dropdown-toggle span { color: #fff !important; }
+
+/* ---- account ---- */
+#root .acc_page { padding-top: 24px; padding-bottom: 24px; }
+#root .acc_grid { display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: start; }
+#root .acc_profile, #root .acc_bookings { border: 1px solid #e4e6ee; border-radius: 10px; padding: 20px; }
+#root .acc_profile { text-align: center; }
+#root .acc_profile > img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; margin-bottom: 10px; }
+#root .acc_profile dl { text-align: left; margin: 16px 0; }
+#root .acc_profile dt { font-size: 13px; font-weight: 400; color: #6b7280; }
+#root .acc_profile dd { margin-bottom: 10px; overflow-wrap: anywhere; }
+#root .acc_tabs { display: flex; gap: 8px; margin: 12px 0 16px; }
+#root .acc_tabs button { border: 0; border-radius: 6px; padding: 8px 16px; background: #f3f4f6; }
+#root .acc_tabs .active { background: #f7cc42; font-weight: 600; }
+#root .bk_card { display: flex; align-items: center; gap: 16px; padding: 12px 0; border-top: 1px solid #eceef3; }
+#root .bk_card > img:not(.airline_logo) { width: 120px; height: 80px; border-radius: 8px; object-fit: cover; }
+#root .bk_body { flex: 1; min-width: 0; }
+#root .bk_body h6 { margin-bottom: 4px; font-size: 16px; }
+#root .bk_body p { margin: 0; font-size: 14px; color: #6b7280; }
+#root .bk_side { text-align: right; white-space: nowrap; }
+#root .bk_status { display: block; font-size: 13px; color: #15803d; text-transform: capitalize; }
+
+/* ---- destination cards ---- */
+#root .citiesCard { border-radius: 10px; overflow: hidden; }
+#root .citiesCard .card_img { height: 260px; object-fit: cover; display: block; border-radius: 0; }
+#root .citiesCard::after {
+  content: ""; position: absolute; inset: 40% 0 0; pointer-events: none;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
+}
+#root .citiesCard .citiesCard_bottom { z-index: 1; bottom: -44px; }
+#root .citiesCard .citiesCard_bottom h4 { font-size: 22px; margin-bottom: 12px; }
+#root .citiesCard .citiesCard_bottom .btn { height: 40px; }
+#root .citiesCard:hover .citiesCard_bottom { bottom: 14px; }
+
+/* ---- package cards ---- */
+#root .vacation_card { border: 1px solid #e4e6ee; border-radius: 10px; height: 100%; background: #fff; display: flex; flex-direction: column; transition: box-shadow 0.2s; }
+#root .vacation_card:hover { box-shadow: 0 8px 22px rgba(5, 16, 54, 0.12); }
+#root .vcimg_wrapper { border-radius: 0; flex: none; }
+#root .vcimg_wrapper .crd-img { width: 100%; height: 200px; object-fit: cover; display: block; }
+#root .vacation_card:hover .crd-img { transform: scale(1.05); }
+#root .swiper .swiper-slide { height: auto; }
+#root .vacation_card .pkg_card_body { padding: 14px; display: flex; flex-direction: column; flex: 1; }
+#root .vacation_card .head .pkg_card_meta { font-size: 13px; margin-bottom: 4px; }
+#root .vacation_card .head .pkg_card_title {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  font-size: 17px; line-height: 1.35; min-height: 2.7em; margin-bottom: 8px;
+}
+#root .vacation_card .head .pkg_card_price { font-size: 19px; font-weight: 600 !important; color: #051036; margin: auto 0 0; }
+#root .pkg_card_price small { font-size: 13px; font-weight: 400; color: #697488; }
+#root .pkg_card_points { padding-left: 18px; margin-bottom: 12px; font-size: 14px; color: #4a5470; }
+#root .vacation_card .head .pkg_card_footer { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+
+/* ---- about ---- */
+#root .about_us_card { border: 1px solid #ffc200; border-radius: 10px; overflow: hidden; background: #f6f6f6; }
+#root .about_us_photo { width: 100%; height: 100%; min-height: 240px; object-fit: cover; }
+#root .about_usTxt { border: 0; padding: 28px 36px; }
+#root .about_usTxt h4 { font-size: 30px; padding: 0; margin-bottom: 10px !important; }
+#root .about_us_tag { color: #780000; font-weight: 600; margin-bottom: 4px; }
+
+/* ---- package detail ---- */
+#root .pkg_detail_title { font-size: 28px; font-weight: 600; margin-bottom: 14px; }
+#root .pkg_hero { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 16px; }
+#root .pkg_hero_photo img { width: 100%; height: 380px; object-fit: cover; border-radius: 10px; }
+#root .pkg_hero_side .package_include { height: 100%; border-radius: 10px; }
+#root .pkg_hero_side .package_include h6 { font-size: 18px; margin-bottom: 0; }
+#root .pkg_hero_side .package_include p { font-size: 16px; margin: 12px 0 0 16px !important; }
+#root .hc_card img { height: 200px; }
+#root .hc_card { display: flex; flex-direction: column; overflow: hidden; }
+#root .hc_card img { flex: none; border-radius: 0; }
+#root .hc_card .content { flex: 1; margin-top: 0 !important; padding: 12px !important; border-radius: 0; }
+#root .hc_card .cardHeading p { margin: 0; font-size: 18px; }
+#root .hc_card .cardHeading .ant-rate { font-size: 15px; white-space: nowrap; }
+#root .hc_card .cardHeading .your-review { width: auto !important; }
+#root .hc_card .priceHotel { font-size: 16px; white-space: nowrap; margin: 0; }
+#root .hc_card .offr { top: 14px; font-size: 11px; }
+#root .hotel_facts { margin: 6px 0 8px; padding-left: 18px; font-size: 14px; color: #4a5470; }
+#root .hotel_cab_section .col-lg-4:only-child .ant-radio-wrapper { display: none; }
+#root .cabSubContent { white-space: nowrap; }
+/* a city with a single hotel: photo beside the text instead of an empty row */
+@media (min-width: 992px) {
+  #root .hotel_cab_section .col-lg-4:only-child { width: 66.66%; }
+  #root .hotel_cab_section .col-lg-4:only-child .hc_card { flex-direction: row; }
+  #root .hotel_cab_section .col-lg-4:only-child .hc_card img { width: 48%; }
+}
+#root .itnry { padding: 0; margin-top: 16px; }
+#root .itnry_day { display: grid; grid-template-columns: 74px 1fr 240px; gap: 16px; align-items: center; padding: 14px 0; border-bottom: 1px solid #e4e6ee; }
+#root .itnry_badge { background: #780000; color: #fff; border-radius: 16px; text-align: center; font-weight: 500; font-size: 14px; padding: 5px 0; }
+#root .itnry_day ul { margin: 0; padding-left: 18px; font-size: 16px; }
+#root .itnry_day li { margin-bottom: 4px; }
+#root .itnry_day img { width: 100%; height: 140px; object-fit: cover; border-radius: 8px; }
+#root .ttk .lh-2 { line-height: 1.6; }
+#root .ttk h5.mb-4 { margin-bottom: 8px !important; }
+/* room for the fixed price bar */
+#root .packageDetails { padding-bottom: 84px; }
+#root .bottomDetails .fixPrice { margin-right: 24px; }
+#root .bottomDetails .bookNowBtn { position: static; }
+#root .bottomDetails small { white-space: nowrap; font-size: 12px; }
+#root .bottomDetails .roundTrip-oneSide { flex-wrap: nowrap; align-items: center !important; }
+#root .bottomDetails .roundTrip-oneSide > :last-child { padding: 0; }
+#root .leg_title { font-weight: 600; font-size: 16px; margin: 4px 0; }
+
+/* ---- review pages ---- */
+#root .bookingReview .review .tab-content { box-shadow: none; border: 1px solid #e4e6ee; border-radius: 10px; }
+#root .bookingReview .flight_dtl_header { border-radius: 6px !important; align-items: center; }
+#root .bookingReview .flight_dtl_header h6 { margin: 0; font-size: 17px; }
+#root .bookingReview .hc_card { overflow: hidden; display: flex; flex-direction: column; }
+#root .bookingReview .hc_card img { height: 190px; border-radius: 0; }
+#root .bookingReview .hc_card .content { margin-top: 0 !important; padding: 12px !important; flex: 1; border-radius: 0; }
+#root .bookingReview .hotel_cab > .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 0 0 16px; }
+#root .bookingReview .hotel_cab > .row > div { width: auto; min-width: 0; padding: 0; margin: 0 !important; }
+#root .fare_card { border: 1px solid #e4e6ee; border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+#root .fare_card h6 { font-size: 17px; font-weight: 600; padding-bottom: 10px; border-bottom: 1px solid #e4e6ee; }
+#root .fare_groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 16px; padding-top: 6px; }
+#root .contact_dtl .fld_label { display: block; font-size: 13px; color: #4a5470; margin-bottom: 4px; }
+#root .contact_dtl input, #root .contact_dtl select {
+  width: 100%; height: 44px; padding: 8px 12px; border: 1px solid #d5d9e4; background: #fff; border-radius: 6px !important;
+}
+#root .contact_dtl input:focus, #root .contact_dtl select:focus { outline: 2px solid #f7cc42; border-color: #f7cc42; }
+#root .contact_dtl h5 { font-size: 16px; margin: 12px 0 8px; }
+#root .rv_box { border-color: #e4e6ee; border-radius: 10px; padding: 14px; }
+#root .rv_summary { position: sticky; top: 16px; }
+#root .rv_summary > img { width: 100%; height: 140px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; }
+#root .rv_summary h6 { font-size: 17px; line-height: 1.35; }
+#root .rv_summary dl { margin: 10px 0; font-size: 14px; }
+#root .rv_summary dl > div { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+#root .rv_summary dt { font-weight: 400; color: #697488; }
+#root .rv_summary dd { margin: 0; text-align: right; }
+#root .rv_total { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #e4e6ee; padding: 12px 0; }
+#root .rv_total b { font-size: 22px; }
+
+@media (max-width: 991px) {
+  #root .rv_summary { position: static; margin-top: 16px; }
+  #root .itnry_day { grid-template-columns: 70px 1fr 180px; }
+}
+
+@media (max-width: 767px) {
+  #root .home_section { padding: 16px 0; }
+  #root .sectionHead { font-size: 22px; }
+  #root .mainHeading, #root .pkg_detail_title { font-size: 21px; }
+  #root .packageDetails_title { font-size: 20px; }
+  #root .citiesCard .card_img { height: 190px; }
+  #root .citiesCard .citiesCard_bottom { bottom: 10px; }
+  #root .citiesCard:hover .citiesCard_bottom { bottom: 10px; }
+  #root .citiesCard .citiesCard_bottom h4 { font-size: 18px; margin: 0; }
+  #root .citiesCard .citiesCard_bottom .btn { display: none; }
+  #root .vacation .vcimg_wrapper .crd-img { height: 130px; }
+  #root .vacation .pkg_card_body { padding: 10px; }
+  #root .vacation_card .head .pkg_card_title { font-size: 15px; }
+  #root .vacation_card .head .pkg_card_price { font-size: 16px; }
+  #root .header_logo { height: 44px; }
+  #root .acc_grid { grid-template-columns: minmax(0, 1fr); }
+  #root .bk_card { gap: 12px; }
+  #root .bk_card > img:not(.airline_logo) { width: 72px; height: 64px; }
+  #root .bottomDetails .fixPrice { margin-right: auto; }
+  #root .bottomDetails .fixPrice + * { margin-left: auto; }
+  #root .footer h5 { font-size: 17px; margin-top: 8px; }
+  #root .scroll_tabs { flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; }
+  #root .scroll_tabs .nav-item { padding: 0; flex: none; }
+  #root .about_usTxt { padding: 18px; }
+  #root .about_usTxt h4 { font-size: 21px; }
+  #root .about_usTxt .para { font-size: 15px; padding: 0; }
+  #root .trip_summary { font-size: 13px; }
+  #root .pkg_hero { grid-template-columns: 1fr; }
+  #root .pkg_hero_photo img { height: 220px; }
+  #root .pkg_hero_side .package_include { padding-bottom: 14px; }
+  #root .itnry_day { grid-template-columns: 70px 1fr; }
+  #root .itnry_day img { grid-column: 1 / -1; height: 170px; }
+  #root .flight-dtl-tbl .btn_uni { white-space: nowrap; padding: 6px 10px; font-size: 13px; }
+  #root .flight-dtl-tbl .batch { position: static; display: block; margin-top: 4px; font-size: 11px !important; background: none; }
+  #root .return-flt .leg_title { font-size: 12px; min-height: 2.4em; }
+  #root .bookingReview .tab-content.p-4 { padding: 12px !important; }
+  #root .bookingReview .longLayover { width: auto; padding: 4px 14px; height: auto; }
+}

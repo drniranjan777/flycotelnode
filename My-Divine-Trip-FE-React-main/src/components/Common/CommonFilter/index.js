@@ -39,18 +39,6 @@ export default function CommanFilter({
   const [arrayOfData, setArrayOffData] = useState([]);
   const [flyingFromData, setFlyingFormData] = useState([]);
   const [flyingToData, setFlyingToData] = useState([]);
-  const [defaultValue, setDefaultValues] = useState({
-    flyingTo: "",
-    flyingFrom: "",
-    package: "",
-    fromDate: moment()?.format("DD-MM-YYYY") || "",
-    toDate: moment().add(1, "days").format("DD-MM-YYYY") || "",
-    adult: "",
-    children: "",
-    infants: "",
-    flightType: "",
-  });
-
   const location = useLocation();
   const searchParams = location?.search
     ? decodeQueryData(location?.search)
@@ -61,6 +49,17 @@ export default function CommanFilter({
   const toDate = searchParams?.toDate
     ? decodeData(searchParams?.toDate)
     : undefined;
+  const [defaultValue, setDefaultValues] = useState({
+    flyingTo: "",
+    flyingFrom: "",
+    package: "",
+    fromDate: fromDate || moment().format("DD-MM-YYYY"),
+    toDate: toDate || moment().add(1, "days").format("DD-MM-YYYY"),
+    adult: "",
+    children: "",
+    infants: "",
+    flightType: "",
+  });
 
   const packageOptions = [
     {

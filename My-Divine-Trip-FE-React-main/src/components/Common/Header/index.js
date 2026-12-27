@@ -30,7 +30,7 @@ export default function CommanHeader({ setTabKey = false, pageName = "" }) {
     ? decodeQueryData(location?.search)
     : "";
   const [modalState, setModalState] = useState(false);
-  const [loginLogoutbtn, setLoginLogoutBtn] = useState(false);
+  const [loginLogoutbtn, setLoginLogoutBtn] = useState(!!token);
   const [showSecond, setShowSecond] = useState(false);
   // useEffect(() => {
   //   let tab = localStorage.getItem("tabName");
@@ -76,9 +76,13 @@ export default function CommanHeader({ setTabKey = false, pageName = "" }) {
       <section className="header_fl m-0">
         <div className="container">
           <div className="row align-items-center">
-            <div className="col-2">
+            <div className="col-4 col-md-2">
               <Link to="/">
-                <img src="assets/images/MyDivineTrip_Logo.png" alt="" />
+                <img
+                  src="MyDivineTrip_Logofooter.png"
+                  alt="My Divine Trip"
+                  className="header_logo"
+                />
               </Link>
             </div>
             <div className="col-md-9 order-2 order-md-1">
@@ -214,7 +218,7 @@ export default function CommanHeader({ setTabKey = false, pageName = "" }) {
               </ul>
             </div>
 
-            <div className="col-md-1 col-10 text-center order-1 order-md-2">
+            <div className="col-md-1 col-8 text-center order-1 order-md-2">
               {loginLogoutbtn ? (
                 <Dropdown className="profile-btn d-flex justify-content-end">
                   <Dropdown.Toggle

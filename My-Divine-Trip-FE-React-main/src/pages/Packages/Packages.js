@@ -22,7 +22,16 @@ import {
 } from "react-bootstrap";
 import "./packages.css";
 import CommonMobileFilter from "../../components/Common/CommonMobileFilter";
-import { checkURL, decodeQueryData, navigateWithParam } from "../../utils";
+import {
+  checkURL,
+  decodeQueryData,
+  getPackageDates,
+  getPackageRoute,
+  navigateWithParam,
+  packageTitle,
+  routeLabel,
+  tripSummary,
+} from "../../utils";
 import userRouteMap from "../../routeControl/userRouteMap";
 import FlightIndex from "./flightIndex";
 import { useSelector } from "react-redux";
@@ -132,6 +141,8 @@ export default function Packages({
 
   
 
+  const decodeDate = (value) => (value ? decodeURIComponent(value) : "");
+
   const onNavigate = (item) => {
     let obj = {
       tabName: "package",
@@ -141,23 +152,12 @@ export default function Packages({
       adult: paxValue?.adult,
       child: paxValue.children,
       infants: paxValue?.infants,
-      startDate: searchParams?.fromDate || "",
-      endDate: searchParams?.toDate || "",
-      flyingFrom: searchParams?.flyingFrom,
-      flyingTo: searchParams?.flyingTo,
-      flightType: searchParams?.flightType,
-      flyingToID: searchParams?.flyingToID,
-      flyingFromID: searchParams?.flyingFromID,
+      ...getPackageDates(item, decodeDate(searchParams?.fromDate)),
+      ...getPackageRoute(item, cityData?.rows, searchParams),
     };
 
     if (item?.flightIncluded) {
-      console.log(cityData);
       obj.flightType = "2";
-      // obj.flyingFrom = item?.cities[0]?.cityId?.name;
-      // obj.flyingTo = item?.cities[item?.cities?.length - 1]?.cityId?.name;
-
-      obj.flyingFrom = cityData?.rows?.find(c => c.id == obj?.flyingFromID)?.name;
-      obj.flyingTo = cityData?.rows?.find(c => c.id == obj?.flyingToID)?.name;
 
       obj.flightStops = item?.flightStops;
       if (item?.departureFlightTime) {
@@ -641,7 +641,7 @@ export default function Packages({
             className="rounded-top"
           >
             <Offcanvas.Header>
-              <Offcanvas.Title>Packages</Offcanvas.Title>
+              <Offcanvas.Title>Edit search</Offcanvas.Title>
               <Button
                 variant="close"
                 onClick={handleSecondClose}
@@ -652,7 +652,7 @@ export default function Packages({
               <div className="mobilePackageFilter">
                 <CommonMobileFilter
                   onCallPackageApi={onCallPackageApi}
-                  type="package"
+                  type={tabName}
                   setTrip={setTrip}
                   handleClose={handleSecondClose}
                   search
@@ -1138,40 +1138,18 @@ export default function Packages({
                       }}
                     >
                       <Row className="align-items-center py-2">
-                        <Col xs={2}>
-                          <img src="assets\images\icn\back-btn.png" alt="" />
+                        <Col xs={2} onClick={() => navigate("/")}>
+                          <img src="assets\images\icn\back-btn.png" alt="Back" />
                         </Col>
 
                         <Col xs={8}>
                           <div className="">
                             <p className="mb-0 fw-semibold">
-                              {state?.flyingFrom && (
-                                <>
-                                  {" "}
-                                  <span> {state?.flyingFrom}</span> to
-                                </>
-                              )}
-                              <span>{state?.flyingTo}</span>
-                            </p>
-                            <p className="mb-0">
-                              {state?.fromDate
-                                ? `${state?.fromDate}-${state?.toDate}|`
-                                : ""}
-                              {state?.package && `${state?.package}|`}
-                              {`${
-                                parseFloat(state?.adult) > 0
-                                  ? `${state?.adult} Adults`
-                                  : ""
-                              }|${
-                                parseFloat(state?.children || state?.child) > 0
-                                  ? `${state?.children || state?.child} Child`
-                                  : ""
-                              }|${
-                                parseFloat(state?.infants) > 0
-                                  ? `${state?.infants} Infants`
-                                  : ""
-                              } `}
-                            </p>
+                                {routeLabel(state?.flyingFrom, state?.flyingTo)}
+                              </p>
+                              <p className="mb-0 trip_summary">
+                                {tripSummary(state)}
+                              </p>
                           </div>
                         </Col>
                         <Col xs={2} className="text-end">
@@ -1198,9 +1176,14 @@ export default function Packages({
                         <div className="col-6">
                           <span className="fs-18">
                             <span className="bold_light">
-                              {PackageCategoryData?.rows?.length} Places Found
+                              {PackageCategoryData?.rows?.length || 0}{" "}
+                              {PackageCategoryData?.rows?.length === 1
+                                ? "package"
+                                : "packages"}
                             </span>{" "}
-                            in India
+                            {searchParams?.flyingTo
+                              ? `for ${decodeURIComponent(searchParams?.flyingTo)}`
+                              : "found"}
                           </span>
                         </div>
                         <div className="col-6 text-end d-md-none d-block">
@@ -1217,7 +1200,8 @@ export default function Packages({
                         <div className="row">
                           {PackageCategoryData?.rows?.map((item) => (
                             <div
-                              className="col-lg-4 mt-3"
+                              className="col-sm-6 col-lg-4 mb-4"
+                              key={item?.id}
                               onClick={() => onNavigate(item)}
                             >
                               <div className="vacation_card border rounded">
@@ -1238,67 +1222,34 @@ export default function Packages({
                                     <CiHeart />
                                   </span>
                                 </div> */}
-                                <div className="head p-3">
-                                  <div className="text-secondary d-flex">
-                                    {item?.cities?.map((item, index) => {
-                                      return (
-                                        <p
-                                          className={`fs-14 mb-0 ${
-                                            index !== 0 && "ms-3"
-                                          }`}
-                                        >
-                                          {item?.night}N/{item?.day}D{" "}
-                                          {item?.cityId?.name}
-                                        </p>
-                                      );
-                                    })}
+                                <div className="head pkg_card_body">
+                                  <div className="pkg_card_meta">
+                                    {item?.cities
+                                      ?.map((c) => c?.cityId?.name)
+                                      .join(", ")}{" "}
+                                    · {item?.flightIncluded ? "With flights" : "By road"}
                                   </div>
-                                  <h6 className="my-2 bold_light">
-                                    <span className="hover_line text-truncate d-block">
-                                      {item?.name}
-                                    </span>
+                                  <h6 className="pkg_card_title">
+                                    {packageTitle(item?.name)}
                                   </h6>
-                                  {item?.itenarary?.length > 0 && (
-                                    <div className="d-flex mt-2 gap-3">
-                                      <ul>
-                                        {item?.itenarary?.map((items) => (
-                                          <li>
-                                            {items?.itineraries?.length > 0
-                                              ? items?.itineraries[0]
-                                              : "-"}
-                                          </li>
-                                        ))}
-                                        {/* <li>3 Star Hotel</li>
-                                      <li>Airport Transfers</li> */}
-                                      </ul>
-
-                                      {/* <ul>
-                                      <li>Airport Pickup & Drop</li>
-                                      <li>1 Activity</li>
-                                      <li>Selected Meals</li>
-                                    </ul> */}
-                                    </div>
-                                  )}
-                                  <h6 className="d-flex justify-content-between align-items-center mb-0">
+                                  <ul className="pkg_card_points">
+                                    {item?.itenarary
+                                      ?.slice(0, 3)
+                                      .map((day) => (
+                                        <li key={day?.day}>
+                                          {day?.itineraries?.[0]}
+                                        </li>
+                                      ))}
+                                  </ul>
+                                  <div className="pkg_card_footer">
                                     <span className="btn_crd">
                                       {item?.night}N/{item?.day}D
                                     </span>
-                                    {item?.basePrice ? (
-                                      <span>
-                                        <small className="text-secondary me-2">
-                                          From
-                                        </small>
-                                        {`₹${item?.basePrice}`}
-                                      </span>
-                                    ) : (
-                                      <span>
-                                        <small className="text-secondary me-2">
-                                          From
-                                        </small>
-                                        {`₹ 0`}
-                                      </span>
-                                    )}
-                                  </h6>
+                                    <span className="pkg_card_price">
+                                      <small>From</small>{" "}
+                                      {formatToINR(item?.basePrice || 0)}
+                                    </span>
+                                  </div>
                                 </div>
                               </div>
                             </div>
@@ -1329,41 +1280,17 @@ export default function Packages({
                         }}
                       >
                         <Row className="align-items-center py-2">
-                          <Col xs={2}>
-                            <img src="assets\images\icn\back-btn.png" alt="" />
+                          <Col xs={2} onClick={() => navigate("/")}>
+                          <img src="assets\images\icn\back-btn.png" alt="Back" />
                           </Col>
 
                           <Col xs={8}>
                             <div className="">
                               <p className="mb-0 fw-semibold">
-                                {state?.flyingFrom && (
-                                  <>
-                                    {" "}
-                                    <span> {state?.flyingFrom}</span> to
-                                  </>
-                                )}{" "}
-                                <span>{state?.flyingTo}</span>
+                                {routeLabel(state?.flyingFrom, state?.flyingTo)}
                               </p>
-                              <p className="mb-0">
-                                {state?.fromDate
-                                  ? `${state?.fromDate} - ${state?.toDate} | `
-                                  : ""}{" "}
-                                {`${
-                                  parseFloat(state?.adult) > 0
-                                    ? `${state?.adult} Adults`
-                                    : ""
-                                }${
-                                  parseFloat(state?.children || state?.child) >
-                                  0
-                                    ? ` | ${
-                                        state?.children || state?.child
-                                      } Child`
-                                    : ""
-                                }${
-                                  parseFloat(state?.infants) > 0
-                                    ? `| ${state?.infants} Infants`
-                                    : ""
-                                } `}
+                              <p className="mb-0 trip_summary">
+                                {tripSummary(state)}
                               </p>
                             </div>
                           </Col>

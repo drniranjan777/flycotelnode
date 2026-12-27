@@ -20,7 +20,8 @@ export default function TravellersDetails({
       (_, index) => (
         <div key={index} className="row mb-2">
           <div className="col-md-3 mt-3 mt-md-0 fs-14 ">
-            <input
+            <label className="fld_label">First name</label>
+<input
               type="text"
               placeholder="First Name"
               value={formData[type][index].firstName}
@@ -29,7 +30,8 @@ export default function TravellersDetails({
             />
           </div>
           <div className="col-md-3 mt-3 mt-md-0 fs-14 ">
-            <input
+            <label className="fld_label">Last name</label>
+<input
               type="text"
               placeholder="Last Name"
               value={formData[type][index].lastName}
@@ -39,7 +41,8 @@ export default function TravellersDetails({
           </div>
 
           <div className="col-md-3 mt-3 mt-md-0 fs-14 ">
-            <select
+            <label className="fld_label">Gender</label>
+<select
               value={formData[type][index].gender}
               onChange={(e) => handleChange(e, type, index, "gender")}
               required
@@ -51,7 +54,8 @@ export default function TravellersDetails({
             </select>
           </div>
           <div className="col-md-3 mt-3 mt-md-0 fs-14 ">
-            <input
+            <label className="fld_label">Date of birth</label>
+<input
               type="date"
               value={formData[type][index].dob}
               onChange={(e) => handleChange(e, type, index, "dob")}

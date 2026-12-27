@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import moment from "moment";
 import { FaPlane } from "react-icons/fa";
 import FlightReturnTable from "./FlightReturnTable";
 import { Button, Col, Offcanvas, Row } from "react-bootstrap";
@@ -10,7 +11,7 @@ import {
   navigateWithParam,
   timeFormatter,
 } from "../../utils";
-import { getStopsLabel } from "../../utils/flight.util";
+import { getFirstSegment, getLastSegment, getStopsLabel } from "../../utils/flight.util";
 import userRouteMap from "../../routeControl/userRouteMap";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
@@ -52,7 +53,7 @@ export default function FlightListingReturn({
     let results =
       parseFloat(selectFlight?.flightFrom?.totalFare) +
       parseFloat(selectFlight?.flightTo?.totalFare);
-    return results > 0 ? formatToINR(results) : "0";
+    return results > 0 ? formatToINR(results) : "Select both flights";
   };
 
   const onBooking = () => {
@@ -100,53 +101,18 @@ export default function FlightListingReturn({
     );
   };
 
-  const getCityCode = (id) => {
-    let result = cityData?.rows?.find((item) => item?.id === parseFloat(id));
-    return (
-      <>
-        {" "}
-        <span className="me-2 fw-semibold">{result?.code}</span>
-        {result?.name}
-      </>
-    );
+  // "Hyderabad → Tirupati, 27 Dec"
+  const legTitle = (list) => {
+    if (!list?.length) return "";
+    const first = getFirstSegment(list[0]);
+    const last = getLastSegment(list[0]);
+    return `${first?.Origin?.Airport?.CityName} → ${
+      last?.Destination?.Airport?.CityName
+    }, ${moment(first?.Origin?.DepTime).format("DD MMM")}`;
   };
 
   return (
     <>
-      <Row className="justify-content-between align-items-center d-md-none">
-        <Col xs={1}>
-          <img
-            src="assets\images\icn\flight-back-btn.png"
-            style={{ width: "20px" }}
-            alt=""
-          />
-        </Col>
-        <Col
-          xs={9}
-          className="d-flex justify-content-between align-items-center py-3"
-        >
-          <p className="m-0">{getCityCode(searchParams?.flyingFromID)}</p>
-          <img
-            src="assets\images\icn\flight-center-arrow.png"
-            style={{ width: "20px" }}
-            alt=""
-          />
-          <p className="m-0">
-            {/* <span className="me-2 fw-semibold"> */}
-            {getCityCode(searchParams?.flyingToID)}
-            {/* </span>
-            Mumbai */}
-          </p>
-        </Col>
-        <Col xs={2}>
-          <Button
-            className="bg-transparent border-0 px-2"
-            onClick={handleFirstShow}
-          >
-            <img src="assets\images\icn\filter-con.png" />
-          </Button>
-        </Col>
-      </Row>
 
       <Offcanvas show={showFirst} placement="bottom">
         <Offcanvas.Header>
@@ -191,6 +157,7 @@ export default function FlightListingReturn({
       <div className="container return-flt p-0 flight-section">
         <div className="row mt-3">
           <div className="col-6 pe-0 pe-lg-2">
+            <h6 className="leg_title">{legTitle(flightsData?.onward)}</h6>
             <FlightReturnTable
               data={flightsData?.onward}
               setSelectFlight={setSelectFlight}
@@ -200,6 +167,7 @@ export default function FlightListingReturn({
           </div>
 
           <div className="col-6 ps-0 ps-lg-2">
+            <h6 className="leg_title">{legTitle(flightsData?.return)}</h6>
             <FlightReturnTable
               data={flightsData?.return}
               setSelectFlight={setSelectFlight}
@@ -209,7 +177,13 @@ export default function FlightListingReturn({
           </div>
           {footer && (
             <>
-              <div className="bottomDetails position-fixed d-none d-lg-block">
+              <div
+                className={`bottomDetails position-fixed d-none ${
+                  selectFlight?.flightFrom || selectFlight?.flightTo
+                    ? "d-lg-block"
+                    : ""
+                }`}
+              >
                 <div className="flr_ftr">
                   <div className="row align-items-center justify-content-between">
                     <div className="col-lg-4 col-6 mt-4 mt-lg-0 position-relative line">
@@ -355,7 +329,13 @@ export default function FlightListingReturn({
                   </div>
                 </div>
               </div>
-              <div className="bottomDetails position-fixed px-3 w-100  d-block d-lg-none">
+              <div
+                className={`bottomDetails position-fixed px-3 w-100 d-lg-none ${
+                  selectFlight?.flightFrom || selectFlight?.flightTo
+                    ? "d-block"
+                    : "d-none"
+                }`}
+              >
                 <div className="flr_ftr">
                   <div className="row align-items-center">
                     <div className="position-relative d-flex align-items-center justify-content-between">

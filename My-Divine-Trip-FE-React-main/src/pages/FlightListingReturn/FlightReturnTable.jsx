@@ -87,7 +87,7 @@ export default function FlightReturnTable({
                         <img
                           // src="assets/images/airindiaX.svg.png"
                           src={`assets/AirlineLogo/${[item?.airlineCode]}.gif`}
-                          className="img-fluid flt-logo"
+                          className="airline_logo"
                           alt=""
                         />
                       </div>
@@ -126,7 +126,7 @@ export default function FlightReturnTable({
                         )
                       }
                     >
-                      {show ? "Hide details" : "Flight details"}
+                      {show === `${type}${index}` ? "Hide details" : "Flight details"}
                     </div>
                   </div>
                 </div>
@@ -215,7 +215,7 @@ export default function FlightReturnTable({
                   <div>
                     <img
                       src="assets/images/airindiaX.svg.png"
-                      className="img-fluid flt-logo"
+                      className="airline_logo"
                       alt=""
                     />
                   </div>
@@ -282,7 +282,7 @@ export default function FlightReturnTable({
                   <div>
                     <img
                       src="assets/images/airindiaX.svg.png"
-                      className="img-fluid flt-logo"
+                      className="airline_logo"
                       alt=""
                     />
                   </div>

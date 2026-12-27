@@ -1,10 +1,10 @@
 const axios = require('axios');
 const db = require('../db/models/index.js');
-const { isDemoMode } = require('../config/demo');
+const { isLiveFlightApi } = require('../config/demo');
 let apiKey = null;
 
 async function getApiToken() {
-  if (isDemoMode()) {
+  if (!isLiveFlightApi()) {
     return 'DEMO-TOKEN';
   }
   try {

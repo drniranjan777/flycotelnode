@@ -202,7 +202,7 @@ function MobileFilter({
         data = {
           ...state,
           ...paxValue,
-          flightType: flightType,
+          flightType: parseFloat(flightType) === 3 ? "3" : "2",
           tabName: val,
           byCity: state?.flyingToID,
         };
@@ -316,15 +316,15 @@ function MobileFilter({
             <Col xs={12} className="mob-pkg-flt-component">
               <Tab.Content className="border rounded shadow inner_tab p-4">
                 <Tab.Pane eventKey={1}>
-                  <Tab.Container defaultActiveKey={tab}>
+                  <Tab.Container activeKey={parseFloat(flightType) === 3 ? 3 : 2}>
                     <Row>
                       <Col xs={12}>
                         <Nav variant="pills" className="d-flex flex-row">
                           <Nav.Item className="w-50 rounded-start">
                             <Nav.Link
-                              eventKey={1}
+                              eventKey={2}
                               className="text-center"
-                              onClick={() => setFlightType(1)}
+                              onClick={() => setFlightType(2)}
                             >
                               <span className="tab_text fw-normal">
                                 {" "}
@@ -334,9 +334,9 @@ function MobileFilter({
                           </Nav.Item>
                           <Nav.Item className="w-50 rounded-end">
                             <Nav.Link
-                              eventKey={2}
+                              eventKey={3}
                               className="text-center"
-                              onClick={() => setFlightType(2)}
+                              onClick={() => setFlightType(3)}
                             >
                               <span className="tab_text fw-normal">
                                 Without Flight
@@ -347,16 +347,15 @@ function MobileFilter({
                       </Col>
                       <Col xs={12} className="pt-3">
                         <Tab.Content>
-                          <Tab.Pane eventKey={flightType}>
+                          <Tab.Pane eventKey={parseFloat(flightType) === 3 ? 3 : 2}>
                             <div className="row flt-name d-flex justify-content-between align-items-center">
                               <div className="col-5 from-flt">
                                 <p className="mb-0">
                                   <span className="d-block">
-                                    {" "}
-                                    From - <span>BLR</span>
+                                    From
                                   </span>
                                   <CustomSelect
-                                    placeholder="City or Airport"
+                                    placeholder="Select city"
                                     arrayOfData={arrayOfData}
                                     defaultValue={
                                       searchParams?.flyingFrom || undefined
@@ -385,11 +384,10 @@ function MobileFilter({
                               <div className="col-5 to-flt text-end">
                                 <p className="mb-0">
                                   <span className="d-block">
-                                    {" "}
-                                    To - <span>BOM</span>
+                                    To
                                   </span>
                                   <CustomSelect
-                                    placeholder="City or Airport"
+                                    placeholder="Select city"
                                     arrayOfData={arrayOfData}
                                     defaultValue={
                                       searchParams?.flyingTo || undefined
@@ -416,6 +414,11 @@ function MobileFilter({
                                 <p className="mb-0">
                                   <span className="d-block">Departure</span>
                                   <DatePicker
+                                    value={
+                                      state?.fromDate
+                                        ? dayjs(state?.fromDate, "DD-MM-YYYY")
+                                        : null
+                                    }
                                     disabledDate={disabledDate}
                                     className="mobile-date_picker"
                                     placement="topLeft"
@@ -434,6 +437,11 @@ function MobileFilter({
                                 <p className="mb-0">
                                   <span className="d-block">Return</span>
                                   <DatePicker
+                                    value={
+                                      state?.toDate
+                                        ? dayjs(state?.toDate, "DD-MM-YYYY")
+                                        : null
+                                    }
                                     disabledDate={disabledDate}
                                     className="mobile-date_picker-end text-end"
                                     placement="topLeft"
@@ -567,7 +575,7 @@ function MobileFilter({
                 </Tab.Pane>
 
                 <Tab.Pane eventKey={2}>
-                  <Tab.Container defaultActiveKey={tab}>
+                  <Tab.Container activeKey={String(trip) === "2" ? 2 : 1}>
                     <Row>
                       <Col xs={12}>
                         <Nav variant="pills" className="d-flex flex-row">
@@ -604,16 +612,15 @@ function MobileFilter({
                       </Col>
                       <Col xs={12} className="pt-3">
                         <Tab.Content>
-                          <Tab.Pane eventKey={flightType}>
+                          <Tab.Pane eventKey={String(trip) === "2" ? 2 : 1}>
                             <div className="row flt-name d-flex justify-content-between align-items-center">
                               <div className="col-5 from-flt">
                                 <p className="mb-0">
                                   <span className="d-block">
-                                    {" "}
-                                    From - <span>BLR</span>
+                                    From
                                   </span>
                                   <CustomSelect
-                                    placeholder="City or Airport"
+                                    placeholder="Select city"
                                     arrayOfData={arrayOfData}
                                     defaultValue={
                                       searchParams?.flyingFrom || undefined
@@ -642,11 +649,10 @@ function MobileFilter({
                               <div className="col-5 to-flt text-end">
                                 <p className="mb-0">
                                   <span className="d-block">
-                                    {" "}
-                                    To - <span>BOM</span>
+                                    To
                                   </span>
                                   <CustomSelect
-                                    placeholder="City or Airport"
+                                    placeholder="Select city"
                                     arrayOfData={arrayOfData}
                                     defaultValue={
                                       searchParams?.flyingFrom || undefined
@@ -671,7 +677,7 @@ function MobileFilter({
                             <div className="row flt-name d-flex justify-content-between">
                               <div
                                 className={`${
-                                  trip === "2" || flightType === 2
+                                  String(trip) === "2"
                                     ? "col-6"
                                     : "col-12"
                                 } flt-dep`}
@@ -679,6 +685,11 @@ function MobileFilter({
                                 <p className="mb-0">
                                   <span className="d-block">Departure</span>
                                   <DatePicker
+                                    value={
+                                      state?.fromDate
+                                        ? dayjs(state?.fromDate, "DD-MM-YYYY")
+                                        : null
+                                    }
                                     className="mobile-date_picker"
                                     placement="topLeft"
                                     // defaultValue={dayjs(
@@ -700,11 +711,16 @@ function MobileFilter({
                                   />
                                 </p>
                               </div>
-                              {(trip === "2" || flightType === 2) && (
+                              {(String(trip) === "2") && (
                                 <div className="col-6 flt-dep text-end">
                                   <p className="mb-0">
                                     <span className="d-block">Return</span>
                                     <DatePicker
+                                      value={
+                                        state?.toDate
+                                          ? dayjs(state?.toDate, "DD-MM-YYYY")
+                                          : null
+                                      }
                                       className="mobile-date_picker date-pck-end"
                                       placement="topLeft"
                                       // defaultValue={dayjs(
@@ -745,7 +761,7 @@ function MobileFilter({
                                     type="data"
                                   /> */}
                                   <p className="mb-0">
-                                    <span className="d-block">Passenger's</span>
+                                    <span className="d-block">Passengers</span>
                                     {paxValue?.adult} Adult,
                                     {paxValue?.children} Child,{" "}
                                     {paxValue?.rooms} Rooms

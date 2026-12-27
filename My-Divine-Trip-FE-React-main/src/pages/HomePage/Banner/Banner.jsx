@@ -140,8 +140,9 @@ export default function Banner({
                       >
                         <img
                           src={
-                            checkURL(userData?.user?.photo)?.userData?.user
-                              ?.photo || "assets/images/noImage.jpg"
+                            checkURL(userData?.user?.photo)
+                              ? userData?.user?.photo
+                              : "assets/images/noImage.jpg"
                           }
                           width={40}
                           className="img-fluid mb-1"

@@ -6,7 +6,6 @@ import "swiper/css/pagination";
 import "swiper/css/navigation";
 
 import { Navigation, Pagination } from "swiper/modules";
-import { Skeleton } from "antd";
 import userRouteMap from "../../routeControl/userRouteMap";
 import { useNavigate } from "react-router-dom";
 import { navigateWithParam } from "../../utils";
@@ -15,7 +14,6 @@ export default function CardSlider({ loading, cityData, paxValue }) {
   const navigate = useNavigate();
   const [navigation, setNavigation] = useState(false);
   const [data, setData] = useState([]);
-  const [imageLoading, setImageLoading] = useState(true);
 
   const updateNavigation = () => {
     if (window.innerWidth < 640) {
@@ -44,14 +42,14 @@ export default function CardSlider({ loading, cityData, paxValue }) {
 
   return (
     data?.length > 0 && (
-      <div className="container py-100">
+      <div className="container home_section">
         <div className="popular_des">
           {/* <Slide> */}
           <div className="head d-block d-md-flex justify-content-between">
             <div>
               <h4 className="sectionHead">Popular Destinations</h4>
               <div className="head_p sectionHead_para">
-                These popular destinations have a lot to offer
+                Temple towns and heritage cities our travellers love
               </div>
             </div>
 
@@ -91,14 +89,14 @@ export default function CardSlider({ loading, cityData, paxValue }) {
             >
               {data?.length > 0 &&
                 data?.map((item) => (
-                  <SwiperSlide>
+                  <SwiperSlide key={item?.id}>
                     <div
                       className="citiesCard position-relative cursor-pointer"
                       onClick={() => {
                         localStorage.setItem("tabName", "package");
                         navigateWithParam(
                           {
-                            flightType: "3",
+                            flightType: "1",
                             flyingToID: item?.id,
                             flyingTo: item?.name,
                             code: item?.code,
@@ -112,31 +110,17 @@ export default function CardSlider({ loading, cityData, paxValue }) {
                         );
                       }}
                     >
-                      {imageLoading && (
-                        <Skeleton
-                          active={imageLoading}
-                          className="img-fluid card_img w-100"
-                          // style={{ height: "320px" }}
-                        />
-                      )}
                       <img
                         src={item?.image}
-                        className={`img-fluid card_img w-100 ${
-                          imageLoading ? "d-none" : ""
-                        }`}
-                        alt=""
-                        style={{ height: "320px" }}
-                        onLoad={() => setImageLoading(false)}
+                        className="card_img w-100"
+                        alt={item?.name}
+                        loading="lazy"
                       />
                       <div
-                        class={`citiesCard_bottom text-center position-absolute w-100 ${
-                          imageLoading ? "d-none" : ""
-                        }`}
+                        className="citiesCard_bottom text-center position-absolute w-100"
                       >
-                        <h4 class="text-white mb-20">{item?.name}</h4>
-                        <button class="btn btn-light bg-white">
-                          {item?.code}
-                        </button>
+                        <h4 className="text-white">{item?.name}</h4>
+                        <button className="btn btn-light bg-white">View Packages</button>
                       </div>
                     </div>
                   </SwiperSlide>

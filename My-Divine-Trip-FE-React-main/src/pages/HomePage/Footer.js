@@ -98,8 +98,8 @@ export default function Footer() {
                 </div>
               </div>
               {cityData?.length > 0 && (
-                <div className="col-md-3 text-center text-md-start">
-                  <h5 className="mb-3">Popular Destination</h5>
+                <div className="col-6 col-md-3 text-center text-md-start">
+                  <h5 className="mb-3">Popular Destinations</h5>
                   <div>
                     {cityData?.map((item) => (
                       <p>{item?.name}</p>
@@ -112,8 +112,8 @@ export default function Footer() {
                 </div>
               )}
               {footerData?.length > 0 && (
-                <div className="col-md-3 text-center text-md-start">
-                  <h5 className="mb-3">Popular Theme</h5>
+                <div className="col-6 col-md-3 text-center text-md-start">
+                  <h5 className="mb-3">Popular Themes</h5>
                   <div>
                     {footerData?.map((item) => (
                       <p>{item?.name}</p>
@@ -136,13 +136,16 @@ export default function Footer() {
                   </button>
                 </div>
                 <p className="mt-3">
-                  * Will send you weekly updates for your better tour packages.
+                  Weekly updates on our tour packages.
                 </p>
               </div>
             </div>
           </div>
           <div className="text-dark text-center mt-4 cpy_right">
-            Copyright 2024 @MyDivineTrip. All Rights Reserved.
+            Copyright {new Date().getFullYear()} @MyDivineTrip. All Rights Reserved.{" "}
+            <a className="ftr_credit" href="/photo-credits.html">
+              Photo credits
+            </a>
           </div>
         </div>
       </section>

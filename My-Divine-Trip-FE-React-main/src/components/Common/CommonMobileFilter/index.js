@@ -18,6 +18,7 @@ function CommonMobileFilter({
   setPAXValue,
   paxValue,
   setTrip,
+  trip = "1",
   handleClose,
   setState,
   state,
@@ -200,7 +201,7 @@ function CommonMobileFilter({
         data = {
           ...state,
           ...paxValue,
-          flightType: flightType,
+          flightType: parseFloat(flightType) === 3 ? "3" : "2",
           tabName: val,
         };
       } else {
@@ -229,14 +230,14 @@ function CommonMobileFilter({
         setCallFlightApi(true);
       } else {
         let queryObj = {
-          limit: 1,
+          limit: 50,
           page: 1,
-          byCity: state?.byCity,
+          byCity: state?.flyingToID || state?.byCity,
           packageType: state?.packageType,
           adult: paxValue?.adult,
           child: paxValue?.children,
           infant: paxValue?.infants,
-          flightIncluded: flightType,
+          flightIncluded: parseFloat(flightType) === 3 ? 3 : 2,
           endDate: state?.toDate,
           startDate: state?.fromDate,
         };
@@ -354,17 +355,15 @@ function CommonMobileFilter({
             <Col xs={12} className="mob-pkg-flt-component">
               <Tab.Content className="border rounded shadow inner_tab p-4">
                 <Tab.Pane eventKey={1}>
-                  <Tab.Container
-                    defaultActiveKey={parseFloat(searchParams?.flightType)}
-                  >
+                  <Tab.Container activeKey={parseFloat(flightType) === 3 ? 3 : 2}>
                     <Row>
                       <Col xs={12}>
                         <Nav variant="pills" className="d-flex flex-row">
                           <Nav.Item className="w-50 rounded-start">
                             <Nav.Link
-                              eventKey={1}
+                              eventKey={2}
                               className="text-center"
-                              onClick={() => setFlightType(1)}
+                              onClick={() => setFlightType(2)}
                             >
                               <span className="tab_text fw-normal">
                                 {" "}
@@ -374,9 +373,9 @@ function CommonMobileFilter({
                           </Nav.Item>
                           <Nav.Item className="w-50 rounded-end">
                             <Nav.Link
-                              eventKey={2}
+                              eventKey={3}
                               className="text-center"
-                              onClick={() => setFlightType(2)}
+                              onClick={() => setFlightType(3)}
                             >
                               <span className="tab_text fw-normal">
                                 Without Flight
@@ -388,17 +387,16 @@ function CommonMobileFilter({
                       <Col xs={12} className="pt-3">
                         <Tab.Content>
                           <Tab.Pane
-                            eventKey={parseFloat(searchParams?.flightType)}
+                            eventKey={parseFloat(flightType) === 3 ? 3 : 2}
                           >
                             <div className="row flt-name d-flex justify-content-between align-items-center">
                               <div className="col-5 from-flt">
                                 <p className="mb-0">
                                   <span className="d-block">
-                                    {" "}
-                                    From - <span>BLR</span>
+                                    From
                                   </span>
                                   <CustomSelect
-                                    placeholder="City or Airport"
+                                    placeholder="Select city"
                                     arrayOfData={arrayOfData}
                                     defaultValue={
                                       searchParams?.flyingFrom || undefined
@@ -427,204 +425,10 @@ function CommonMobileFilter({
                               <div className="col-5 to-flt text-end">
                                 <p className="mb-0">
                                   <span className="d-block">
-                                    {" "}
-                                    To - <span>BOM</span>
+                                    To
                                   </span>
                                   <CustomSelect
-                                    placeholder="City or Airport"
-                                    arrayOfData={arrayOfData}
-                                    defaultValue={
-                                      searchParams?.flyingTo || undefined
-                                    }
-                                    selectedName={(name) =>
-                                      setState({
-                                        ...state,
-                                        flyingTo: name,
-                                      })
-                                    }
-                                    onSelect={(e) =>
-                                      setState({
-                                        ...state,
-                                        flyingToID: e,
-                                      })
-                                    }
-                                  />
-                                </p>
-                              </div>
-                            </div>
-                            <hr />
-
-                            <div className="row flt-name d-flex justify-content-between">
-                              <div className="col-6 flt-dep">
-                                <p className="mb-0">
-                                  <span className="d-block">Departure</span>
-                                  <DatePicker
-                                    defaultValue={
-                                      fromDate && toDate
-                                        ? dayjs(fromDate, "DD-MM-YYYY")
-                                        : ""
-                                    }
-                                    disabledDate={disabledDate}
-                                    className="mobile-date_picker"
-                                    placement="topLeft"
-                                    format={"DD-MM-YYYY"}
-                                    onChange={(dates, dateStrings) => {
-                                      setState({
-                                        ...state,
-                                        fromDate: dateStrings || "",
-                                      });
-                                    }}
-                                  />
-                                </p>
-                              </div>
-                              {/* {(trip === "2" || flightType === 2) && ( */}
-                              <div className="col-6 flt-dep text-end">
-                                <p className="mb-0">
-                                  <span className="d-block">Return</span>
-                                  <DatePicker
-                                    defaultValue={
-                                      fromDate && toDate
-                                        ? dayjs(toDate, "DD-MM-YYYY")
-                                        : ""
-                                    }
-                                    disabledDate={disabledDate}
-                                    className="mobile-date_picker-end text-end"
-                                    placement="topLeft"
-                                    format={"DD-MM-YYYY"}
-                                    onChange={(dates, dateStrings) => {
-                                      setState({
-                                        ...state,
-                                        toDate: dateStrings || "",
-                                      });
-                                    }}
-                                  />
-                                </p>
-                              </div>
-                              {/* )} */}
-                              <>
-                                <hr className="mt-2" />
-                                <div className={`col-6 flt-pkg-typ`}>
-                                  <p className="mb-0">
-                                    <span className="d-block">
-                                      Package Type
-                                    </span>
-                                    <CustomSelect
-                                      placeholder="Select Package"
-                                      defaultValue={
-                                        searchParams?.package || undefined
-                                      }
-                                      arrayOfData={packageOptions}
-                                      selectedName={(name) =>
-                                        setState({
-                                          ...state,
-                                          package: name,
-                                        })
-                                      }
-                                      onSelect={(e) =>
-                                        setState({
-                                          ...state,
-                                          packageID: e,
-                                        })
-                                      }
-                                    />
-                                  </p>
-                                </div>
-                              </>
-                            </div>
-                            <hr />
-                            <div className="row flt-name d-flex justify-content-between">
-                              <div className="col-12 flt-pax">
-                                {/* <p className="mb-0">
-                                  <span className="d-block">Pax</span>1 Adult, 1
-                                  Child, 1 Infants
-                                </p> */}
-                                <Dropdown
-                                  trigger={["click"]}
-                                  overlay={menu}
-                                  className="passenger"
-                                >
-                                  {/* <TextInput
-                                    label_name="Passenger's"
-                                    placeholder="1 Adult, 1 Child & 1 Infant"
-                                    disabled={true}
-                                    name="user"
-                                    type="data"
-                                  /> */}
-                                  <p className="mb-0">
-                                    <span className="d-block">Pax</span>
-                                    {paxValue?.adult > 0 &&
-                                    paxValue?.children > 0 &&
-                                    !paxValue?.infants > 0
-                                      ? `${paxValue?.adult} Adult, ${paxValue?.children} Child `
-                                      : !paxValue?.adult > 0 &&
-                                        paxValue?.children > 0 &&
-                                        paxValue?.infants > 0
-                                      ? `${paxValue?.children} Child, ${paxValue?.infants} Infants `
-                                      : paxValue?.adult > 0 &&
-                                        paxValue?.children > 0 &&
-                                        paxValue?.infants > 0
-                                      ? `${paxValue?.adult} Adult, ${paxValue?.children} Child,${paxValue?.infants} Infants `
-                                      : paxValue?.adult > 0 &&
-                                        !paxValue?.children > 0 &&
-                                        !paxValue?.infants > 0
-                                      ? `${paxValue?.adult} Adult`
-                                      : !paxValue?.adult > 0 &&
-                                        paxValue?.children > 0 &&
-                                        !paxValue?.infants > 0
-                                      ? `${paxValue?.children} Child`
-                                      : !paxValue?.adult > 0 &&
-                                        !paxValue?.children > 0 &&
-                                        paxValue?.infants > 0
-                                      ? `${paxValue?.infants} Infants`
-                                      : ""}
-                                  </p>
-                                </Dropdown>
-                              </div>
-                            </div>
-                          </Tab.Pane>
-                          <Tab.Pane eventKey={2}>
-                            <div className="row flt-name d-flex justify-content-between align-items-center">
-                              <div className="col-5 from-flt">
-                                <p className="mb-0">
-                                  <span className="d-block">
-                                    {" "}
-                                    From - <span>BLR</span>
-                                  </span>
-                                  <CustomSelect
-                                    placeholder="City or Airport"
-                                    arrayOfData={arrayOfData}
-                                    defaultValue={
-                                      searchParams?.flyingFrom || undefined
-                                    }
-                                    selectedName={(name) =>
-                                      setState({
-                                        ...state,
-                                        flyingFrom: name,
-                                      })
-                                    }
-                                    onSelect={(e) =>
-                                      setState({
-                                        ...state,
-                                        flyingFromID: e,
-                                      })
-                                    }
-                                  />
-                                </p>
-                              </div>
-                              <div className="col-2 icon text-center">
-                                <img
-                                  src="/assets/images/icn/fligt-reverse-icon.png"
-                                  alt="airplane-icon"
-                                />
-                              </div>
-                              <div className="col-5 to-flt text-end">
-                                <p className="mb-0">
-                                  <span className="d-block">
-                                    {" "}
-                                    To - <span>BOM</span>
-                                  </span>
-                                  <CustomSelect
-                                    placeholder="City or Airport"
+                                    placeholder="Select city"
                                     arrayOfData={arrayOfData}
                                     defaultValue={
                                       searchParams?.flyingTo || undefined
@@ -791,7 +595,7 @@ function CommonMobileFilter({
                 </Tab.Pane>
 
                 <Tab.Pane eventKey={2}>
-                  <Tab.Container defaultActiveKey={flightType || 2}>
+                  <Tab.Container activeKey={String(trip) === "2" ? 2 : 1}>
                     <Row>
                       <Col xs={12}>
                         <Nav variant="pills" className="d-flex flex-row">
@@ -829,16 +633,15 @@ function CommonMobileFilter({
 
                       <Col xs={12} className="pt-3">
                         <Tab.Content>
-                          <Tab.Pane eventKey={flightType}>
+                          <Tab.Pane eventKey={String(trip) === "2" ? 2 : 1}>
                             <div className="row flt-name d-flex justify-content-between align-items-center">
                               <div className="col-5 from-flt">
                                 <p className="mb-0">
                                   <span className="d-block">
-                                    {" "}
-                                    From - <span>BLR</span>
+                                    From
                                   </span>
                                   <CustomSelect
-                                    placeholder="City or Airport"
+                                    placeholder="Select city"
                                     arrayOfData={arrayOfData}
                                     defaultValue={
                                       searchParams?.flyingFrom || undefined
@@ -867,11 +670,10 @@ function CommonMobileFilter({
                               <div className="col-5 to-flt text-end">
                                 <p className="mb-0">
                                   <span className="d-block">
-                                    {" "}
-                                    To - <span>BOM</span>
+                                    To
                                   </span>
                                   <CustomSelect
-                                    placeholder="City or Airport"
+                                    placeholder="Select city"
                                     arrayOfData={arrayOfData}
                                     defaultValue={
                                       searchParams?.flyingTo || undefined
@@ -896,7 +698,7 @@ function CommonMobileFilter({
                             <div className="row flt-name d-flex justify-content-between">
                               <div
                                 className={`${
-                                  flightType === 2 ? "col-6" : "col-12"
+                                  String(trip) === "2" ? "col-6" : "col-12"
                                 } flt-dep`}
                               >
                                 <p className="mb-0">
@@ -923,7 +725,7 @@ function CommonMobileFilter({
                                   />
                                 </p>
                               </div>
-                              {flightType === 2 && (
+                              {String(trip) === "2" && (
                                 <div className="col-6 flt-dep text-end">
                                   <p className="mb-0">
                                     <span className="d-block">Return</span>
@@ -968,7 +770,7 @@ function CommonMobileFilter({
                                     type="data"
                                   /> */}
                                   <p className="mb-0">
-                                    <span className="d-block">Passenger's</span>
+                                    <span className="d-block">Passengers</span>
                                     {paxValue?.adult > 0 &&
                                     paxValue?.children > 0 &&
                                     !paxValue?.infants > 0

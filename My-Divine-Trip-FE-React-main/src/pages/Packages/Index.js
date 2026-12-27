@@ -25,9 +25,9 @@ export default function Package() {
   const [themesData, setThemesData] = useState([]);
   const [searchCategory, setSearchCategory] = useState("");
   const [flightType, setFlightType] = useState(
-    searchParams?.packageType ? searchParams?.packageType : 2
+    searchParams?.flightType ? parseFloat(searchParams?.flightType) : 2
   );
-  const [tabName, setTabName] = useState();
+  const [tabName, setTabName] = useState(searchParams?.tabName);
   const [queryData, setQueryData] = useState();
   const [state, setState] = useState({ ...searchParams });
   const [paxValue, setPAXValue] = useState({
@@ -36,7 +36,7 @@ export default function Package() {
     infants: 0,
   });
   const [filtersValue, setFiltersValue] = useState({
-    limit: "10",
+    limit: "50",
     page: "1",
     hotel: "",
     // byCity: "",
@@ -253,7 +253,7 @@ export default function Package() {
 
   const onSubmit = () => {
     let data = {
-      limit: 10,
+      limit: 50,
       page: 1,
       byCity: filtersValue?.byCity,
       packageType: state?.packageType,
@@ -273,7 +273,7 @@ export default function Package() {
     });
 
     let queryObj = {
-      limit: 10,
+      limit: 50,
       page: 1,
       byCity: state?.byCity,
       packageType: state?.packageType,

@@ -19,6 +19,8 @@ import {
   logger,
   modalNotification,
   navigateWithParam,
+  packageTitle,
+  routeLabel,
 } from "../../utils";
 import {
   calculateCabPriceService,
@@ -119,14 +121,14 @@ export default function PackageSelectionOption({
     if (params?.flightType !== "3" && selectFlight?.flightFromType === "") {
       modalNotification({
         type: "error",
-        message: "Plesae select onword flight",
+        message: "Please select an onward flight",
       });
       return;
     }
     if (params?.flightType !== "3" && selectFlight?.flightReturnType === "") {
       modalNotification({
         type: "error",
-        message: "Plesae select return flight",
+        message: "Please select a return flight",
       });
       return;
     }
@@ -136,6 +138,25 @@ export default function PackageSelectionOption({
         flyingTo: params?.flyingTo,
         packageId: PackageCategoryData?.id,
         hotel: selecthotelsArr,
+        // Shown on the review page: the chosen or the included hotel of each city.
+        stay: (PackageCategoryData?.cities || []).flatMap((stop) => {
+          const group = hotelData?.find(
+            (g) => g?.cityData?.id === stop?.cityId?.id
+          );
+          if (!group) return [];
+          const chosen = selecthotelsArr.find(
+            (h) => h?.cityID === group?.cityData?.id
+          );
+          return {
+            city: group?.cityData?.name,
+            data: chosen?.data || group?.hotelDetails?.[0],
+            allocations: chosen?.allocations,
+          };
+        }),
+        packageName: packageTitle(PackageCategoryData?.name),
+        packageImage: PackageCategoryData?.images,
+        day: PackageCategoryData?.day,
+        night: PackageCategoryData?.night,
         cab: selectCabs?.data,
         adult: params?.adult,
         child: params?.child,
@@ -164,7 +185,7 @@ export default function PackageSelectionOption({
     } else {
       modalNotification({
         type: "error",
-        message: "Please Login",
+        message: "Please log in to book this package",
       });
     }
   };
@@ -562,8 +583,8 @@ export default function PackageSelectionOption({
                   {tabName === "package" ? (
                     <>
                       <div>
-                        <h5 style={{ fontSize: "30px", fontWeight: "600" }}>
-                          {PackageCategoryData?.name}
+                        <h5 className="pkg_detail_title">
+                          {packageTitle(PackageCategoryData?.name)}{" "}
                           {PackageCategoryData?.day > 0 ||
                             PackageCategoryData?.night > 0
                             ? `(${PackageCategoryData?.night > 0
@@ -592,9 +613,9 @@ export default function PackageSelectionOption({
                         </div> */}
 
                         <section className="package_selection">
-                          <div className="d-flex gap-1">
-                            <div className="col-md-0">
-                              <div className="position-relative">
+                          <div className="pkg_hero">
+                            <div className="pkg_hero_photo">
+                              <div className="position-relative h-100">
                                 <img
                                   // src={PackageCategoryData?.images}
                                   src={
@@ -609,7 +630,7 @@ export default function PackageSelectionOption({
                             </div>
 
                             {PackageCategoryData?.included?.length > 0 && (
-                              <div className="col-md-4">
+                              <div className="pkg_hero_side">
                                 <div className="package_include">
                                   <h6
                                     style={{ borderBottom: "2px solid white" }}
@@ -648,7 +669,7 @@ export default function PackageSelectionOption({
                           {params?.flightType !== "3" && (
                             <>
                               <h3 className="mt-3 font-sb packageDetails_title">
-                                {params?.flyingFrom} -{params?.flyingTo}
+                                Flights: {routeLabel(params?.flyingFrom, params?.flyingTo)}
                               </h3>
                               {flightListLoading ? (
                                 <div className="container return-flt p-0 flight-section ">
@@ -658,7 +679,7 @@ export default function PackageSelectionOption({
                                         <Spin />
                                       </div>
                                       <br />
-                                      Loading to flights
+                                      Loading flights
                                     </div>
                                   </div>
                                 </div>
@@ -701,61 +722,27 @@ export default function PackageSelectionOption({
                       </div>
 
                       {PackageCategoryData?.itenarary?.length > 0 && (
-                        <div className="itnry px-3">
-                          <h5>ITINERARY</h5>
-                          <div className="row">
-                            <div className="col-md-1 d-none d-lg-block">
-                              <div className="lining_day">
-                                {PackageCategoryData?.itenarary?.map((item) => (
-                                  <div
-                                    className={`day_circle ${item?.day !== 1 ? "circle1" : ""
-                                      }`}
-                                  >
-                                    Day {item?.day}
-                                  </div>
+                        <div className="itnry">
+                          <h5 className="packageDetails_title">Itinerary</h5>
+                          {PackageCategoryData?.itenarary?.map((item) => (
+                            <div className="itnry_day" key={item?.day}>
+                              <span className="itnry_badge">
+                                Day {item?.day}
+                              </span>
+                              <ul>
+                                {item?.itineraries?.map((elm) => (
+                                  <li key={elm}>{elm}</li>
                                 ))}
-                                {/* <div className="day_circle">Day 1</div>
-                                <div className="day_circle circle1">Day 2</div>
-                                <div className="day_circle circle2">Day 3</div> */}
-                              </div>
-                            </div>
-                            <div className="col-md-10">
-                              {PackageCategoryData?.itenarary?.map(
-                                (item, index) => (
-                                  <div className="d-flex justify-content-between">
-                                    <div>
-                                      {item?.itineraries?.map((elm) => (
-                                        <div
-                                          className={`row ${index !== 0 ? "mt-4" : ""
-                                            }`}
-                                        >
-                                          <div className="col-lg-7">
-                                            <ul className="list-unstyled m-0 p-0 itineraryList">
-                                              <li className="position-relative mt-4">
-                                                {elm}
-                                              </li>
-                                            </ul>
-                                          </div>
-                                        </div>
-                                      ))}
-                                    </div>
-                                    <div className="mt-4">
-                                      {
-                                        <div className="col-lg-5">
-                                          <img
-                                            src={item?.image}
-                                            className="trupati"
-                                            alt=""
-                                            width={250}
-                                          />
-                                        </div>
-                                      }
-                                    </div>
-                                  </div>
-                                )
+                              </ul>
+                              {checkURL(item?.image) && (
+                                <img
+                                  src={item?.image}
+                                  alt={item?.itineraries?.[0]}
+                                  loading="lazy"
+                                />
                               )}
                             </div>
-                          </div>
+                          ))}
                         </div>
                       )}
                       <div className="ttk">
@@ -774,7 +761,7 @@ export default function PackageSelectionOption({
                           </div>
                           <div className="col-md-6">
                             <h6 className="fs-16 font-md">
-                              Dress Code to Temple
+                              Darshan Documents
                             </h6>
                             <p className="fs-16 lh-2">
                               Pilgrims who book for Darshan should bring the
@@ -911,12 +898,12 @@ export default function PackageSelectionOption({
                                   </li>
                                   {hotelCount > 0 && (
                                     <li class="position-relative">
-                                      {hotelCount} HOTEL
+                                      {hotelCount} HOTEL UPGRADE
                                     </li>
                                   )}
                                   <li class="position-relative">
                                     {PackageCategoryData?.itenarary?.length > 0
-                                      ? `${PackageCategoryData?.itenarary?.length} ACTIVITY`
+                                      ? `${PackageCategoryData?.itenarary?.length}-DAY ITINERARY`
                                       : ""}{" "}
                                   </li>
 

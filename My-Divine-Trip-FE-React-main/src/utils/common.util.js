@@ -93,7 +93,7 @@ export const checkValidData = (data) => {
 };
 
 export function checkURL(url) {
-  return url?.match(/\.(jpeg|jpg|gif|png)$/) != null;
+  return /\.(jpe?g|gif|png|webp|avif|svg)(\?.*)?$/i.test(url || "");
 }
 
 export const firstLetterCaps = (text) => {
@@ -185,3 +185,73 @@ export function enterOnlyNumericValue(e) {
     e.preventDefault();
   }
 }
+
+// Origin and destination for a package's flights. The destination is the city
+// the visitor searched for, or the last city of the tour.
+export const getPackageRoute = (item, cityRows = [], search = {}) => {
+  const byId = (id) => cityRows?.find((c) => c?.id === parseFloat(id));
+  const lastStop = item?.cities?.[item?.cities?.length - 1]?.cityId;
+  const to = byId(search?.flyingToID) || byId(lastStop?.id) || lastStop;
+  const from =
+    [
+      byId(search?.flyingFromID),
+      ...["HYD", "BLR"].map((code) => cityRows?.find((c) => c?.code === code)),
+    ].find((c) => c && c?.id !== to?.id) || {};
+  return {
+    flyingFrom: from?.name || "",
+    flyingFromID: from?.id || "",
+    flyingTo: to?.name || "",
+    flyingToID: to?.id || "",
+  };
+};
+
+// A package always lasts a fixed number of days, so the end follows the start.
+export const getPackageDates = (item, start) => {
+  const from = start
+    ? moment(start, "DD-MM-YYYY")
+    : moment().add(7, "days");
+  return {
+    startDate: from.format("DD-MM-YYYY"),
+    endDate: from
+      .clone()
+      .add(Math.max(0, (Number(item?.day) || 1) - 1), "days")
+      .format("DD-MM-YYYY"),
+  };
+};
+
+// "Tour name – 2 Nights / 3 Days" -> "Tour name"; the duration is shown separately.
+export const packageTitle = (name) =>
+  (name || "").replace(/\s+[–-]\s+\d+\s*(Nights?|N|D|Days?)\b.*$/i, "");
+
+// "Hyderabad to Tirupati", or only the destination when no origin is known.
+export const routeLabel = (from, to) => [from, to].filter(Boolean).join(" to ");
+
+// "27-12-2026 - 29-12-2026 | 2 Adults | 1 Child"
+export const tripSummary = (state) => {
+  const count = (n, one, many) =>
+    parseFloat(n) > 0 ? `${parseFloat(n)} ${parseFloat(n) > 1 ? many : one}` : "";
+  return [
+    [state?.fromDate, state?.toDate].filter(Boolean).join(" - "),
+    state?.package,
+    count(state?.adult, "Adult", "Adults"),
+    count(state?.children || state?.child, "Child", "Children"),
+    count(state?.infants, "Infant", "Infants"),
+  ]
+    .filter(Boolean)
+    .join(" | ");
+};
+
+// Waiting time between two connecting flight segments, e.g. "1h 25m".
+export const layoverLabel = (segment, next) => {
+  const mins = moment(next?.Origin?.DepTime).diff(
+    moment(segment?.Destination?.ArrTime),
+    "minutes"
+  );
+  return mins > 0 ? `${Math.floor(mins / 60)}h ${mins % 60}m` : "";
+};
+
+export const travellerCount = (params) =>
+  ["adult", "child", "infants"].reduce(
+    (sum, key) => sum + (parseFloat(params?.[key]) || 0),
+    0
+  );

@@ -73,6 +73,8 @@ export const flightService = (query) => {
 export const travellersDetailsService = (payload) => {
   return axiosClient(`/detail/travellers`, payload, "POST");
 };
+export const getMyBookingsService = () => axiosClient("/booking/mine");
+
 export const createBookingService = (payload, token) => {
   return axiosClient(`/booking/create`, payload, "POST", token);
 };

@@ -2,7 +2,8 @@
 /**
  * Seeds a complete, realistic demo catalog: categories, inclusions, cities
  * (with airport codes used by flight search), airports, hotels with room
- * rates, cabs and Tirupati packages — plus generated cover images.
+ * rates, cabs and temple-tour packages — with real, freely licensed photos of the
+ * places (scripts/demo-images, credits in credits.json).
  *
  * Safe to run repeatedly: records are matched by name and updated in place.
  *
@@ -17,74 +18,13 @@ const IMAGE_DIR = path.join(__dirname, '../uploads/demo');
 
 // ---------------------------------------------------------------- images ---
 
-const PALETTES = [
-	['#7C2D12', '#F59E0B'],
-	['#1C4E80', '#0091D5'],
-	['#14532D', '#22C55E'],
-	['#4C1D95', '#A855F7'],
-	['#7F1D1D', '#F97316'],
-	['#0F172A', '#38BDF8'],
-	['#713F12', '#FACC15'],
-	['#134E4A', '#2DD4BF'],
-];
+const PHOTO_DIR = path.join(__dirname, 'demo-images');
 
-const escapeXml = (s) => String(s).replace(/[<>&"']/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&apos;' })[c]);
-
-function wrap(text, max) {
-	const words = String(text).split(' ');
-	const lines = [];
-	let line = '';
-	words.forEach((w) => {
-		if ((line + ' ' + w).trim().length > max && line) {
-			lines.push(line);
-			line = w;
-		} else {
-			line = (line + ' ' + w).trim();
-		}
-	});
-	if (line) lines.push(line);
-	return lines.slice(0, 3);
+// Publishes a photo from scripts/demo-images and returns its public URL.
+function photo(name) {
+	fs.copyFileSync(path.join(PHOTO_DIR, `${name}.jpg`), path.join(IMAGE_DIR, `${name}.jpg`));
+	return `${PUBLIC_URL}/uploads/demo/${name}.jpg`;
 }
-
-// Writes a 1200x800 SVG cover and returns its public URL.
-function makeImage(slug, title, subtitle, paletteIndex, motif = 'temple') {
-	const [dark, light] = PALETTES[paletteIndex % PALETTES.length];
-	const lines = wrap(title, 22);
-	const motifs = {
-		temple:
-			'<g fill="#fff" opacity="0.16"><path d="M780 620 L880 360 L980 620 Z"/><path d="M840 380 L880 250 L920 380 Z"/><rect x="760" y="600" width="240" height="40"/><path d="M640 640 L700 480 L760 640 Z"/><path d="M1000 640 L1060 480 L1120 640 Z"/></g>',
-		city:
-			'<g fill="#fff" opacity="0.15"><rect x="760" y="380" width="70" height="260"/><rect x="850" y="300" width="90" height="340"/><rect x="960" y="420" width="60" height="220"/><rect x="1040" y="340" width="80" height="300"/></g>',
-		hotel:
-			'<g fill="#fff" opacity="0.16"><rect x="780" y="300" width="300" height="340" rx="8"/></g><g fill="' +
-			dark +
-			'" opacity="0.35">' +
-			[0, 1, 2, 3, 4]
-				.map((r) => [0, 1, 2, 3].map((c) => `<rect x="${805 + c * 70}" y="${325 + r * 60}" width="40" height="36" rx="4"/>`).join(''))
-				.join('') +
-			'</g>',
-		car:
-			'<g fill="#fff" opacity="0.18"><rect x="720" y="470" width="420" height="110" rx="40"/><path d="M800 470 Q860 380 960 380 Q1040 380 1080 470 Z"/><circle cx="820" cy="590" r="45"/><circle cx="1040" cy="590" r="45"/></g>',
-	};
-	const text = lines
-		.map((l, i) => `<text x="80" y="${330 + i * 78}" font-size="66" font-weight="700">${escapeXml(l)}</text>`)
-		.join('');
-	const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
-<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${dark}"/><stop offset="1" stop-color="${light}"/></linearGradient></defs>
-<rect width="1200" height="800" fill="url(#g)"/>
-<circle cx="1050" cy="140" r="90" fill="#fff" opacity="0.18"/>
-<circle cx="120" cy="720" r="220" fill="#fff" opacity="0.06"/>
-${motifs[motif] || ''}
-<g font-family="Segoe UI, Roboto, Arial, sans-serif" fill="#fff">
-<text x="80" y="200" font-size="30" letter-spacing="6" opacity="0.85">MY DIVINE TRIP</text>
-${text}
-<text x="80" y="${330 + lines.length * 78 + 20}" font-size="34" opacity="0.9">${escapeXml(subtitle || '')}</text>
-</g></svg>`;
-	fs.writeFileSync(path.join(IMAGE_DIR, `${slug}.svg`), svg);
-	return `${PUBLIC_URL}/uploads/demo/${slug}.svg`;
-}
-
-const slugify = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
 // --------------------------------------------------------------- helpers ---
 
@@ -114,14 +54,17 @@ const INCLUSIONS = [
 
 // code = airport code; the website searches flights by city code.
 const CITIES = [
-	{ name: 'Tirupati', code: 'TIR', popular: true, sub: 'Abode of Lord Venkateswara' },
-	{ name: 'Chennai', code: 'MAA', popular: true, sub: 'Gateway to South India' },
-	{ name: 'Hyderabad', code: 'HYD', popular: true, sub: 'City of Pearls' },
-	{ name: 'Bengaluru', code: 'BLR', popular: true, sub: 'Garden City' },
-	{ name: 'Mumbai', code: 'BOM', popular: false, sub: 'City of Dreams' },
-	{ name: 'Delhi', code: 'DEL', popular: false, sub: 'The Capital' },
-	{ name: 'Kolkata', code: 'CCU', popular: false, sub: 'City of Joy' },
-	{ name: 'Visakhapatnam', code: 'VTZ', popular: false, sub: 'City of Destiny' },
+	{ name: 'Tirupati', code: 'TIR', popular: true, photo: 'tirumala-temple' },
+	{ name: 'Chennai', code: 'MAA', popular: true, photo: 'marina-beach' },
+	{ name: 'Hyderabad', code: 'HYD', popular: true, photo: 'charminar' },
+	{ name: 'Bengaluru', code: 'BLR', popular: true, photo: 'bengaluru-palace' },
+	{ name: 'Mumbai', code: 'BOM', popular: false, photo: 'gateway-of-india' },
+	{ name: 'Delhi', code: 'DEL', popular: false, photo: 'india-gate' },
+	{ name: 'Kolkata', code: 'CCU', popular: false, photo: 'victoria-memorial' },
+	{ name: 'Visakhapatnam', code: 'VTZ', popular: true, photo: 'rushikonda' },
+	{ name: 'Varanasi', code: 'VNS', popular: true, photo: 'assi-ghat' },
+	{ name: 'Madurai', code: 'IXM', popular: true, photo: 'meenakshi' },
+	{ name: 'Tiruchirappalli', code: 'TRZ', popular: true, photo: 'srirangam' },
 ];
 
 const AIRPORTS = [
@@ -133,12 +76,16 @@ const AIRPORTS = [
 	{ name: 'Indira Gandhi International Airport', address: 'New Delhi, Delhi 110037', city: 'Delhi' },
 	{ name: 'Netaji Subhas Chandra Bose International Airport', address: 'Dum Dum, Kolkata, West Bengal 700052', city: 'Kolkata' },
 	{ name: 'Visakhapatnam International Airport', address: 'NAD Kotha Road, Visakhapatnam, Andhra Pradesh 530009', city: 'Visakhapatnam' },
+	{ name: 'Lal Bahadur Shastri International Airport', address: 'Babatpur, Varanasi, Uttar Pradesh 221006', city: 'Varanasi' },
+	{ name: 'Madurai Airport', address: 'Perungudi, Madurai, Tamil Nadu 625022', city: 'Madurai' },
+	{ name: 'Tiruchirappalli International Airport', address: 'Pudukkottai Road, Tiruchirappalli, Tamil Nadu 620007', city: 'Tiruchirappalli' },
 ];
 
-// Fictional demo hotels. rooms = [guests per room, price per night].
+// Fictional demo hotels with sample room photos (not photos of these hotels). rooms = [guests per room, price per night].
 const HOTELS = [
 	{
 		name: 'Srinivasa Grand',
+		photo: 'room-grt',
 		city: 'Tirupati',
 		stars: 4,
 		roomType: 'Deluxe AC Room',
@@ -151,6 +98,7 @@ const HOTELS = [
 	},
 	{
 		name: 'Seven Hills Residency',
+		photo: 'room-bartis',
 		city: 'Tirupati',
 		stars: 3,
 		roomType: 'Standard AC Room',
@@ -163,6 +111,7 @@ const HOTELS = [
 	},
 	{
 		name: 'Govinda Comforts',
+		photo: 'room-zuri',
 		city: 'Tirupati',
 		stars: 3,
 		roomType: 'Family Room',
@@ -175,6 +124,7 @@ const HOTELS = [
 	},
 	{
 		name: 'Tirumala Heritage Suites',
+		photo: 'room-caravelle',
 		city: 'Tirupati',
 		stars: 5,
 		roomType: 'Heritage Suite',
@@ -187,6 +137,7 @@ const HOTELS = [
 	},
 	{
 		name: 'Marina Bay Residency',
+		photo: 'room-a',
 		city: 'Chennai',
 		stars: 4,
 		roomType: 'Sea View Room',
@@ -201,6 +152,7 @@ const HOTELS = [
 	},
 	{
 		name: 'Kapaleeshwar Inn',
+		photo: 'room-b',
 		city: 'Chennai',
 		stars: 3,
 		roomType: 'Standard AC Room',
@@ -211,12 +163,90 @@ const HOTELS = [
 		included: ['AC room', 'Wi-Fi'],
 		rooms: [[1, 1900], [2, 2400], [3, 3100]],
 	},
+	{
+		name: 'Kashi Ghat Residency',
+		photo: 'room-deluxe',
+		city: 'Varanasi',
+		stars: 4,
+		roomType: 'Heritage Room',
+		address: 'Near Assi Ghat, Varanasi 221005',
+		rating: 4,
+		ta: 4,
+		reviews: '1,240 reviews',
+		included: ['Breakfast', 'AC room', 'Wi-Fi'],
+		rooms: [[1, 2600], [2, 3200], [3, 4100]],
+	},
+	{
+		name: 'Meenakshi Grand',
+		photo: 'room-a',
+		city: 'Madurai',
+		stars: 4,
+		roomType: 'Deluxe AC Room',
+		address: 'West Masi Street, Madurai 625001',
+		rating: 4,
+		ta: 4,
+		reviews: '980 reviews',
+		included: ['Breakfast', 'AC room', 'Wi-Fi'],
+		rooms: [[1, 2400], [2, 2900], [3, 3700]],
+	},
+	{
+		name: 'Cauvery Comforts',
+		photo: 'room-bartis',
+		city: 'Tiruchirappalli',
+		stars: 3,
+		roomType: 'Standard AC Room',
+		address: 'Srirangam, Tiruchirappalli 620006',
+		rating: 4,
+		ta: 4,
+		reviews: '1,110 reviews',
+		included: ['Breakfast', 'AC room', 'Wi-Fi'],
+		rooms: [[1, 1900], [2, 2300], [3, 3000]],
+	},
+	{
+		name: 'Rushikonda Bay Hotel',
+		photo: 'room-grt',
+		city: 'Visakhapatnam',
+		stars: 4,
+		roomType: 'Deluxe AC Room',
+		address: 'Beach Road, Visakhapatnam 530045',
+		rating: 4,
+		ta: 4,
+		reviews: '1,560 reviews',
+		included: ['Breakfast', 'AC room', 'Wi-Fi'],
+		rooms: [[1, 2700], [2, 3300], [3, 4200]],
+	},
+	{
+		name: 'Charminar Heritage Stay',
+		photo: 'room-deluxe',
+		city: 'Hyderabad',
+		stars: 4,
+		roomType: 'Deluxe AC Room',
+		address: 'Himayatnagar, Hyderabad 500029',
+		rating: 4,
+		ta: 4,
+		reviews: '1,320 reviews',
+		included: ['Breakfast', 'AC room', 'Wi-Fi'],
+		rooms: [[1, 2500], [2, 3000], [3, 3900]],
+	},
+	{
+		name: 'Garden City Suites',
+		photo: 'room-caravelle',
+		city: 'Bengaluru',
+		stars: 4,
+		roomType: 'Executive Suite',
+		address: 'Vasanth Nagar, Bengaluru 560052',
+		rating: 4,
+		ta: 4,
+		reviews: '1,870 reviews',
+		included: ['Breakfast', 'AC room', 'Wi-Fi'],
+		rooms: [[1, 3000], [2, 3600], [3, 4500]],
+	},
 ];
 
 const CABS = [
-	{ name: 'Swift Dzire', type: 'sedan', seats: 4 },
-	{ name: 'Toyota Innova Crysta', type: 'suv', seats: 7 },
-	{ name: 'Tempo Traveller', type: 'tempo', seats: 12 },
+	{ name: 'Swift Dzire', photo: 'dzire', type: 'sedan', seats: 4 },
+	{ name: 'Toyota Innova', previousNames: ['Toyota Innova Crysta'], photo: 'innova', type: 'suv', seats: 7 },
+	{ name: 'Tempo Traveller', photo: 'traveller', type: 'tempo', seats: 12 },
 ];
 
 const note = (title, description) => ({ title, description });
@@ -226,7 +256,7 @@ const DEMO_NOTES = [
 	note('Cancellation', 'Free cancellation up to 7 days before travel. 50% charge within 7 days. Flight fares follow airline rules.'),
 ];
 
-const day = (lines) => ({ itineraries: lines, image: null });
+const day = (image, lines) => ({ itineraries: lines, image });
 
 // type: 1 = Deluxe, 2 = Super Deluxe, 3 = Premium (as on the website)
 const PACKAGES = [
@@ -239,7 +269,7 @@ const PACKAGES = [
 		included: ['Darshan ticket', 'Breakfast', 'AC room', 'Airport transfers'],
 		cities: [['Tirupati', 2, 1]],
 		hotels: ['Seven Hills Residency', 'Govinda Comforts'],
-		cabs: [['Swift Dzire', 2500], ['Toyota Innova Crysta', 3500], ['Tempo Traveller', 5500]],
+		cabs: [['Swift Dzire', 2500], ['Toyota Innova', 3500], ['Tempo Traveller', 5500]],
 		fee: { adult: 999, child: 699, infants: 0 },
 		misc: 300,
 		pickup: 'Tirupati Airport',
@@ -248,10 +278,10 @@ const PACKAGES = [
 		overview:
 			'Our most popular short trip: fly in, check in to a comfortable AC hotel, and enjoy a confirmed ₹300 Special Entry Darshan at Tirumala with an AC cab throughout.',
 		days: [
-			day(['Arrive at Tirupati Airport and meet your driver', 'Check in to the hotel', 'Evening visit to Sri Padmavathi Ammavari Temple, Tiruchanur']),
-			day(['Early morning drive up the ghat road to Tirumala', 'Special Entry Darshan of Lord Venkateswara', 'Drop at Tirupati Airport for your return flight']),
+			day('tiruchanur', ['Arrive at Tirupati Airport and meet your driver', 'Check in to the hotel', 'Evening visit to Sri Padmavathi Ammavari Temple, Tiruchanur']),
+			day('tirumala-temple', ['Early morning drive up the ghat road to Tirumala', 'Special Entry Darshan of Lord Venkateswara', 'Drop at Tirupati Airport for your return flight']),
 		],
-		palette: 0,
+		photo: 'tirumala-temple',
 	},
 	{
 		name: 'Tirupati & Srikalahasti Darshan – 2 Nights / 3 Days',
@@ -261,7 +291,7 @@ const PACKAGES = [
 		included: ['Darshan ticket', 'Breakfast', 'Lunch & dinner', 'AC room', 'Airport transfers'],
 		cities: [['Tirupati', 3, 2]],
 		hotels: ['Srinivasa Grand', 'Seven Hills Residency'],
-		cabs: [['Swift Dzire', 2500], ['Toyota Innova Crysta', 3500], ['Tempo Traveller', 5500]],
+		cabs: [['Swift Dzire', 2500], ['Toyota Innova', 3500], ['Tempo Traveller', 5500]],
 		fee: { adult: 1299, child: 899, infants: 0 },
 		misc: 500,
 		pickup: 'Tirupati Airport',
@@ -270,11 +300,11 @@ const PACKAGES = [
 		overview:
 			'A relaxed three-day pilgrimage covering Tirumala darshan plus the ancient Srikalahasti and Kanipakam Vinayaka temples, with meals and a 4-star stay.',
 		days: [
-			day(['Arrive at Tirupati and check in', 'Visit Sri Govindaraja Swamy Temple', 'Evening at leisure']),
-			day(['Early morning Special Entry Darshan at Tirumala', 'Visit Akasa Ganga and Papavinasanam', 'Return to hotel']),
-			day(['Morning visit to Srikalahasti Temple', 'Visit Kanipakam Vinayaka Temple', 'Drop at Tirupati Airport']),
+			day('govindaraja', ['Arrive at Tirupati and check in', 'Visit Sri Govindaraja Swamy Temple', 'Evening at leisure']),
+			day('tirumala-temple', ['Early morning Special Entry Darshan at Tirumala', 'Visit Akasa Ganga and Papavinasanam', 'Return to hotel']),
+			day('srikalahasti', ['Morning visit to Srikalahasti Temple', 'Visit Kanipakam Vinayaka Temple', 'Drop at Tirupati Airport']),
 		],
-		palette: 4,
+		photo: 'srikalahasti',
 	},
 	{
 		name: 'Tirupati VIP Darshan with Luxury Stay – 2 Nights / 3 Days',
@@ -284,7 +314,7 @@ const PACKAGES = [
 		included: ['Darshan ticket', 'Breakfast', 'Lunch & dinner', 'AC room', 'Airport transfers', 'Tour guide', 'Travel insurance'],
 		cities: [['Tirupati', 3, 2]],
 		hotels: ['Tirumala Heritage Suites', 'Srinivasa Grand'],
-		cabs: [['Toyota Innova Crysta', 3800], ['Tempo Traveller', 5900]],
+		cabs: [['Toyota Innova', 3800], ['Tempo Traveller', 5900]],
 		fee: { adult: 2499, child: 1499, infants: 0 },
 		misc: 1000,
 		pickup: 'Tirupati Airport',
@@ -293,11 +323,11 @@ const PACKAGES = [
 		overview:
 			'Our premium experience with assisted darshan, a heritage 5-star suite, a private guide and an Innova at your disposal — ideal for senior citizens and families.',
 		days: [
-			day(['Private airport pickup and welcome', 'Check in to your suite', 'Evening aarti at Tiruchanur Temple']),
-			day(['Assisted Special Entry Darshan at Tirumala', 'Lunch at the hotel', 'Guided visit to the TTD Museum']),
-			day(['Morning at leisure', 'Shopping for Tirupati laddu and souvenirs', 'Private drop to the airport']),
+			day('tiruchanur', ['Private airport pickup and welcome', 'Check in to your suite', 'Evening aarti at Tiruchanur Temple']),
+			day('tirumala-hills', ['Assisted Special Entry Darshan at Tirumala', 'Lunch at the hotel', 'Guided visit to the TTD Museum']),
+			day('tirumala-side', ['Morning at leisure', 'Shopping for Tirupati laddu and souvenirs', 'Private drop to the airport']),
 		],
-		palette: 3,
+		photo: 'tirumala-hills',
 	},
 	{
 		name: 'Chennai & Tirupati Temple Tour – 3 Nights / 4 Days',
@@ -306,8 +336,8 @@ const PACKAGES = [
 		categories: ['Spiritual', 'Family'],
 		included: ['Darshan ticket', 'Breakfast', 'AC room', 'Airport transfers', 'Tour guide'],
 		cities: [['Chennai', 2, 1], ['Tirupati', 2, 2]],
-		hotels: ['Marina Bay Residency', 'Kapaleeshwar Inn', 'Srinivasa Grand'],
-		cabs: [['Swift Dzire', 2800], ['Toyota Innova Crysta', 3900], ['Tempo Traveller', 6200]],
+		hotels: ['Marina Bay Residency', 'Kapaleeshwar Inn', 'Srinivasa Grand', 'Tirumala Heritage Suites'],
+		cabs: [['Swift Dzire', 2800], ['Toyota Innova', 3900], ['Tempo Traveller', 6200]],
 		fee: { adult: 1499, child: 999, infants: 0 },
 		misc: 600,
 		pickup: 'Chennai Airport',
@@ -316,12 +346,12 @@ const PACKAGES = [
 		overview:
 			'Start in Chennai with the Kapaleeshwarar Temple and Mahabalipuram shore temples, then drive to Tirupati for darshan at Tirumala.',
 		days: [
-			day(['Arrive in Chennai and check in', 'Evening at Marina Beach']),
-			day(['Visit Kapaleeshwarar Temple, Mylapore', 'Day trip to Mahabalipuram shore temples', 'Drive to Tirupati (3.5 hrs)']),
-			day(['Special Entry Darshan at Tirumala', 'Visit Sri Padmavathi Ammavari Temple']),
-			day(['Morning at leisure', 'Drop at Tirupati Airport']),
+			day('marina-beach', ['Arrive in Chennai and check in', 'Evening at Marina Beach']),
+			day('shore-temple', ['Visit Kapaleeshwarar Temple, Mylapore', 'Day trip to Mahabalipuram shore temples', 'Drive to Tirupati (3.5 hrs)']),
+			day('tirumala-temple', ['Special Entry Darshan at Tirumala', 'Visit Sri Padmavathi Ammavari Temple']),
+			day('tiruchanur', ['Morning at leisure', 'Drop at Tirupati Airport']),
 		],
-		palette: 7,
+		photo: 'kapaleeshwarar',
 	},
 	{
 		name: 'Tirupati Darshan by Road from Chennai – 1 Night / 2 Days',
@@ -331,7 +361,7 @@ const PACKAGES = [
 		included: ['Darshan ticket', 'Breakfast', 'AC room'],
 		cities: [['Tirupati', 2, 1]],
 		hotels: ['Seven Hills Residency', 'Govinda Comforts'],
-		cabs: [['Swift Dzire', 3200], ['Toyota Innova Crysta', 4200], ['Tempo Traveller', 6500]],
+		cabs: [['Swift Dzire', 3200], ['Toyota Innova', 4200], ['Tempo Traveller', 6500]],
 		fee: { adult: 799, child: 499, infants: 0 },
 		misc: 200,
 		pickup: 'Chennai (any location)',
@@ -340,10 +370,10 @@ const PACKAGES = [
 		overview:
 			'A budget-friendly weekend trip: we pick you up from home in Chennai, drive you to Tirupati for darshan and bring you back the next day.',
 		days: [
-			day(['Pickup from your home in Chennai at 5 AM', 'Drive to Tirupati and check in', 'Visit Sri Govindaraja Swamy Temple']),
-			day(['Early morning darshan at Tirumala', 'Drive back to Chennai and drop at home']),
+			day('govindaraja', ['Pickup from your home in Chennai at 5 AM', 'Drive to Tirupati and check in', 'Visit Sri Govindaraja Swamy Temple']),
+			day('tirumala-temple', ['Early morning darshan at Tirumala', 'Drive back to Chennai and drop at home']),
 		],
-		palette: 1,
+		photo: 'tirumala-side',
 	},
 	{
 		name: 'Tirupati Family Weekend – 2 Nights / 3 Days',
@@ -353,7 +383,7 @@ const PACKAGES = [
 		included: ['Darshan ticket', 'Breakfast', 'AC room', 'Wi-Fi'],
 		cities: [['Tirupati', 3, 2]],
 		hotels: ['Govinda Comforts', 'Srinivasa Grand'],
-		cabs: [['Toyota Innova Crysta', 3300], ['Tempo Traveller', 5200]],
+		cabs: [['Toyota Innova', 3300], ['Tempo Traveller', 5200]],
 		fee: { adult: 899, child: 599, infants: 0 },
 		misc: 300,
 		pickup: 'Tirupati Railway Station',
@@ -362,11 +392,196 @@ const PACKAGES = [
 		overview:
 			'Designed for families arriving by train: roomy family rooms, darshan at Tirumala and a relaxed day at the Sri Venkateswara Zoological Park.',
 		days: [
-			day(['Pickup from Tirupati Railway Station', 'Check in to family rooms', 'Evening at ISKCON Tirupati']),
-			day(['Special Entry Darshan at Tirumala', 'Visit Silathoranam and Srivari Padalu']),
-			day(['Sri Venkateswara Zoological Park', 'Drop at Tirupati Railway Station']),
+			day('kapila-theertham', ['Pickup from Tirupati Railway Station', 'Check in to family rooms', 'Evening visit to Kapila Theertham waterfall temple']),
+			day('tirumala-side', ['Special Entry Darshan at Tirumala', 'Visit Silathoranam and Srivari Padalu']),
+			day('sv-zoo', ['Sri Venkateswara Zoological Park', 'Drop at Tirupati Railway Station']),
 		],
-		palette: 2,
+		photo: 'kapila-theertham',
+	},
+	{
+		name: 'Kanchipuram & Tirupati Temple Trail – 2 Nights / 3 Days',
+		type: 2,
+		flight: true,
+		categories: ['Spiritual', 'Family'],
+		included: ['Darshan ticket', 'Breakfast', 'AC room', 'Airport transfers', 'Tour guide'],
+		cities: [['Chennai', 1, 1], ['Tirupati', 2, 1]],
+		hotels: ['Marina Bay Residency', 'Kapaleeshwar Inn', 'Srinivasa Grand', 'Tirumala Heritage Suites'],
+		cabs: [['Swift Dzire', 2800], ['Toyota Innova', 3900], ['Tempo Traveller', 6200]],
+		fee: { adult: 1399, child: 949, infants: 0 },
+		misc: 500,
+		pickup: 'Chennai Airport',
+		drop: 'Tirupati Airport',
+		highlight: 'Kailasanathar, Ekambareswarar and Tirumala',
+		overview:
+			'Walk through the Pallava-era temples of Kanchipuram, the city of a thousand temples, then continue to Tirupati for darshan at Tirumala.',
+		days: [
+			day('ekambareswarar', ['Arrive in Chennai and drive to Kanchipuram (75 km)', 'Visit Ekambareswarar Temple', 'Night stay in Chennai']),
+			day('kailasanathar', ['Visit Kailasanathar Temple, Kanchipuram', 'Drive to Tirupati and check in']),
+			day('tirumala-temple', ['Special Entry Darshan at Tirumala', 'Drop at Tirupati Airport']),
+		],
+		photo: 'kailasanathar',
+	},
+	{
+		name: 'Madurai & Rameswaram Yatra – 3 Nights / 4 Days',
+		type: 3,
+		flight: true,
+		categories: ['Pilgrimage', 'Family'],
+		included: ['Breakfast', 'AC room', 'Airport transfers', 'Tour guide'],
+		cities: [['Madurai', 4, 3]],
+		hotels: ['Meenakshi Grand'],
+		cabs: [['Swift Dzire', 3000], ['Toyota Innova', 4100], ['Tempo Traveller', 6500]],
+		fee: { adult: 1499, child: 999, infants: 0 },
+		misc: 700,
+		pickup: 'Madurai Airport',
+		drop: 'Madurai Airport',
+		highlight: 'Meenakshi Temple, Ramanathaswamy and Pamban Bridge',
+		overview:
+			'Two of Tamil Nadu’s greatest temples in one journey: the towering gopurams of Meenakshi Amman and the sacred corridors of Ramanathaswamy.',
+		days: [
+			day('meenakshi', ['Arrive at Madurai Airport and check in', 'Evening visit to Meenakshi Amman Temple']),
+			day('rameswaram', ['Drive to Rameswaram (170 km)', 'Visit Ramanathaswamy Temple and its 22 theerthams', 'Return to Madurai']),
+			day('pamban-bridge', ['Scenic drive to the Pamban Bridge viewpoint', 'Return to Madurai by evening']),
+			day('meenakshi', ['Morning darshan and local shopping', 'Drop at Madurai Airport']),
+		],
+		photo: 'rameswaram',
+	},
+	{
+		name: 'Srirangam & Thanjavur Chola Temples – 2 Nights / 3 Days',
+		type: 1,
+		flight: true,
+		categories: ['Spiritual', 'Senior Citizen Friendly'],
+		included: ['Breakfast', 'AC room', 'Airport transfers'],
+		cities: [['Tiruchirappalli', 3, 2]],
+		hotels: ['Cauvery Comforts'],
+		cabs: [['Swift Dzire', 2500], ['Toyota Innova', 3500], ['Tempo Traveller', 5600]],
+		fee: { adult: 1099, child: 749, infants: 0 },
+		misc: 400,
+		pickup: 'Tiruchirappalli Airport',
+		drop: 'Tiruchirappalli Airport',
+		highlight: 'Ranganathaswamy and the Brihadisvara Temple',
+		overview:
+			'A gentle-paced trip to the island temple of Srirangam and the UNESCO-listed Brihadisvara Temple at Thanjavur.',
+		days: [
+			day('srirangam', ['Arrive in Tiruchirappalli and check in', 'Evening darshan at Ranganathaswamy Temple, Srirangam']),
+			day('thanjavur', ['Day trip to Thanjavur (60 km)', 'Visit the Brihadisvara Temple', 'Return to Tiruchirappalli']),
+			day('srirangam', ['Morning at leisure in Srirangam', 'Drop at Tiruchirappalli Airport']),
+		],
+		photo: 'thanjavur',
+	},
+	{
+		name: 'Kashi Vishwanath & Ganga Aarti – 2 Nights / 3 Days',
+		type: 2,
+		flight: true,
+		categories: ['Pilgrimage', 'Spiritual'],
+		included: ['Breakfast', 'AC room', 'Airport transfers', 'Tour guide'],
+		cities: [['Varanasi', 3, 2]],
+		hotels: ['Kashi Ghat Residency'],
+		cabs: [['Swift Dzire', 2600], ['Toyota Innova', 3600], ['Tempo Traveller', 5800]],
+		fee: { adult: 1599, child: 1099, infants: 0 },
+		misc: 600,
+		pickup: 'Varanasi Airport',
+		drop: 'Varanasi Airport',
+		highlight: 'Ganga Aarti, Kashi Vishwanath and Sarnath',
+		overview:
+			'Experience Varanasi: darshan at Kashi Vishwanath, the evening Ganga Aarti, a sunrise boat ride and the Buddhist ruins at Sarnath.',
+		days: [
+			day('dashashwamedh', ['Arrive at Varanasi Airport and check in', 'Evening Ganga Aarti at Dashashwamedh Ghat']),
+			day('assi-ghat', ['Sunrise aarti at Assi Ghat and boat ride', 'Darshan at Kashi Vishwanath Temple']),
+			day('sarnath', ['Visit Sarnath and the Dhamek Stupa', 'Drop at Varanasi Airport']),
+		],
+		photo: 'dashashwamedh',
+	},
+	{
+		name: 'Vizag, Simhachalam & Araku Valley – 3 Nights / 4 Days',
+		type: 3,
+		flight: true,
+		categories: ['Family', 'Weekend Getaway'],
+		included: ['Breakfast', 'AC room', 'Airport transfers', 'Tour guide'],
+		cities: [['Visakhapatnam', 4, 3]],
+		hotels: ['Rushikonda Bay Hotel'],
+		cabs: [['Swift Dzire', 2700], ['Toyota Innova', 3700], ['Tempo Traveller', 5900]],
+		fee: { adult: 1399, child: 949, infants: 0 },
+		misc: 600,
+		pickup: 'Visakhapatnam Airport',
+		drop: 'Visakhapatnam Airport',
+		highlight: 'Simhachalam Temple, Borra Caves and Araku',
+		overview:
+			'Temple, hills and coast in one trip: Simhachalam darshan, the million-year-old Borra Caves, Araku Valley and Vizag’s beaches.',
+		days: [
+			day('rushikonda', ['Arrive in Visakhapatnam and check in', 'Evening at Rushikonda Beach']),
+			day('simhachalam', ['Darshan at Varaha Lakshmi Narasimha Temple, Simhachalam', 'Sunset at Kailasagiri hilltop park']),
+			day('borra-caves', ['Drive to Borra Caves', 'Explore the coffee hills of Araku Valley', 'Return to Visakhapatnam']),
+			day('kailasagiri', ['Morning at leisure', 'Drop at Visakhapatnam Airport']),
+		],
+		photo: 'simhachalam',
+	},
+	{
+		name: 'Hyderabad & Srisailam Jyotirlinga – 2 Nights / 3 Days',
+		type: 1,
+		flight: true,
+		categories: ['Pilgrimage', 'Weekend Getaway'],
+		included: ['Breakfast', 'AC room', 'Airport transfers'],
+		cities: [['Hyderabad', 3, 2]],
+		hotels: ['Charminar Heritage Stay'],
+		cabs: [['Swift Dzire', 2900], ['Toyota Innova', 3900], ['Tempo Traveller', 6200]],
+		fee: { adult: 1199, child: 849, infants: 0 },
+		misc: 500,
+		pickup: 'Hyderabad Airport',
+		drop: 'Hyderabad Airport',
+		highlight: 'Mallikarjuna Jyotirlinga and Srisailam Dam',
+		overview:
+			'Darshan at the Mallikarjuna Jyotirlinga in the Nallamala hills, with Charminar, Golconda and Birla Mandir in Hyderabad.',
+		days: [
+			day('charminar', ['Arrive in Hyderabad and check in', 'Visit Charminar and the old city']),
+			day('srisailam-dam', ['Early drive to Srisailam (215 km)', 'Darshan at Mallikarjuna Jyotirlinga Temple', 'Srisailam Dam viewpoint and return']),
+			day('birla-mandir-hyderabad', ['Visit Birla Mandir and Golconda Fort', 'Drop at Hyderabad Airport']),
+		],
+		photo: 'srisailam-dam',
+	},
+	{
+		name: 'Bengaluru, Lepakshi & Tirupati by Road – 2 Nights / 3 Days',
+		type: 2,
+		flight: false,
+		categories: ['Family', 'Spiritual'],
+		included: ['Darshan ticket', 'Breakfast', 'AC room', 'Tour guide'],
+		cities: [['Bengaluru', 1, 1], ['Tirupati', 2, 1]],
+		hotels: ['Garden City Suites', 'Srinivasa Grand', 'Seven Hills Residency'],
+		cabs: [['Swift Dzire', 3300], ['Toyota Innova', 4400], ['Tempo Traveller', 6800]],
+		fee: { adult: 999, child: 699, infants: 0 },
+		misc: 400,
+		pickup: 'Bengaluru (any location)',
+		drop: 'Bengaluru (any location)',
+		highlight: 'Lepakshi, Tirumala and door-to-door cab',
+		overview:
+			'A road trip from Bengaluru to the Vijayanagara-era Veerabhadra Temple at Lepakshi and on to Tirumala for darshan.',
+		days: [
+			day('lepakshi', ['Pickup in Bengaluru', 'Day trip to Veerabhadra Temple, Lepakshi (120 km)', 'Night stay in Bengaluru']),
+			day('kapila-theertham', ['Drive to Tirupati (250 km) and check in', 'Evening visit to Kapila Theertham']),
+			day('tirumala-temple', ['Early morning darshan at Tirumala', 'Drive back to Bengaluru']),
+		],
+		photo: 'lepakshi',
+	},
+	{
+		name: 'Chennai & Mahabalipuram Heritage Weekend – 1 Night / 2 Days',
+		type: 1,
+		flight: false,
+		categories: ['Weekend Getaway', 'Family'],
+		included: ['Breakfast', 'AC room'],
+		cities: [['Chennai', 2, 1]],
+		hotels: ['Kapaleeshwar Inn', 'Marina Bay Residency'],
+		cabs: [['Swift Dzire', 2400], ['Toyota Innova', 3400], ['Tempo Traveller', 5400]],
+		fee: { adult: 699, child: 449, infants: 0 },
+		misc: 200,
+		pickup: 'Chennai (any location)',
+		drop: 'Chennai (any location)',
+		highlight: 'Shore Temple, Pancha Rathas and Mylapore',
+		overview:
+			'A short heritage break along the Coromandel coast, with the UNESCO-listed monuments of Mahabalipuram and Mylapore’s Kapaleeshwarar Temple.',
+		days: [
+			day('pancha-rathas', ['Pickup in Chennai and drive to Mahabalipuram (55 km)', 'Shore Temple, Pancha Rathas and Descent of the Ganges', 'Return to Chennai and check in']),
+			day('kapaleeshwarar', ['Morning darshan at Kapaleeshwarar Temple, Mylapore', 'Marina Beach and drop at home']),
+		],
+		photo: 'shore-temple',
 	},
 ];
 
@@ -376,6 +591,9 @@ async function run() {
 	fs.mkdirSync(IMAGE_DIR, { recursive: true });
 	await db.sequelize.authenticate();
 	await db.sequelize.sync();
+	// Databases created before the city/hotel link was corrected tie hotel.id to
+	// city.id, which blocks having more hotels than cities.
+	await db.sequelize.query('ALTER TABLE hotel DROP CONSTRAINT IF EXISTS hotel_id_fkey');
 
 	const categoryIds = {};
 	for (const name of CATEGORIES) {
@@ -392,8 +610,8 @@ async function run() {
 	console.log(`✓ ${INCLUSIONS.length} inclusions`);
 
 	const cityIds = {};
-	for (const [i, c] of CITIES.entries()) {
-		const image = makeImage(`city-${slugify(c.name)}`, c.name, c.sub, i + 1, 'city');
+	for (const c of CITIES) {
+		const image = photo(c.photo);
 		const row = await upsert(db.city, { name: c.name }, { code: c.code, image, isPopularDestinations: c.popular, action: 'Active' });
 		cityIds[c.name] = row.id;
 	}
@@ -406,7 +624,7 @@ async function run() {
 	console.log(`✓ ${AIRPORTS.length} airports`);
 
 	const hotelRows = {};
-	for (const [i, h] of HOTELS.entries()) {
+	for (const h of HOTELS) {
 		let existing = await db.hotel.findOne({ where: { name: h.name } });
 		for (const old of h.previousNames || []) {
 			existing = existing || (await db.hotel.findOne({ where: { name: old } }));
@@ -414,7 +632,7 @@ async function run() {
 		const values = {
 			name: h.name,
 			address: h.address,
-			images: makeImage(`hotel-${slugify(h.name)}`, h.name, `${'★'.repeat(h.stars)}  ${h.city}`, i + 2, 'hotel'),
+			images: photo(h.photo),
 			included: h.included.map((n) => inclusionIds[n]),
 			starts: h.stars,
 			trip_advisor_rating: h.ta,
@@ -430,9 +648,13 @@ async function run() {
 	console.log(`✓ ${HOTELS.length} hotels`);
 
 	const cabRows = {};
-	for (const [i, c] of CABS.entries()) {
-		const image = makeImage(`cab-${slugify(c.name)}`, c.name, `${c.seats} seats · AC`, i + 5, 'car');
-		cabRows[c.name] = await upsert(db.cab, { name: c.name }, { type: c.type, seats: c.seats, image, action: 'Active' });
+	for (const c of CABS) {
+		const values = { name: c.name, type: c.type, seats: c.seats, image: photo(c.photo), action: 'Active' };
+		let existing = await db.cab.findOne({ where: { name: c.name } });
+		for (const old of c.previousNames || []) {
+			existing = existing || (await db.cab.findOne({ where: { name: old } }));
+		}
+		cabRows[c.name] = existing ? await existing.update(values) : await db.cab.create(values);
 	}
 	console.log(`✓ ${CABS.length} cabs`);
 
@@ -452,7 +674,7 @@ async function run() {
 		);
 		const values = {
 			name: p.name,
-			images: makeImage(`package-${slugify(p.name)}`, p.name.split(' – ')[0], p.name.split(' – ')[1] || '', p.palette, 'temple'),
+			images: photo(p.photo),
 			flightIncluded: p.flight,
 			packageType: p.type,
 			miscellaneousFees: p.misc,
@@ -468,7 +690,7 @@ async function run() {
 			cities: p.cities.map(([name, d, n]) => ({ cityId: cityIds[name], day: d, night: n })),
 			cab: p.cabs.map(([name, price]) => ({ cabId: cabRows[name].id, name, price })),
 			basePrice: 0,
-			itenarary: p.days.map((d, i) => ({ day: i + 1, ...d })),
+			itenarary: p.days.map((d, i) => ({ day: i + 1, itineraries: d.itineraries, image: photo(d.image) })),
 			overview: p.overview,
 			departureFlightTime: '08:00:00',
 			arrivalFlightTime: '14:00:00',

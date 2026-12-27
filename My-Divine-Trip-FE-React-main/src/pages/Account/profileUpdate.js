@@ -2,21 +2,24 @@ import { Form, Formik } from "formik";
 import React, { useState } from "react";
 import { CommonButton, FormikInputss, Uploader } from "../../components";
 import { validation } from "./validation";
-import { checkURL, modalNotification } from "../../utils";
+import { useDispatch } from "react-redux";
+import { login } from "../../redux/AuthSlice/index.slice";
+import { checkURL, logger, modalNotification } from "../../utils";
 import { updateProfileDetailsService } from "../../Services/index.services";
 // import { CgProfile } from "react-icons/cg";
 // import { LuMessageSquare } from "react-icons/lu";
 // import { MdLockOutline } from "react-icons/md";
 
 export default function ProfileUpdateForm({ setModalState, userData }) {
+  const dispatch = useDispatch();
   const [showPassword, setShowPassword] = useState(false);
 
   const initialValues = {
-    password: userData?.user?.password || "",
+    password: "",
     name: userData?.user?.name || "",
     photo: checkURL(userData?.user?.photo) ? userData?.user?.photo : "",
     address: userData?.user?.address || "",
-    dob: userData?.user?.dob || "",
+    dob: userData?.user?.dob?.slice(0, 10) || "",
     email: userData?.user?.email || "",
   };
 
@@ -35,17 +38,29 @@ export default function ProfileUpdateForm({ setModalState, userData }) {
       ...value,
     };
     removeMatchingKeyValuePairs(userData?.user, payload);
-    const res = await updateProfileDetailsService(payload, userData?.user?.id);
-    if (res?.status === 200) {
-      modalNotification({
-        type: "success",
-        message: "Profile Update successfully",
-      });
+    Object.keys(payload).forEach((key) => {
+      if (!payload[key]) delete payload[key];
+    });
+    if (Object.keys(payload).length === 0) {
       setModalState(false);
+      return;
     }
     try {
+      const res = await updateProfileDetailsService(
+        { ...payload },
+        userData?.user?.id
+      );
+      if (res?.status === 200) {
+        const { password, ...changes } = payload;
+        dispatch(login({ ...userData, user: { ...userData?.user, ...changes } }));
+        modalNotification({
+          type: "success",
+          message: "Profile updated successfully",
+        });
+        setModalState(false);
+      }
     } catch (error) {
-      console.log(error);
+      logger(error);
     }
   };
 
@@ -115,7 +130,7 @@ export default function ProfileUpdateForm({ setModalState, userData }) {
             <div className="position-relative">
               <div className="position-relative">
                 <FormikInputss
-                  label_name="Password"
+                  label_name="New password (optional)"
                   type={showPassword ? "text" : "password"}
                   placeholder="Minimum 8 characters"
                   style={{ paddingRight: "60px" }}
@@ -147,7 +162,7 @@ export default function ProfileUpdateForm({ setModalState, userData }) {
                 label_name="Address"
                 name="address"
                 type="text"
-                placeholder="Please enter your name"
+                placeholder="Please enter your address"
                 // icon={<CgProfile />}
                 setFieldValue={props.handleChange}
               />

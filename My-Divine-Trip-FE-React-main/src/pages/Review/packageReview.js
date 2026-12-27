@@ -1,3 +1,4 @@
+import CommanHeader from "../../components/Common/Header";
 import React, { useEffect, useState } from "react";
 import { IoAirplane } from "react-icons/io5";
 import { MdEdit } from "react-icons/md";
@@ -19,9 +20,11 @@ import {
   enterOnlyNumericValue,
   firstLetterCaps,
   formatToINR,
+  layoverLabel,
   logger,
   modalNotification,
   timeCountFormatter,
+  tripSummary,
 } from "../../utils";
 import {
   bookPackageService,
@@ -36,6 +39,7 @@ import {
   selectUserData,
 } from "../../redux/AuthSlice/index.slice";
 import moment from "moment";
+import { travellerCount } from "../../utils";
 import TravellersDetails from "./travellersDetails";
 import { Grid } from "react-loader-spinner";
 import { BiSolidShoppingBags } from "react-icons/bi";
@@ -255,7 +259,9 @@ export default function PackageReview() {
               }
             : "",
         paymentId: paymentId,
-        hotelIds: flightData?.hotel?.map((item) => item?.hotelID),
+        hotelIds: (flightData?.stay || [])
+          .map((item) => item?.data?.id)
+          .filter(Boolean),
         cabIds: [flightData?.cab?.id],
         packageId: flightData?.packageId,
         totalAmount: parseFloat(flightData?.total),
@@ -438,6 +444,8 @@ export default function PackageReview() {
           />
         </div>
       ) : (
+        <>
+        <CommanHeader />
         <div className="bookingReview">
           <div className="container">
             <div className="">
@@ -456,8 +464,10 @@ export default function PackageReview() {
                         Review Your Package Details
                       </h5>
                       <p className="headingContent">
-                        {checkValidData(flightData?.flyingFrom)} to{" "}
-                        {checkValidData(flightData?.flyingTo)} Package Booking
+                        {flightData?.packageName ||
+                          `${checkValidData(flightData?.flyingFrom)} to ${checkValidData(
+                            flightData?.flyingTo
+                          )} package`}
                       </p>
                     </div>
 
@@ -627,7 +637,7 @@ export default function PackageReview() {
                                                   )}
                                                 </small>
                                                 <small className="fs-13 text-secondry d-block font400Class">
-                                                  Treminal:{" "}
+                                                  Terminal:{" "}
                                                   {checkValidData(
                                                     item?.Destination?.Airport
                                                       ?.Terminal
@@ -652,7 +662,8 @@ export default function PackageReview() {
                                               width={30}
                                               alt=""
                                             />{" "}
-                                            Long layover 4h
+                                            Layover{" "}
+{layoverLabel(item, flightData?.selectFlight?.flightFrom?.segments?.[index + 1])}
                                           </span>
                                           <hr className=" px-2 w-25" />
                                         </div>
@@ -672,7 +683,8 @@ export default function PackageReview() {
                                     </span>
                                   </div>
                                   <small className="text-secondry fs-13 font400Class">
-                                    Details
+                                    {flightData?.selectFlight?.flightFrom?.segments?.[0]?.Baggage ||
+"As per airline"}
                                   </small>
                                 </div>
                                 <div className="col-md-4 text-center btn_review">
@@ -685,7 +697,7 @@ export default function PackageReview() {
                                     </span>
                                   </div>
                                   <small className="text-secondry fs-13 font400Class">
-                                    Details
+                                    As per airline rules
                                   </small>
                                 </div>
                                 <div className="col-md-4 text-center btn_review">
@@ -698,7 +710,7 @@ export default function PackageReview() {
                                     </span>
                                   </div>
                                   <small className="text-secondry fs-13 font400Class">
-                                    Details
+                                    As per airline rules
                                   </small>
                                 </div>
                               </div>
@@ -855,7 +867,7 @@ export default function PackageReview() {
                                                     )}
                                                   </small>
                                                   <small className="fs-13 text-secondry d-block font400Class">
-                                                    Treminal:{" "}
+                                                    Terminal:{" "}
                                                     {checkValidData(
                                                       item?.Destination?.Airport
                                                         ?.Terminal
@@ -880,7 +892,8 @@ export default function PackageReview() {
                                                 width={30}
                                                 alt=""
                                               />{" "}
-                                              Long layover 4h
+                                              Layover{" "}
+{layoverLabel(item, flightData?.selectFlight?.flightTo?.segments?.[index + 1])}
                                             </span>
                                             <hr className=" px-2 w-25" />
                                           </div>
@@ -900,7 +913,8 @@ export default function PackageReview() {
                                       </span>
                                     </div>
                                     <small className="text-secondry fs-13 font400Class">
-                                      Details
+                                      {flightData?.selectFlight?.flightTo?.segments?.[0]?.Baggage ||
+"As per airline"}
                                     </small>
                                   </div>
                                   <div className="col-md-4 text-center btn_review">
@@ -913,7 +927,7 @@ export default function PackageReview() {
                                       </span>
                                     </div>
                                     <small className="text-secondry fs-13 font400Class">
-                                      Details
+                                      As per airline rules
                                     </small>
                                   </div>
                                   <div className="col-md-4 text-center btn_review">
@@ -926,7 +940,7 @@ export default function PackageReview() {
                                       </span>
                                     </div>
                                     <small className="text-secondry fs-13 font400Class">
-                                      Details
+                                      As per airline rules
                                     </small>
                                   </div>
                                 </div>
@@ -938,12 +952,12 @@ export default function PackageReview() {
                         <div className="flight_dtl_header">
                           <h6 className="subHeading">Cab & Hotel Details</h6>
                         </div>
-                        <div className="container">
+                        <div className="pt-3">
                           <div className="row">
                             <div className="hotel_cab">
                               <div className="row d-flex">
-                                {flightData?.hotel?.map((item) => (
-                                  <div className="col-md-6 mt-3 mt-md-0  mt-1">
+                                {(flightData?.stay || flightData?.hotel)?.map((item) => (
+                                  <div className="col-md-6 mb-3">
                                     <div className="hc_card">
                                       <img
                                         className="img-fluid"
@@ -956,8 +970,13 @@ export default function PackageReview() {
                                       />
                                       <div className="content mt-2 p-2">
                                         <div className="mb-2 cardHeading d-flex align-items-center justify-content-between">
-                                          <p className="w-100">
+                                          <p className="w-100 mb-0">
                                             {item?.data?.name}
+                                            {item?.city && (
+                                              <small className="d-block subContent">
+                                                {item?.city}
+                                              </small>
+                                            )}
                                           </p>
                                           <div className="your-review w-100">
                                             <Rate
@@ -968,9 +987,7 @@ export default function PackageReview() {
                                           </div>
                                         </div>
                                         <p className="subContent mb-0">
-                                          {firstLetterCaps(
-                                            item?.data?.roomType
-                                          )}
+                                          {item?.data?.roomType}
                                         </p>
                                         <div className="d-flex align-items-center justify-content-between">
                                           <div className="d-flex align-items-center gap-2">
@@ -998,7 +1015,7 @@ export default function PackageReview() {
                                     </div>
                                   </div>
                                 ))}
-                                <div className="col-md-6 mt-3 mt-md-0  mt-1">
+                                <div className="col-md-6 mb-3">
                                   <div className="hc_card">
                                     <img
                                       className="img-fluid"
@@ -1036,9 +1053,7 @@ export default function PackageReview() {
                                       </div>
                                       <div className="d-flex align-items-baseline mt-2">
                                         <h6 className="m-0 fs-18">
-                                          {firstLetterCaps(
-                                            flightData?.cab?.name
-                                          )}
+                                          {flightData?.cab?.name}
                                         </h6>
                                         <p className="mx-2"></p>
                                       </div>
@@ -1082,7 +1097,8 @@ export default function PackageReview() {
                             <Form>
                               <div className="row">
                                 <div className="col-md-2 mt-3 mt-md-0 ">
-                                  <select
+                                  <label className="fld_label">Title</label>
+<select
                                     className="fs-14"
                                     onChange={(e) =>
                                       setContactDetails({
@@ -1096,7 +1112,8 @@ export default function PackageReview() {
                                   </select>
                                 </div>
                                 <div className="col-md-4 mt-3 mt-md-0 fs-14">
-                                  <input
+                                  <label className="fld_label">First name</label>
+<input
                                     type="text"
                                     placeholder="Enter First Name"
                                     value={contactDetails?.firstName}
@@ -1109,7 +1126,8 @@ export default function PackageReview() {
                                   />
                                 </div>
                                 <div className="col-md-4 mt-3 mt-md-0 fs-14">
-                                  <input
+                                  <label className="fld_label">Last name</label>
+<input
                                     type="text"
                                     placeholder="Enter Last Name"
                                     value={contactDetails?.lastName}
@@ -1122,7 +1140,8 @@ export default function PackageReview() {
                                   />
                                 </div>
                                 <div className="col-md-2 mt-3 mt-md-0 ">
-                                  <select
+                                  <label className="fld_label">Gender</label>
+<select
                                     name="gender"
                                     id="gender"
                                     className="fs-14"
@@ -1141,7 +1160,8 @@ export default function PackageReview() {
                                 </div>
 
                                 <div className="col-6 mt-3 fs-14">
-                                  <input
+                                  <label className="fld_label">Date of birth</label>
+<input
                                     type="date"
                                     value={contactDetails?.dob}
                                     onChange={(e) =>
@@ -1154,7 +1174,8 @@ export default function PackageReview() {
                                   />
                                 </div>
                                 <div className="col-6 mt-3 fs-14">
-                                  <input
+                                  <label className="fld_label">Phone number</label>
+<input
                                     type="text"
                                     placeholder="Enter Phone Number"
                                     value={contactDetails?.phoneNumber}
@@ -1172,7 +1193,8 @@ export default function PackageReview() {
                                   />
                                 </div>
                                 <div className="col-12 mt-3 fs-14">
-                                  <input
+                                  <label className="fld_label">Email</label>
+<input
                                     type="email"
                                     placeholder="Enter Email"
                                     value={contactDetails?.email}
@@ -1185,7 +1207,8 @@ export default function PackageReview() {
                                   />
                                 </div>
                                 <div className="col-12 mt-3 fs-14">
-                                  <input
+                                  <label className="fld_label">Address</label>
+<input
                                     type="text"
                                     placeholder="Enter your address"
                                     value={contactDetails?.address}
@@ -1214,9 +1237,11 @@ export default function PackageReview() {
                           </div>
                         </div>
                         <div>
+                          {travellerCount(params) > 1 && (
                           <div className="flight_dtl_header my-3">
                             <h6 className="subHeading">Travellers Details</h6>
                           </div>
+                          )}
 
                           <div className="contact_dtl">
                             <TravellersDetails
@@ -1241,48 +1266,68 @@ export default function PackageReview() {
                       </div>
 
                       <div className="col-lg-3">
-                        <div className="rv_box">
-                          <div className="d-flex justify-content-between">
+                        <div className="rv_box rv_summary">
+                          {checkURL(flightData?.packageImage) && (
+                            <img src={flightData?.packageImage} alt="" />
+                          )}
+                          <h6>{flightData?.packageName || "Your package"}</h6>
+                          <dl>
+                            {flightData?.day > 0 && (
+                              <div>
+                                <dt>Duration</dt>
+                                <dd>
+                                  {flightData?.night}N / {flightData?.day}D
+                                </dd>
+                              </div>
+                            )}
+                            {flightData?.startDate && (
+                              <div>
+                                <dt>Dates</dt>
+                                <dd>
+                                  {moment(
+                                    flightData?.startDate,
+                                    "DD-MM-YYYY"
+                                  ).format("DD MMM")}{" "}
+                                  –{" "}
+                                  {moment(
+                                    flightData?.endDate,
+                                    "DD-MM-YYYY"
+                                  ).format("DD MMM YYYY")}
+                                </dd>
+                              </div>
+                            )}
                             <div>
-                              <h6 className="fs-16 font400Class">
-                                Total price
-                              </h6>
+                              <dt>Travellers</dt>
+                              <dd>
+                                {tripSummary({
+                                  adult: params?.adult,
+                                  child: params?.child,
+                                  infants: params?.infants,
+                                }).replace(/ \| /g, ", ")}
+                              </dd>
                             </div>
-                            <h5 className="fs-20 font600Class">
-                              {totalFire()}
-                            </h5>
+                            <div>
+                              <dt>Flights</dt>
+                              <dd>
+                                {params?.flightType !== "3"
+                                  ? "Included"
+                                  : "Not included"}
+                              </dd>
+                            </div>
+                          </dl>
+                          <div className="rv_total">
+                            <span>Total price</span>
+                            <b>{totalFire()}</b>
                           </div>
-
-                          <hr />
-
-                          {/* {params?.flightType !== "3" && (
-                            <div className=" d-flex justify-content-between pt-2">
-                              <small className="fs-14">
-                                Base fare (1 traveller)
-                              </small>
-                              <span className="fs-16 font400Class">
-                                {fireRuleData?.quoteData?.FareBreakdown
-                                  ?.length > 0
-                                  ? formatToINR(
-                                      fireRuleData?.quoteData?.FareBreakdown[0]
-                                        ?.BaseFare
-                                    )
-                                  : "0"}
-                              </span>
-                            </div>
-                          )} */}
+                          <button
+                            type="button"
+                            className="btn btn_uni2 btnText w-100"
+                            onClick={paymentGetWay}
+                          >
+                            Continue to Payment
+                          </button>
                         </div>
                       </div>
-                    </div>
-                    <div className="text-center my-3">
-                      <button
-                        type="submit"
-                        className="btn btn_uni2 btnText "
-                        // onClick={handleSubmit}
-                        onClick={paymentGetWay}
-                      >
-                        Continue to Payment
-                      </button>
                     </div>
                   </div>
                   {/* ================================================================== */}
@@ -1436,6 +1481,7 @@ export default function PackageReview() {
             </div>
           </div>
         </div>
+        </>
       )}
     </>
   );

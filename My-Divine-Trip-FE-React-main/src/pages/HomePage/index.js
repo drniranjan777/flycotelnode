@@ -3,7 +3,6 @@ import CardSlider from "./CardSlider";
 import VacationType from "./VacationType";
 import AboutUs from "./AboutUs";
 import WhyChooseUs from "./WhyChooseUs";
-import Testimonials from "./Testimonials";
 import Footer from "./Footer";
 import Banner from "./Banner/Banner";
 import MobileFilter from "./Banner/mobileFilter";
@@ -157,7 +156,7 @@ function HomePage() {
             />
           </section>
         )}
-        <section className="py-100 pt-0 mt-md-0 mt-3  ">
+        <section className="home_section">
           <VacationType
             loading={vacationLoading}
             categoryData={categoryData}
@@ -168,17 +167,14 @@ function HomePage() {
           />
         </section>
 
-        <section className="py-100 pt-0">
+        <section className="home_section">
           <AboutUs />
         </section>
 
-        <section className="py-100 pt-0">
+        <section className="home_section">
           <WhyChooseUs />
         </section>
 
-        <section className="py-100 pt-0 overflow-hidden">
-          <Testimonials />
-        </section>
       </>
 
       <Footer />

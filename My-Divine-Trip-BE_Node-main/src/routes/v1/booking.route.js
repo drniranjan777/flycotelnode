@@ -14,6 +14,8 @@ router.post(
 	bookingController.create
 );
 
+router.get("/mine", authenticateJWT, bookingController.getMine);
+
 router.post("/book_package", bookingController.bookPackage);
 
 module.exports = router;

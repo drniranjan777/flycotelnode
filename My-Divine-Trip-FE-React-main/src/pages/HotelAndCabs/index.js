@@ -14,6 +14,15 @@ const CAB_TYPE_LABELS = { sedan: "Sedan", suv: "SUV", tempo: "Tempo Traveller" }
 const cabTypeLabel = (type) =>
   CAB_TYPE_LABELS[String(type || "").toLowerCase()] || "Car";
 
+// "2 rooms, up to 5 guests"
+const roomsLabel = (rooms) => {
+  const guests = rooms.reduce(
+    (sum, r) => sum + (Number(r?.room?.max_persons_per_room) || 0),
+    0
+  );
+  return `${rooms.length} room${rooms.length > 1 ? "s" : ""}, up to ${guests} guests`;
+};
+
 const ratingLabel = (rating) => {
   const value = Number(rating) || 0;
   if (value >= 5) return "Exceptional";
@@ -106,7 +115,6 @@ export default function HotelAndCab({
 
 const getNumberOfNightsAndDays = (id) => {
   const item = PackageCategoryData?.cities?.find((value) => value?.cityId?.id === id);
-  console.log(item,'item')
   return getDays(item)
 };
 
@@ -121,7 +129,6 @@ const getNumberOfNightsAndDays = (id) => {
 
 const getNumberOfNights = (id) => {
   const item = PackageCategoryData?.cities?.find((value) => value?.cityId?.id === id);
-  console.log(item,'item')
   return getNights(item)
 };
 
@@ -185,7 +192,6 @@ const getNumberOfNights = (id) => {
       // Loop over each hotel in this city's hotelDetails
       item?.hotelDetails?.forEach((hotel) => {
         const hotelId = hotel?.id;
-        console.log(hotelId,nights,'hotel--')
         calculateHotelPrice(hotelId,nights);
       });
 
@@ -194,9 +200,16 @@ const getNumberOfNights = (id) => {
 }, [hotelData]);
 
 
+  // Show hotels in the order the cities are visited.
+  const stopIndex = (group) =>
+    PackageCategoryData?.cities?.findIndex(
+      (stop) => stop?.cityId?.id === group?.cityData?.id
+    );
+  const byTourOrder = (a, b) => stopIndex(a) - stopIndex(b);
+
   return (
     <>
-      <div className="container">
+      <div className="hotel_cab_section">
         <div className="row">
           {hotelLoader ? (
             <div className="d-flex justify-content-center mt-5 mb-5">
@@ -204,31 +217,16 @@ const getNumberOfNights = (id) => {
             </div>
           ) : (
             hotelData?.length > 0 &&
-            hotelData?.map((elm,index) => (
+            [...hotelData].sort(byTourOrder).map((elm) => (
               <div className="hotel_cab col-12">
-                <div class={`head mt-3 mb-3 `}>
-                  {console.log(elm,'pkg')}
-                  {/* {detialsPage ? (
-                  <h5 className="mt-3 font-sb packageDetails_title">
-                    Hotels In Munnar (1N)
-                  </h5>
-                ) : (
-                  <>
-                    {" "} */}
-                  <h5 className="mt-3 font-sb packageDetails_title">
-                    {/* Hotels In Munnar (1N) */}
-                    {checkValidData(elm?.cityData?.name)}
-                    ({getNumberOfNightsAndDays(elm?.cityData?.id)})
-                  </h5>
-             
-                     <h5 className="mainHeading">Select Your Hotel</h5>
-               
-                  {/* <div className="headingContent">
-                    You Can Select Your Desired Hotel From List Below
-                  </div> */}
-                  {/* </>
-                )} */}
-                </div>
+                <h5 className="packageDetails_title mt-3 mb-3">
+                  Hotel in {checkValidData(elm?.cityData?.name)}{" "}
+                  <small className="headingContent">
+                    {getNumberOfNights(elm?.cityData?.id)} night
+                    {getNumberOfNights(elm?.cityData?.id) > 1 ? "s" : ""}
+                    {elm?.hotelDetails?.length > 1 ? ", choose one" : ", included"}
+                  </small>
+                </h5>
                 {/* <Radio.Group> */}
                 {/* <Radio.Group
                   // defaultValue={hotelData[0]?.id || selectHotel}
@@ -243,7 +241,6 @@ const getNumberOfNights = (id) => {
                   defaultValue={elm?.hotelDetails[0]?.id}
                   className="row"
                   onChange={(e) => {
-                    console.log(e.target.value)
                     const chosen = roomAllocations[e.target.value];
                     setHotalArr(
                       elm?.cityData?.id,
@@ -275,10 +272,6 @@ const getNumberOfNights = (id) => {
                         {/* <div className="offr bg-warning">
                           Breakfast included
                         </div> */}
-                        {console.log("default_checked", [
-                          elm?.hotelDetails[0]?.id,
-                          item?.id,
-                        ])}
                         <Radio
                           // checked={getCheckedHotel(item?.id) === item?.id}
                           // defaultChecked={elm?.hotelDetails[0]?.id}
@@ -304,41 +297,26 @@ const getNumberOfNights = (id) => {
                             </div>
                           </div>
                           <p className="subContent mb-0">
-                            {firstLetterCaps(item?.roomType)}
+                            {item?.roomType}
                           </p>
 
-                          <div>
-                            {roomAllocations && <span className="exceptional">Allocated Rooms : {roomAllocations[item?.id]?.allocationDetails?.allocatedRooms.length}</span>}
-                            {/* {console.log(roomAllocations[item?.id]?.allocationDetails,'room test')} */}
-                          </div>
-
-                          <div>
-                            {
-                             roomAllocations[item?.id]?.allocationDetails?.allocatedRooms?.map((item,index) => (
-                               <div>
-                                 <span className="exceptional">Room Number : {index+1}</span>,
-                                 <span className="exceptional">Maximun Numbers : {item?.room?.max_persons_per_room}</span>
-                               </div>
-                             )) 
-                            }
-                          </div>
-
-                          <div className="d-flex">
-                             <span className="exceptional">Includes:</span>
-                             <span className="d-flex gap-1" style={{ marginTop: '3px' }}>
-                                {item?.included?.map((value, index) => (
-                                  <p key={index} className="mb-0">
-                                    {value.name}
-                                    {index < item.included.length - 1 && ","}
-                                  </p>
-                                ))}
-                              </span>
-                          </div>
-
-                          <div className="d-flex">
-                             <span className="exceptional">Location:</span>
-                             <span className="d-flex gap-1" style={{marginTop:'3px'}}>{item.address}</span>
-                          </div>
+                          <ul className="hotel_facts">
+                            {roomAllocations[item?.id]?.allocationDetails
+                              ?.allocatedRooms?.length > 0 && (
+                              <li>
+                                {roomsLabel(
+                                  roomAllocations[item?.id]?.allocationDetails
+                                    ?.allocatedRooms
+                                )}
+                              </li>
+                            )}
+                            {item?.included?.length > 0 && (
+                              <li>
+                                {item?.included?.map((v) => v?.name).join(", ")}
+                              </li>
+                            )}
+                            <li>{item?.address}</li>
+                          </ul>
                           <div className="d-flex align-items-center justify-content-between">
                             <div className="d-flex align-items-center gap-2">
                               {/* <div class="your-review">
@@ -423,7 +401,9 @@ const getNumberOfNights = (id) => {
                   {cabData?.map((item, index) => (
                     <div className="col-md-4 mb-4" key={index}>
                       <div className="hc_card">
-                        <div className="offr bg-warning">Best For trip</div>
+                        {index === 0 && (
+                          <div className="offr bg-warning">Included</div>
+                        )}
                         <Radio
                           value={item?.id}
                           onChange={() =>
@@ -436,8 +416,12 @@ const getNumberOfNights = (id) => {
                         ></Radio>
                         <img
                           className="img-fluid"
-                          src={item?.image}
-                          alt="car"
+                          src={
+                            checkURL(item?.image)
+                              ? item?.image
+                              : "assets/images/noProducts.jpg"
+                          }
+                          alt={item?.name}
                         />
                         <div
                           className={`content  py-3 p-2 mt-1 ${
@@ -476,7 +460,7 @@ const getNumberOfNights = (id) => {
                           </div>
                           <div className="d-flex align-items-baseline mt-2">
                             <h6 className="m-0 fs-18">
-                              {firstLetterCaps(item?.name)}
+                              {item?.name}
                             </h6>
                             <p className="mx-2"></p>
                           </div>

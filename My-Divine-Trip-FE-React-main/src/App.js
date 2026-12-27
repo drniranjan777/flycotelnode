@@ -1,23 +1,33 @@
 import "/node_modules/bootstrap/dist/js/bootstrap.js";
 import "/node_modules/bootstrap/dist/css/bootstrap.css";
 import "./App.css";
-import { useRoutes } from "react-router-dom";
+import { useLocation, useRoutes } from "react-router-dom";
 import { routes } from "./route";
 import "/node_modules/bootstrap/dist/js/bootstrap.js";
 import "/node_modules/bootstrap/dist/css/bootstrap.css";
 import "./App.css";
-import { Suspense } from "react";
+import { Suspense, useEffect } from "react";
 // import { Spin } from "antd";
 import { Grid } from "react-loader-spinner";
 
+// Kept outside App: a component defined during render is remounted every time.
+const appRoutes = routes();
+function RouteLayout() {
+  return useRoutes(appRoutes);
+}
+
+function ScrollToTop() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [pathname]);
+  return null;
+}
+
 function App() {
-  window.scrollTo({ top: 0, behavior: "smooth" });
-  function RouteLayout({ path }) {
-    const element = useRoutes(path);
-    return element;
-  }
   return (
     <>
+      <ScrollToTop />
       <Suspense
         fallback={
           <div className="loaderBox">
@@ -35,7 +45,7 @@ function App() {
           </div>
         }
       >
-        <RouteLayout path={routes()} />
+        <RouteLayout />
       </Suspense>
     </>
   );

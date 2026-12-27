@@ -1,3 +1,4 @@
+import CommanHeader from "../../components/Common/Header";
 import React, { useEffect, useState } from "react";
 import { IoAirplane } from "react-icons/io5";
 import { MdEdit } from "react-icons/md";
@@ -19,6 +20,7 @@ import {
   decodeQueryData,
   enterOnlyNumericValue,
   formatToINR,
+  layoverLabel,
   logger,
   modalNotification,
   timeCountFormatter,
@@ -36,11 +38,69 @@ import {
   getFlightBookingData,
   selectUserData,
 } from "../../redux/AuthSlice/index.slice";
+import { travellerCount } from "../../utils";
 import TravellersDetails from "./travellersDetails";
 import { Grid } from "react-loader-spinner";
 import config from "../../config";
 
 // TBO passenger types: 1 = adult, 2 = child, 3 = infant. The lead (index 0) is an adult.
+const rupees = (value) => (value ? `₹${value}` : "");
+
+// Fare rules for one fare type: baggage, change fees and on-board extras.
+const FareSummary = ({ fare }) => {
+  const groups = [
+    {
+      title: "Baggage",
+      icon: <FaCheck />,
+      className: "check_icn",
+      rows: [
+        ["Check-in", fare?.baggageDetails?.checkInBaggage],
+        ["Cabin", fare?.baggageDetails?.handBaggage],
+      ],
+    },
+    {
+      title: "Flexibility",
+      icon: <FiMinus />,
+      className: "minus_icn",
+      rows: [
+        ["Cancellation from", rupees(fare?.flexibility?.cancellationFee)],
+        ["Date change from", rupees(fare?.flexibility?.dateChangeFee)],
+      ],
+    },
+    {
+      title: "Seats & meals",
+      icon: <FiMinus />,
+      className: "minus_icn",
+      rows: [
+        ["", fare?.additionalServices?.chargeableSeats],
+        ["", fare?.additionalServices?.mealService],
+      ],
+    },
+  ];
+  return (
+    <div className="fare_card">
+      <h6>{fare?.fareType} fare</h6>
+      <div className="fare_groups">
+        {groups.map((group) => (
+          <div key={group.title}>
+            <b>{group.title}</b>
+            {group.rows
+              .filter(([, value]) => value)
+              .map(([label, value]) => (
+                <div className="d-flex mt-2" key={label + value}>
+                  <span className={group.className}>{group.icon}</span>
+                  <span className="fs-14">
+                    {label} {value}
+                  </span>
+                </div>
+              ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 const paxTypeOf = (traveller, index) => {
   if (index === 0) return 1;
   if (traveller?.travellerType === "child") return 2;
@@ -488,6 +548,10 @@ export default function Review() {
   //   // }
   // };
 
+  const fareFee = (key) =>
+    rupees(fireRuleData?.fireData?.[0]?.flexibility?.[key]) ||
+    "As per airline rules";
+
   function extractFlexibilityDetails(htmlContent) {
     const regex =
       /Date Change fee starts at ₹\s*(\d+(?:,\d{3})*)[\s\S]*?Cancellation fee starts at ₹\s*(\d+(?:,\d{3})*)/i;
@@ -816,6 +880,8 @@ export default function Review() {
           />
         </div>
       ) : (
+        <>
+        <CommanHeader />
         <div className="bookingReview">
           <div className="container">
             <div className="">
@@ -993,7 +1059,7 @@ export default function Review() {
                                               )}
                                             </small>
                                             <small className="fs-13 text-secondry d-block font400Class">
-                                              Treminal:{" "}
+                                              Terminal:{" "}
                                               {checkValidData(
                                                 item?.Destination?.Airport
                                                   ?.Terminal
@@ -1018,7 +1084,8 @@ export default function Review() {
                                           width={30}
                                           alt=""
                                         />{" "}
-                                        Long layover 4h
+                                        Layover{" "}
+{layoverLabel(item, fireRuleData?.quoteData?.Segments[0]?.[index + 1])}
                                       </span>
                                       <hr className=" px-2 w-25" />
                                     </div>
@@ -1038,7 +1105,8 @@ export default function Review() {
                                 </span>
                               </div>
                               <small className="text-secondry fs-13 font400Class">
-                                Details
+                                {fireRuleData?.quoteData?.Segments?.[0]?.[0]?.Baggage ||
+"As per airline"}
                               </small>
                             </div>
                             <div className="col-md-4 text-center btn_review">
@@ -1051,7 +1119,7 @@ export default function Review() {
                                 </span>
                               </div>
                               <small className="text-secondry fs-13 font400Class">
-                                Details
+                                {fareFee("cancellationFee")}
                               </small>
                             </div>
                             <div className="col-md-4 text-center btn_review">
@@ -1064,7 +1132,7 @@ export default function Review() {
                                 </span>
                               </div>
                               <small className="text-secondry fs-13 font400Class">
-                                Details
+                                {fareFee("dateChangeFee")}
                               </small>
                             </div>
                           </div>
@@ -1214,7 +1282,7 @@ export default function Review() {
                                                 )}
                                               </small>
                                               <small className="fs-13 text-secondry d-block font400Class">
-                                                Treminal:{" "}
+                                                Terminal:{" "}
                                                 {checkValidData(
                                                   item?.Destination?.Airport
                                                     ?.Terminal
@@ -1239,7 +1307,8 @@ export default function Review() {
                                             width={30}
                                             alt=""
                                           />{" "}
-                                          Long layover 4h
+                                          Layover{" "}
+{layoverLabel(item, fireRuleData?.returnQuoteData?.Segments[0]?.[index + 1])}
                                         </span>
                                         <hr className=" px-2 w-25" />
                                       </div>
@@ -1259,7 +1328,8 @@ export default function Review() {
                                   </span>
                                 </div>
                                 <small className="text-secondry fs-13 font400Class">
-                                  Details
+                                  {fireRuleData?.returnQuoteData?.Segments?.[0]?.[0]?.Baggage ||
+"As per airline"}
                                 </small>
                               </div>
                               <div className="col-md-4 text-center btn_review">
@@ -1272,7 +1342,7 @@ export default function Review() {
                                   </span>
                                 </div>
                                 <small className="text-secondry fs-13 font400Class">
-                                  Details
+                                  {fareFee("cancellationFee")}
                                 </small>
                               </div>
                               <div className="col-md-4 text-center btn_review">
@@ -1285,7 +1355,7 @@ export default function Review() {
                                   </span>
                                 </div>
                                 <small className="text-secondry fs-13 font400Class">
-                                  Details
+                                  {fareFee("dateChangeFee")}
                                 </small>
                               </div>
                             </div>
@@ -1369,448 +1439,10 @@ export default function Review() {
                           {fireRuleData?.fireRuleloading ? (
                             <Spin />
                           ) : (
-                            <div className="" id="myTabContent">
-                              <div
-                                className={
-                                  selectFireTab !== "return"
-                                    ? "tab-pane fade show"
-                                    : "tab-pane  fade d-none"
-                                }
-                                id="one-tab-pane"
-                                // role="tabpanel"
-                                // aria-labelledby="one-tab"
-                                // tabindex="0"
-                              >
-                                <Radio.Group>
-                                  <div className="row">
-                                    {/* <div className="col-md-4">
-                                <div className="box selected position-relative mt-3 mt-md-0">
-                                  <div className="checkbx">
-                                    <Radio value={1}></Radio>
-                                  </div>
-                                  <div>
-                                    <div>
-                                      <span className="fs-18 font600Class">
-                                        ₹ 7,115
-                                      </span>
-                                      <small className="ms-2 fs-12 font400Class perAdult">
-                                        per adult
-                                      </small>
-                                    </div>
-                                    <span className="font400Class fs-12">
-                                      SAVER
-                                    </span>
-                                  </div>
-
-                                  <hr />
-
-                                  <div className="mt-2">
-                                    <div>
-                                      <b>
-                                        <small className="fs-18 font600Class">
-                                          Baggage
-                                        </small>
-                                      </b>
-                                    </div>
-
-                                    <div className="d-flex">
-                                      <span className="check_icn">
-                                        <FaCheck />
-                                      </span>
-                                      <span className="font400Class fs-12">
-                                        7 Kgs Cabin Baggage
-                                      </span>
-                                    </div>
-
-                                    <div className="d-flex mt-2">
-                                      <span className="check_icn">
-                                        <FaCheck />
-                                      </span>
-                                      <span className="font400Class fs-12">
-                                        15 Kgs Check-in Baggage
-                                      </span>
-                                    </div>
-                                  </div>
-
-                                  <div className="mt-2">
-                                    <div>
-                                      <b>
-                                        <small className="fs-18 font600Class">
-                                          Flexibility
-                                        </small>
-                                      </b>
-                                    </div>
-
-                                    <div className="d-flex">
-                                      <span className="minus_icn">
-                                        <FiMinus />
-                                      </span>
-                                      <span className="font400Class fs-12">
-                                        Cancellation fee starts at ₹ 3,500 (up
-                                        to 3 hours before departure)
-                                      </span>
-                                    </div>
-
-                                    <div className="d-flex mt-2">
-                                      <span className="minus_icn">
-                                        <FiMinus />
-                                      </span>
-                                      <span className="font400Class fs-12">
-                                        Date Change fee starts at ₹ 3,250 up to
-                                        3 hrs before departure
-                                      </span>
-                                    </div>
-                                  </div>
-
-                                  <div className="mt-2">
-                                    <div>
-                                      <b>
-                                        <span className="fs-18 font600Class">
-                                          Seats, Meals & More
-                                        </span>
-                                      </b>
-                                    </div>
-
-                                    <div className="d-flex">
-                                      <span className="minus_icn">
-                                        <FiMinus />
-                                      </span>
-                                      <span className="font400Class fs-12">
-                                        Chargeable Seats
-                                      </span>
-                                    </div>
-
-                                    <div className="d-flex mt-2">
-                                      <span className="minus_icn">
-                                        <FiMinus />
-                                      </span>
-                                      <span className="font400Class fs-12">
-                                        Chargeable Meals
-                                      </span>
-                                    </div>
-                                  </div>
-                                </div>
-                              </div> */}
-                                    {fireRuleData?.fireData?.map(
-                                      (item, ind) => (
-                                        <div
-                                          className="col-md-10"
-                                          style={{ minWidth: "250px" }}
-                                        >
-                                          <div className="box  position-relative mt-3 mt-md-0">
-                                            <div className="checkbx">
-                                              {/* <Radio value={ind}></Radio> */}
-                                            </div>
-                                            <div>
-                                              <div>
-                                                <span className="fs-18 font600Class">
-                                                  {/* {item?.paxTypePrices?.length >
-                                                  0
-                                                    ? formatToINR(
-                                                        item?.paxTypePrices[0]
-                                                          ?.amount
-                                                      )
-                                                    : formatToINR(0)} */}
-                                                  {checkValidData(
-                                                    item?.fareType
-                                                  )}
-                                                </span>
-                                                {/* <small className="ms-2 fs-12 font400Class perAdult"> */}
-                                                {/* per {item?.fareType} */}
-                                                {/* </small> */}
-                                              </div>
-                                              {/* <span className="font400Class fs-12">
-                                                SAVER
-                                              </span> */}
-                                            </div>
-
-                                            <hr />
-
-                                            <div className="mt-2">
-                                              <div>
-                                                <b>
-                                                  <small className="fs-18 font600Class">
-                                                    Baggage
-                                                  </small>
-                                                </b>
-                                              </div>
-                                              <div
-                                                className={
-                                                  // index > 0
-                                                  // ? "d-flex mt-2"
-                                                  // :
-                                                  "d-flex"
-                                                }
-                                              >
-                                                <span className="check_icn">
-                                                  <FaCheck />
-                                                </span>
-                                                <span className="font400Class fs-12">
-                                                  {checkValidData(
-                                                    item?.baggageDetails
-                                                      ?.checkInBaggage
-                                                  )}
-                                                </span>
-                                              </div>
-                                              <div
-                                                className={
-                                                  // index > 0
-                                                  // ? "d-flex mt-2"
-                                                  // :
-                                                  "d-flex"
-                                                }
-                                              >
-                                                <span className="check_icn">
-                                                  <FaCheck />
-                                                </span>
-                                                <span className="font400Class fs-12">
-                                                  {checkValidData(
-                                                    item?.baggageDetails
-                                                      ?.handBaggage
-                                                  )}
-                                                </span>
-                                              </div>
-                                            </div>
-
-                                            <div className="mt-2">
-                                              <div>
-                                                <b>
-                                                  <small className="fs-18 font600Class">
-                                                    Flexibility
-                                                  </small>
-                                                </b>
-                                              </div>
-
-                                              <div className="d-flex">
-                                                <span className="minus_icn">
-                                                  <FiMinus />
-                                                </span>
-                                                <span className="font400Class fs-12">
-                                                  {checkValidData(
-                                                    item?.flexibility
-                                                      ?.cancellationFee
-                                                  )}
-                                                </span>
-                                              </div>
-
-                                              <div className="d-flex mt-2">
-                                                <span className="minus_icn">
-                                                  <FiMinus />
-                                                </span>
-                                                <span className="font400Class fs-12">
-                                                  {checkValidData(
-                                                    item?.flexibility
-                                                      ?.dateChangeFee
-                                                  )}
-                                                </span>
-                                              </div>
-                                            </div>
-
-                                            <div className="mt-2">
-                                              <div>
-                                                <b>
-                                                  <span className="fs-18 font600Class">
-                                                    Seats, Meals & More
-                                                  </span>
-                                                </b>
-                                              </div>
-
-                                              <div className="d-flex">
-                                                <span className="minus_icn">
-                                                  <FiMinus />
-                                                </span>
-                                                <span className="font400Class fs-12">
-                                                  {checkValidData(
-                                                    item?.additionalServices
-                                                      ?.chargeableSeats
-                                                  )}
-                                                </span>
-                                              </div>
-
-                                              <div className="d-flex mt-2">
-                                                <span className="minus_icn">
-                                                  <FiMinus />
-                                                </span>
-                                                <span className="font400Class fs-12">
-                                                  {checkValidData(
-                                                    item?.additionalServices
-                                                      ?.mealService
-                                                  )}
-                                                </span>
-                                              </div>
-                                            </div>
-                                          </div>
-                                        </div>
-                                      )
-                                    )}
-                                  </div>
-                                </Radio.Group>
-                              </div>
-                              <div
-                                className={
-                                  selectFireTab !== "return"
-                                    ? "tab-pane fade d-none"
-                                    : "tab-pane fade show"
-                                }
-                                id="two-tab-pane"
-                                // role="tabpanel"
-                                // aria-labelledby="two-tab"
-                                // tabindex="1"
-                              >
-                                <Radio.Group>
-                                  <div className="row">
-                                    {fireRuleData?.fireData?.map(
-                                      (item, ind) => (
-                                        <div className="col-md-10">
-                                          <div className="box  position-relative mt-3 mt-md-0">
-                                            <div className="checkbx">
-                                              <Radio value={ind}></Radio>
-                                            </div>
-                                            <div>
-                                              <div>
-                                                <span className="fs-18 font600Class">
-                                                  {/* {item?.paxTypePrices?.length >
-                                                  0
-                                                    ? formatToINR(
-                                                        item?.paxTypePrices[0]
-                                                          ?.amount
-                                                      )
-                                                    : formatToINR(0)} */}
-                                                  {checkValidData(
-                                                    item?.fareType
-                                                  )}
-                                                </span>
-                                                {/* <small className="ms-2 fs-12 font400Class perAdult"> */}
-                                                {/* per {item?.fareType} */}
-                                                {/* </small> */}
-                                              </div>
-                                              {/* <span className="font400Class fs-12">
-                                                SAVER
-                                              </span> */}
-                                            </div>
-
-                                            <hr />
-
-                                            <div className="mt-2">
-                                              <div>
-                                                <b>
-                                                  <small className="fs-18 font600Class">
-                                                    Baggage
-                                                  </small>
-                                                </b>
-                                              </div>
-                                              <div
-                                                className={
-                                                  // index > 0
-                                                  // ? "d-flex mt-2"
-                                                  // :
-                                                  "d-flex"
-                                                }
-                                              >
-                                                <span className="check_icn">
-                                                  <FaCheck />
-                                                </span>
-                                                <span className="font400Class fs-12">
-                                                  {checkValidData(
-                                                    item?.baggageDetails
-                                                      ?.checkInBaggage
-                                                  )}
-                                                </span>
-                                              </div>
-                                              <div
-                                                className={
-                                                  // index > 0
-                                                  // ? "d-flex mt-2"
-                                                  // :
-                                                  "d-flex"
-                                                }
-                                              >
-                                                <span className="check_icn">
-                                                  <FaCheck />
-                                                </span>
-                                                <span className="font400Class fs-12">
-                                                  {checkValidData(
-                                                    item?.baggageDetails
-                                                      ?.handBaggage
-                                                  )}
-                                                </span>
-                                              </div>
-                                            </div>
-
-                                            <div className="mt-2">
-                                              <div>
-                                                <b>
-                                                  <small className="fs-18 font600Class">
-                                                    Flexibility
-                                                  </small>
-                                                </b>
-                                              </div>
-
-                                              <div className="d-flex">
-                                                <span className="minus_icn">
-                                                  <FiMinus />
-                                                </span>
-                                                <span className="font400Class fs-12">
-                                                  {checkValidData(
-                                                    item?.flexibility
-                                                      ?.cancellationFee
-                                                  )}
-                                                </span>
-                                              </div>
-
-                                              <div className="d-flex mt-2">
-                                                <span className="minus_icn">
-                                                  <FiMinus />
-                                                </span>
-                                                <span className="font400Class fs-12">
-                                                  {checkValidData(
-                                                    item?.flexibility
-                                                      ?.dateChangeFee
-                                                  )}
-                                                </span>
-                                              </div>
-                                            </div>
-
-                                            <div className="mt-2">
-                                              <div>
-                                                <b>
-                                                  <span className="fs-18 font600Class">
-                                                    Seats, Meals & More
-                                                  </span>
-                                                </b>
-                                              </div>
-
-                                              <div className="d-flex">
-                                                <span className="minus_icn">
-                                                  <FiMinus />
-                                                </span>
-                                                <span className="font400Class fs-12">
-                                                  {checkValidData(
-                                                    item?.additionalServices
-                                                      ?.chargeableSeats
-                                                  )}
-                                                </span>
-                                              </div>
-
-                                              <div className="d-flex mt-2">
-                                                <span className="minus_icn">
-                                                  <FiMinus />
-                                                </span>
-                                                <span className="font400Class fs-12">
-                                                  {checkValidData(
-                                                    item?.additionalServices
-                                                      ?.mealService
-                                                  )}
-                                                </span>
-                                              </div>
-                                            </div>
-                                          </div>
-                                        </div>
-                                      )
-                                    )}
-                                  </div>
-                                </Radio.Group>
-                              </div>
+                            <div id="myTabContent">
+                              {fireRuleData?.fireData?.map((item) => (
+                                <FareSummary key={item?.fareType} fare={item} />
+                              ))}
                             </div>
                           )}
                         </>
@@ -1956,7 +1588,8 @@ export default function Review() {
                             <Form>
                               <div className="row">
                                 <div className="col-md-2 mt-3 mt-md-0 ">
-                                  <select
+                                  <label className="fld_label">Title</label>
+<select
                                     className="fs-14"
                                     onChange={(e) =>
                                       setContactDetails({
@@ -1970,7 +1603,8 @@ export default function Review() {
                                   </select>
                                 </div>
                                 <div className="col-md-4 mt-3 mt-md-0 fs-14">
-                                  <input
+                                  <label className="fld_label">First name</label>
+<input
                                     type="text"
                                     placeholder="Enter First Name"
                                     value={contactDetails?.firstName}
@@ -1983,7 +1617,8 @@ export default function Review() {
                                   />
                                 </div>
                                 <div className="col-md-4 mt-3 mt-md-0 fs-14">
-                                  <input
+                                  <label className="fld_label">Last name</label>
+<input
                                     type="text"
                                     placeholder="Enter Last Name"
                                     value={contactDetails?.lastName}
@@ -1996,7 +1631,8 @@ export default function Review() {
                                   />
                                 </div>
                                 <div className="col-md-2 mt-3 mt-md-0 ">
-                                  <select
+                                  <label className="fld_label">Gender</label>
+<select
                                     name="gender"
                                     id="gender"
                                     className="fs-14"
@@ -2015,7 +1651,8 @@ export default function Review() {
                                 </div>
 
                                 <div className="col-6 mt-3 fs-14">
-                                  <input
+                                  <label className="fld_label">Date of birth</label>
+<input
                                     type="date"
                                     value={contactDetails?.dob}
                                     onChange={(e) =>
@@ -2028,7 +1665,8 @@ export default function Review() {
                                   />
                                 </div>
                                 <div className="col-6 mt-3 fs-14">
-                                  <input
+                                  <label className="fld_label">Phone number</label>
+<input
                                     type="text"
                                     placeholder="Enter Phone Number"
                                     value={contactDetails?.phoneNumber}
@@ -2042,7 +1680,8 @@ export default function Review() {
                                   />
                                 </div>
                                 <div className="col-12 mt-3 fs-14">
-                                  <input
+                                  <label className="fld_label">Email</label>
+<input
                                     type="email"
                                     placeholder="Enter Email"
                                     value={contactDetails?.email}
@@ -2055,7 +1694,8 @@ export default function Review() {
                                   />
                                 </div>
                                 <div className="col-12 mt-3 fs-14">
-                                  <input
+                                  <label className="fld_label">Address</label>
+<input
                                     type="text"
                                     placeholder="Enter your address"
                                     value={contactDetails?.address}
@@ -2084,9 +1724,11 @@ export default function Review() {
                           </div>
                         </div>
                         <div>
+                          {travellerCount(params) > 1 && (
                           <div className="flight_dtl_header my-3">
                             <h6 className="subHeading">Travellers Details</h6>
                           </div>
+                          )}
 
                           <div className="contact_dtl">
                             <TravellersDetails
@@ -2111,7 +1753,7 @@ export default function Review() {
                       </div>
 
                       <div className="col-lg-3">
-                        <div className="rv_box">
+                        <div className="rv_box rv_summary">
                           <div className="d-flex justify-content-between">
                             <div>
                               <h6 className="fs-16 font400Class">
@@ -2507,6 +2149,7 @@ export default function Review() {
             </div>
           </div>
         </div>
+        </>
       )}
     </>
   );

@@ -23,6 +23,7 @@ const AIRPORTS = {
 	GOI: { name: 'Dabolim Airport', city: 'Goa', terminal: '1', lat: 15.38, lon: 73.83 },
 	JAI: { name: 'Jaipur International Airport', city: 'Jaipur', terminal: '2', lat: 26.82, lon: 75.81 },
 	IXM: { name: 'Madurai Airport', city: 'Madurai', terminal: '1', lat: 9.83, lon: 78.09 },
+	TRZ: { name: 'Tiruchirappalli International Airport', city: 'Tiruchirappalli', terminal: '1', lat: 10.77, lon: 78.71 },
 	TRV: { name: 'Thiruvananthapuram International Airport', city: 'Thiruvananthapuram', terminal: '2', lat: 8.48, lon: 76.92 },
 	VGA: { name: 'Vijayawada International Airport', city: 'Vijayawada', terminal: '1', lat: 16.53, lon: 80.8 },
 	LKO: { name: 'Chaudhary Charan Singh International Airport', city: 'Lucknow', terminal: '3', lat: 26.76, lon: 80.89 },

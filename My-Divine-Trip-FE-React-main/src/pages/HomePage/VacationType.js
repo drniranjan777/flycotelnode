@@ -11,10 +11,13 @@ import userRouteMap from "../../routeControl/userRouteMap";
 import {
   checkURL,
   formatToINR,
-  modalNotification,
+  getPackageDates,
+  getPackageRoute,
   navigateWithParam,
+  packageTitle,
 } from "../../utils";
-import moment from "moment";
+import { useSelector } from "react-redux";
+import { getCityData } from "../../redux/AuthSlice/index.slice";
 
 export default function VacationType({
   categoryData,
@@ -26,6 +29,7 @@ export default function VacationType({
 }) {
   const [navigation, setNavigation] = useState(false);
   const navigate = useNavigate();
+  const cityRows = useSelector(getCityData)?.rows;
   const updateNavigation = () => {
     if (window.innerWidth < 640) {
       setNavigation(true);
@@ -45,9 +49,8 @@ export default function VacationType({
       infants: paxValue?.infants,
       // startDate: state?.fromDate,
       // endDate: state?.toDate,
-      startDate: moment().format("DD-MM-YYYY"),
-      endDate: moment().add(item?.day, "days").format("DD-MM-YYYY"),
-      flyingFrom: item?.cities[0]?.cityId?.name,
+      ...getPackageDates(item),
+      ...getPackageRoute(item, cityRows, state),
       flyingTo: item?.cities[item?.cities?.length - 1]?.cityId?.name,
     };
 
@@ -81,22 +84,22 @@ export default function VacationType({
               <div className="col-lg-5 text-start">
                 <h4 className="sectionHead px-md-0 px-3">Vacation Type</h4>
                 <div className="head_p sectionHead_para px-md-0 px-3">
-                  Different Type of Vacation to Choose from{" "}
+                  Pilgrimages, family trips and short getaways
                 </div>
               </div>
             </Row>
 
             <div className="mt-4 mx-md-0 mx-3">
               <Tab.Container defaultActiveKey={1}>
-                <Row className="mb-4 d-md-block d-none">
+                <Row className="mb-3">
                   <Col sm={12}>
                     <Nav
                       variant="pills"
-                      className="flex-row justify-content-end gap-2"
+                      className="flex-row justify-content-md-end gap-2 scroll_tabs"
                     >
                       {categoryData?.rows?.length > 0 &&
                         categoryData?.rows?.map((item, index) => (
-                          <Nav.Item className="rounded">
+                          <Nav.Item key={item?.id} className="rounded">
                             <Nav.Link
                               onClick={() => getPackageByCategory(item?.id)}
                               className="rounded"
@@ -141,7 +144,7 @@ export default function VacationType({
                           </div>
                         ) : PackageCategoryData?.rows?.length > 0 ? (
                           PackageCategoryData?.rows?.map((item) => (
-                            <SwiperSlide>
+                            <SwiperSlide key={item?.id}>
                               <div
                                 className="vacation_card"
                                 onClick={() => {
@@ -157,8 +160,7 @@ export default function VacationType({
                               >
                                 <div className="vcimg_wrapper">
                                   <img
-                                    style={{ height: "200px" }}
-                                    src={
+                                                                        src={
                                       checkURL(item?.images)
                                         ? item?.images
                                         : "assets/images/noProducts.jpg"
@@ -175,30 +177,19 @@ export default function VacationType({
                                     <CiHeart />
                                   </span>
                                 </div> */}
-                                <div className="head mt-3">
-                                  <h6 className="text-truncate d-block hover_line">
-                                    <span>{item?.overview}</span>
-                                  </h6>
-                                  <div className="text-secondary d-flex">
-                                    {item?.cities?.map((item, index) => {
-                                      return (
-                                        <p
-                                          className={`fs-14 mb-0 ${
-                                            index !== 0 && "ms-3"
-                                          }`}
-                                        >
-                                          {item?.night}N/{item?.day}D{" "}
-                                          {item?.cityId?.name}
-                                        </p>
-                                      );
-                                    })}
+                                <div className="head pkg_card_body">
+                                  <div className="pkg_card_meta">
+                                    {item?.night}N/{item?.day}D ·{" "}
+                                    {item?.cities
+                                      ?.map((c) => c?.cityId?.name)
+                                      .join(", ")}
                                   </div>
-                                  <div>{item?.name}</div>
-                                  <h5>
-                                    Starting from{" "}
-                                    <span className="text-warning">
-                                      {formatToINR(item?.basePrice)}
-                                    </span>
+                                  <h6 className="pkg_card_title">
+                                    {packageTitle(item?.name)}
+                                  </h6>
+                                  <h5 className="pkg_card_price">
+                                    <small>From</small>{" "}
+                                    {formatToINR(item?.basePrice)}
                                   </h5>
                                 </div>
                               </div>

@@ -34,7 +34,7 @@ export default function WhyChooseUs() {
             <div>
               <div class="head mb-4 text-center">
                 <h4 className="sectionHead">Why Choose Us</h4>
-                <div className="head_p sectionHead_para">These popular destinations have a lot to offer</div>
+                <div className="head_p sectionHead_para">Everything for your darshan trip, planned in one place</div>
               </div>
             </div>
           {/* </Slide> */}

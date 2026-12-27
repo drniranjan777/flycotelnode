@@ -247,7 +247,48 @@ async function bookPackage(req) {
     }
 }
 
+// Bookings of the signed-in customer, newest first.
+async function getUserBookings(userId) {
+	const [packageRows, flightRows] = await Promise.all([
+		db.package_booking.findAll({
+			where: { userId },
+			order: [['id', 'DESC']],
+			raw: true,
+		}),
+		db.bookingDetails.findAll({ where: { userId }, order: [['id', 'DESC']], raw: true }),
+	]);
+	const packages = await db.package.findAll({
+		where: { id: [...new Set(packageRows.map((row) => row.packageId))] },
+		attributes: ['id', 'name', 'images'],
+		raw: true,
+	});
+	const packageById = new Map(packages.map((item) => [item.id, item]));
+
+	return {
+		packages: packageRows.map((row) => ({
+			id: row.id,
+			name: packageById.get(row.packageId)?.name || 'Tour package',
+			image: packageById.get(row.packageId)?.images || null,
+			startDate: row.start_date,
+			endDate: row.end_date,
+			adult: row.adult,
+			child: row.child,
+			infant: row.infant,
+			total: row.totalAmount,
+			status: row.status,
+		})),
+		flights: flightRows.map((row) => ({
+			id: row.id,
+			pnr: row.pnr,
+			total: row.invoiceAmount,
+			segments: row.segments,
+			travellers: row.passengers?.length || 0,
+		})),
+	};
+}
+
 module.exports = {
+	getUserBookings,
 	create,
 	bookPackage
 };

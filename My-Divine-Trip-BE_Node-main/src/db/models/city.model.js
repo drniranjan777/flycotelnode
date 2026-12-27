@@ -60,7 +60,7 @@ module.exports = (sequelize, DataTypes) => {
             onDelete: 'CASCADE',
         });
         city.hasMany(models.hotel, {
-            foreignKey: 'id',
+            foreignKey: 'city_id',
             onDelete: 'CASCADE',
         });
     };

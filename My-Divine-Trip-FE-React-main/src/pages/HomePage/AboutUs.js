@@ -4,25 +4,18 @@ export default function AboutUs() {
   return (
     <>
       <div className="container">
-        <div className="row">
-          {/* <Zoom> */}
-          <div className="col-md-4 p-0 position-relative d-none d-md-block">
-            <div className="about_usImg">
-              <img className="img-fluid me-4" src="abtusimg.png" alt="" />
-              <img className="img-fluid" src="abtusimg.png" alt="" />
-            </div>
+        <div className="row g-0 about_us_card">
+          <div className="col-md-5">
+            <img
+              src="assets/images/home-about.png"
+              alt="Tirumala temple"
+              className="about_us_photo"
+            />
           </div>
-          {/* </Zoom> */}
-          <div className="col-md-8 p-0">
-            {/* <Slide> */}
+          <div className="col-md-7 d-flex align-items-center">
             <div className="about_usTxt">
-              <p className="fs-20 fw-semibold  d-none d-md-block">Our Story</p>
+              <p className="about_us_tag">Our Story</p>
               <h4 className="mb-0">About Us</h4>
-              <img
-                src="assets/images/home-about.png"
-                alt=""
-                className="img-fluid pt31 pb-1 d-block d-md-none"
-              />
               <p className="fw-normal para fs-18 mb-0">
                 My Divine Trip is authorized by AP Tourism to conduct flight
                 packages to Tirupati from Hyderabad, Mumbai, Delhi, Bangalore,

@@ -97,39 +97,6 @@ function Flight({
   return (
     <>
       {/* ==for mobile== */}
-      <Row className="justify-content-between align-items-center d-md-none">
-        <Col xs={1}>
-          <img
-            src="assets\images\icn\flight-back-btn.png"
-            style={{ width: "20px" }}
-            alt=""
-          />
-        </Col>
-        <Col
-          xs={9}
-          className="d-flex justify-content-between align-items-center py-3"
-        >
-          <p className="m-0">
-            <span className="me-2 fw-semibold">BLR</span>Bangalore
-          </p>
-          <img
-            src="assets\images\icn\flight-center-arrow.png"
-            style={{ width: "20px" }}
-            alt=""
-          />
-          <p className="m-0">
-            <span className="me-2 fw-semibold">BOM</span>Mumbai
-          </p>
-        </Col>
-        <Col xs={2}>
-          <Button
-            className="bg-transparent border-0 px-2"
-            onClick={handleFirstShow}
-          >
-            <img src="assets\images\icn\filter-con.png" alt="" />
-          </Button>
-        </Col>
-      </Row>
 
       <Offcanvas placement="bottom" show={showFirst}>
         <Offcanvas.Header>
@@ -546,33 +513,18 @@ function Flight({
         </Offcanvas.Body>
       </Offcanvas>
 
-      <div className="pt-4">
+      <div className="pt-3">
         <h2 className="findFlight_head ">
           {/* 320014 Air India Express to mumbai (Heydrabad to mumbai) */}
           {checkValidData(searchParams?.flyingFrom)} to{" "}
           {checkValidData(searchParams?.flyingTo)}
         </h2>
-        <Row className="justify-content-end d-md-none">
-          <Col xs={12} className="text-end">
-            <Button
-              className="bg-transparent flight-fliter pill border-0 d-flex gap-2"
-              onClick={handleSecondShow}
-              style={{ border: "1px solid #000" }}
-            >
-              <img src="assets\images\icn\filter-icon.png" /> Filter
-            </Button>
-          </Col>
-        </Row>
         <table className="position-relative mt-4 one-way flight-dtl-tbl">
           <tr className="tbl_header d-none d-md-table-row">
-            <th className="text-warning d-flex align-items-center">
-              <span className="mx-2">Airlines</span>
-            </th>
+            <th>Airline</th>
             <th>Departure</th>
             <th className="text-center">Duration</th>
-            <th className="text-danger d-flex align-items-center">
-              <span className="me-2">Arrival</span>
-            </th>
+            <th>Arrival</th>
             <th className="text-center">
               Price <FaArrowDown />{" "}
             </th>
@@ -587,7 +539,7 @@ function Flight({
                         <img
                           // src="assets/images/airindiaX.svg.png"
                           src={`assets/AirlineLogo/${[item?.airlineCode]}.gif`}
-                          className="img-fluid"
+                          className="airline_logo"
                           alt=""
                         />
                       </div>

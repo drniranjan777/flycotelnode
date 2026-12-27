@@ -5,19 +5,23 @@ import { validation } from "./validation";
 import { useDispatch } from "react-redux";
 import { login } from "../../redux/AuthSlice/index.slice";
 import { checkURL, logger, modalNotification } from "../../utils";
-import { updateProfileDetailsService } from "../../Services/index.services";
+import {
+  updateProfileDetailsService,
+  uploadProfilePhotoService,
+} from "../../Services/index.services";
 // import { CgProfile } from "react-icons/cg";
 // import { LuMessageSquare } from "react-icons/lu";
 // import { MdLockOutline } from "react-icons/md";
 
 export default function ProfileUpdateForm({ setModalState, userData }) {
   const dispatch = useDispatch();
+  const [photoFile, setPhotoFile] = useState(null);
+  const [saving, setSaving] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
 
   const initialValues = {
     password: "",
     name: userData?.user?.name || "",
-    photo: checkURL(userData?.user?.photo) ? userData?.user?.photo : "",
     address: userData?.user?.address || "",
     dob: userData?.user?.dob?.slice(0, 10) || "",
     email: userData?.user?.email || "",
@@ -41,27 +45,36 @@ export default function ProfileUpdateForm({ setModalState, userData }) {
     Object.keys(payload).forEach((key) => {
       if (!payload[key]) delete payload[key];
     });
-    if (Object.keys(payload).length === 0) {
+    if (Object.keys(payload).length === 0 && !photoFile) {
       setModalState(false);
       return;
     }
+    // Each part is stored as soon as it is saved, so a later failure cannot hide it.
+    let user = userData?.user;
+    const keep = (changes) => {
+      user = { ...user, ...changes };
+      dispatch(login({ ...userData, user }));
+    };
+    setSaving(true);
     try {
-      const res = await updateProfileDetailsService(
-        { ...payload },
-        userData?.user?.id
-      );
-      if (res?.status === 200) {
+      if (Object.keys(payload).length > 0) {
+        await updateProfileDetailsService({ ...payload }, user?.id);
         const { password, ...changes } = payload;
-        dispatch(login({ ...userData, user: { ...userData?.user, ...changes } }));
-        modalNotification({
-          type: "success",
-          message: "Profile updated successfully",
-        });
-        setModalState(false);
+        keep(changes);
       }
+      if (photoFile) {
+        const res = await uploadProfilePhotoService(photoFile, user?.id);
+        keep({ photo: res?.data?.photo });
+      }
+      modalNotification({
+        type: "success",
+        message: "Profile updated successfully",
+      });
+      setModalState(false);
     } catch (error) {
       logger(error);
     }
+    setSaving(false);
   };
 
   return (
@@ -77,12 +90,10 @@ export default function ProfileUpdateForm({ setModalState, userData }) {
             <div className="position-relative">
               <div className="d-flex mt-3 mt-lg-0 align-items-center  justify-content-center">
                 <Uploader
-                  id="photo"
-                  className="form-control fieldicon-input-left"
-                  name="photo"
-                  disabled={false}
-                  variant="standard"
-                  setFieldValue={props.handleChange}
+                  currentUrl={
+                    checkURL(userData?.user?.photo) ? userData?.user?.photo : ""
+                  }
+                  onSelect={setPhotoFile}
                 />
               </div>
             </div>
@@ -177,7 +188,8 @@ export default function ProfileUpdateForm({ setModalState, userData }) {
             <div className="mt-3">
               <CommonButton
                 // variant="secondary"
-                // loading={loading}
+                loading={saving}
+                disabled={saving}
                 htmlType="submit"
                 type="submit"
                 extraClassName="btn btn-uni text-white"

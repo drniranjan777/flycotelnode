@@ -48,6 +48,12 @@ export const addContactDetailsService = (payload) => {
 export const updateProfileDetailsService = (payload, id) => {
   return axiosClient(`/users/${id}`, payload, "PATCH");
 };
+export const uploadProfilePhotoService = (file, id) => {
+  const formData = new FormData();
+  formData.append("file", file);
+  // Empty headers: the browser sets the multipart boundary itself.
+  return axiosClient(`/users/${id}/photo`, formData, "POST", false, {});
+};
 export const placesService = (query) => {
   return axiosClient(
     `/citys/cities-with-package-count${query ? `?${query}` : ""}`

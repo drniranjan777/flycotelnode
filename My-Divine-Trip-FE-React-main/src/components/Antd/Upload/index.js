@@ -1,80 +1,53 @@
-import { Form } from "antd";
-import { useField } from "formik";
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 
-export default function Uploader({
-  label_name,
-  name,
-  icon,
-  setFieldValue,
-  ...rest
-}) {
-  const [profilePic, setProfilePic] = useState(null);
+const TYPES = ["image/jpeg", "image/png", "image/webp"];
+const MAX_SIZE_MB = 5;
 
-  const [field, meta, helpers] = useField(name);
-  const config = { ...field, ...rest };
+// Round photo picker with a preview. The parent uploads the chosen file.
+export default function Uploader({ currentUrl, onSelect }) {
+  const [preview, setPreview] = useState("");
+  const [error, setError] = useState("");
 
-  if (meta && meta.touched && meta.error) {
-    config.error = true;
-    config.helperText = meta.error;
-  }
+  useEffect(() => () => URL.revokeObjectURL(preview), [preview]);
 
   const handleFileChange = (event) => {
     const file = event.target.files[0];
-    if (file) {
-      const imageUrl = URL.createObjectURL(file);
-      setProfilePic(imageUrl);
-      helpers.setValue(imageUrl);
+    event.target.value = "";
+    if (!file) return;
+    if (!TYPES.includes(file.type)) {
+      setError("Please choose a JPG, PNG or WebP image");
+      return;
     }
+    if (file.size > MAX_SIZE_MB * 1024 * 1024) {
+      setError(`The image must be smaller than ${MAX_SIZE_MB} MB`);
+      return;
+    }
+    setError("");
+    setPreview(URL.createObjectURL(file));
+    onSelect(file);
   };
 
   return (
-    <>
-      <label className="form-label">{label_name}</label>
-
-      <Form.Item
-        className="mb-0"
-        label={rest?.label}
-        help={meta.error && meta?.error && meta?.touched ? meta.error : ""}
-        validateStatus={config.error ? "error" : "success"}
-      >
-        <div className="profile-picture-uploader">
-          <input
-            type="file"
-            accept="image/*"
-            onChange={handleFileChange}
-            style={{ display: "none" }} // Hide the default file input
-            id="fileInput"
-          />
-          <label htmlFor="fileInput" style={{ cursor: "pointer" }}>
-            {profilePic ? (
-              <img
-                src={profilePic}
-                alt="Profile"
-                style={{
-                  width: "120px",
-                  height: "120px",
-                  borderRadius: "50%", // Circular crop
-                  objectFit: "cover", // Maintain aspect ratio
-                  border: "2px solid #ddd", // Optional border for better visibility
-                }}
-              />
-            ) : (
-              <img
-                src="assets/images/noImage.jpg"
-                alt="Profile"
-                style={{
-                  width: "150px",
-                  height: "150px",
-                  borderRadius: "50%", // Circular crop
-                  objectFit: "cover", // Maintain aspect ratio
-                  border: "2px solid #ddd", // Optional border for better visibility
-                }}
-              />
-            )}
-          </label>
+    <div className="photo_picker">
+      <input
+        type="file"
+        id="profilePhoto"
+        className="visually-hidden"
+        accept={TYPES.join(",")}
+        onChange={handleFileChange}
+      />
+      <label htmlFor="profilePhoto">
+        <img
+          src={preview || currentUrl || "assets/images/noImage.jpg"}
+          alt="Profile"
+        />
+        Change photo
+      </label>
+      {error && (
+        <div className="text-danger" role="alert">
+          {error}
         </div>
-      </Form.Item>
-    </>
+      )}
+    </div>
   );
 }

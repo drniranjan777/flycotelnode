@@ -7,6 +7,8 @@ const {
 	requireSelfOrAdmin,
 } = require('../../middlewares/requireRole');
 
+const imageUpload = require('../../middlewares/imageUpload');
+
 const router = express.Router();
 
 router
@@ -34,6 +36,8 @@ router
 		validate(userValidation.deleteUser),
 		userController.deleteUser
 	);
+
+router.post('/:userId/photo', requireSelfOrAdmin, imageUpload, userController.updatePhoto);
 
 module.exports = router;
 

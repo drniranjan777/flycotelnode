@@ -14,15 +14,18 @@ export const setLocalStorageToken = (token) => {
 export const getLocalStorageToken = () => {
   const token = localStorage.getItem(`${config.NAME_KEY}:token`);
   if (token) {
-    const bytes = CryptoJS.AES.decrypt(token, `${config.NAME_KEY}-token`);
-    return bytes?.toString(CryptoJS?.enc?.Utf8);
+    try {
+      const bytes = CryptoJS.AES.decrypt(token, `${config.NAME_KEY}-token`);
+      return bytes?.toString(CryptoJS?.enc?.Utf8) || false;
+    } catch (error) {
+      // Unreadable value (corrupted or saved by another app): treat as logged out.
+      return false;
+    }
   }
   return false;
 };
 export const removeLocalStorageToken = (navigate) => {
-  if (localStorage.getItem(`${config.NAME_KEY}:token`)) {
-    localStorage.setItem(`${config.NAME_KEY}:token`, null);
-  }
+  localStorage.removeItem(`${config.NAME_KEY}:token`);
   if (navigate) {
     navigate("/");
   }
